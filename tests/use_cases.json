@@ -40,6 +40,8 @@
     {"id": "UC16", "ad": "Kart penceresinde metin geçişleri: 'geçtiği metinler' bağlantısı cümleyi işaretler; ızgara ve metin penceresinde", "aktor": "öğrenen",
      "bagli": {"dosya": ["data/metinler.json"], "fonk": ["inTexts", "loadMetin", "openCard", "openTextCard", "cardBody", "renderOkuma", "show"]}, "test": ["test_uc16_kart_metin_gecisleri"]},
     {"id": "UC17", "ad": "Kart örnek cümlesindeki kelimeden karta geçiş ve geri dönüş", "aktor": "öğrenen",
-     "bagli": {"dosya": ["data/cards.json", "index.html"], "fonk": ["exHTML", "exGo", "modalHash", "view", "cardBody", "openCard", "openTextCard", "closeCard", "show", "route", "okumaHash"]}, "test": ["test_uc17_ornek_kelime_kart"]}
+     "bagli": {"dosya": ["data/cards.json", "index.html"], "fonk": ["exHTML", "exGo", "modalHash", "view", "cardBody", "openCard", "openTextCard", "closeCard", "show", "route", "okumaHash"]}, "test": ["test_uc17_ornek_kelime_kart"]},
+    {"id": "UC18", "ad": "Öğrenme işareti (K19): kart penceresinde 'öğrendim', ızgarada ✓, Durum süzgeci (tümü / öğrenmediklerim / öğrendiklerim), ilerleme sayacı; baskı başına, yeniden yüklemede korunur", "aktor": "öğrenen",
+     "bagli": {"dosya": ["index.html", "style.css"], "fonk": ["ogrToggle", "renderProg", "ogrBtnHTML", "filter", "fillSelects", "tileHTML", "cardBody", "renderGrid", "bind"]}, "test": ["test_uc18_ogrenme_isareti"]}
   ]
 }

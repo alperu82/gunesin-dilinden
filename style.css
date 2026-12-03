@@ -394,3 +394,16 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--
 @media (min-width: 64rem) {
   .ok-list { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* K19 öğrenme işareti */
+.prog { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s0); margin: 0 0 var(--s0); font-size: var(--t-1); color: var(--ink-2); }
+.prog-t { font-weight: 600; }
+.prog-bar { flex: 1 1 10rem; max-width: 18rem; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.prog-bar i { display: block; height: 100%; background: var(--sun); }
+.prog small { flex-basis: 100%; }
+.tile { position: relative; }
+.ogr-dot { position: absolute; top: 6px; right: 6px; z-index: 1; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sun); color: #fff; font-weight: 800; font-size: 15px; line-height: 1; box-shadow: 0 0 0 2px #fff; }
+.ogr-btn { margin-top: var(--s-1); min-height: 2.75rem; background: var(--white); color: var(--sun); border: 2px solid var(--sun); }
+.ogr-btn:hover { background: var(--white); color: var(--sun-deep); border-color: var(--sun-deep); }
+.ogr-btn.on, .ogr-btn.on:hover { background: var(--sun); color: var(--white); }

@@ -49,6 +49,9 @@
       in_texts: "Geçtiği metinler", sent: "cümle", n_sent: (n, k) => `${n} cümle · ${k} kart`,
       no_text: "henüz yok", no_texts: "Okuma metinleri hazırlanıyor.",
       footer_extra: "",
+      f_o: "Durum", o_all: "Tümü", o_left: "Öğrenmediklerim", o_done: "Öğrendiklerim",
+      ogr_off: "Öğrendim olarak işaretle", ogr_on: "Öğrendim ✓", learned: "öğrenildi",
+      prog: (n, t) => `Öğrenilen ${n} · kalan ${t - n} · toplam ${t}`, prog_note: "İşaretler bu tarayıcıda, baskı başına saklanır.",
     },
     fil: {
       skip: "Lumaktaw sa nilalaman", nav_cards: "Mga kard", nav_hece: "Mga kard ng pantig", nav_dl: "I-download", nav_about: "Tungkol",
@@ -86,6 +89,9 @@
       in_texts: "Lumalabas sa mga teksto", sent: "pangungusap", n_sent: (n, k) => `${n} pangungusap · ${k} kard`,
       no_text: "wala pa", no_texts: "Inihahanda pa ang mga babasahin.",
       pos: { isim: "pangngalan", fiil: "pandiwa", "sıfat": "pang-uri", zarf: "pang-abay", zamir: "panghalip", edat: "pang-ukol", "sayı": "bilang", selam: "pagbati" },
+      f_o: "Katayuan", o_all: "Lahat", o_left: "Hindi ko pa alam", o_done: "Natutunan ko na",
+      ogr_off: "Markahan bilang natutunan", ogr_on: "Natutunan ✓", learned: "natutunan",
+      prog: (n, t) => `Natutunan ${n} · natitira ${t - n} · kabuuan ${t}`, prog_note: "Naka-save ang mga marka sa browser na ito, bawat edisyon.",
     },
     en: {
       skip: "Skip to content", nav_cards: "Cards", nav_hece: "Syllable cards", nav_dl: "Downloads", nav_about: "About",
@@ -123,6 +129,9 @@
       in_texts: "Appears in texts", sent: "sentence", n_sent: (n, k) => `${n} sentences · ${k} cards`,
       no_text: "not yet", no_texts: "The reading texts are being prepared.",
       pos: { isim: "noun", fiil: "verb", "sıfat": "adjective", zarf: "adverb", zamir: "pronoun", edat: "preposition", "sayı": "number", selam: "greeting" },
+      f_o: "Status", o_all: "All", o_left: "Not learned yet", o_done: "Learned",
+      ogr_off: "Mark as learned", ogr_on: "Learned ✓", learned: "learned",
+      prog: (n, t) => `Learned ${n} · left ${t - n} · total ${t}`, prog_note: "Marks are saved in this browser, per edition.",
     },
   };
 
@@ -144,13 +153,25 @@
   const S = {
     ui: URL_UI || localStorage.getItem("gd_ui") || guessLang(),
     ed: localStorage.getItem("gd_ed") || null,
-    q: "", g: "", s: "",
+    q: "", g: "", s: "", o: "", ogrKirli: false,
     data: null, hece: null, pdfs: null, list: [], shown: 0, cur: -1,
     metin: null, gecis: null, ctx: null, okPushed: false, okSec: null, prevHash: "",
     exStack: [], exFwd: [], exNav: false, exClose: null,  // örnek cümle kelimesi -> kart: geri / ileri yığını
   };
   if (!T[S.ui]) S.ui = "tr";
   if (!S.ed || !EDS[S.ed] || ({ tr: "tr", fil: "fil", en_tr: "en", en_fil: "en" }[S.ed] !== S.ui)) S.ed = { tr: "tr", fil: "fil", en: "en_fil" }[S.ui];
+  // K19: kullanıcı bazlı öğrenme işareti — baskı başına (TR'de Tagalog, FIL'de Türkçe öğrenilir), yalnız bu tarayıcıda
+  const OGR_KEY = "gd_ogr";
+  let OGR = {};
+  try { OGR = JSON.parse(localStorage.getItem(OGR_KEY) || "{}") || {}; } catch (e) { OGR = {}; }
+  const ogrSet = (ed = S.ed) => (OGR[ed] = OGR[ed] || {});
+  const isOgr = (f, ed = S.ed) => !!(OGR[ed] && OGR[ed][f]);
+  function ogrToggle(f, ed = S.ed) {
+    const m = ogrSet(ed);
+    if (m[f]) delete m[f]; else m[f] = Date.now();
+    try { localStorage.setItem(OGR_KEY, JSON.stringify(OGR)); } catch (e) {}
+    return !!m[f];
+  }
   const chunkCache = new Map();
   const blobCache = new Map();
 
@@ -271,6 +292,8 @@
     s.innerHTML = `<option value="">${esc(t("all_s"))}</option>` +
       ["kaynak", "emsal", "köprü"].map((k) => `<option value="${k}">${pips(k)} ${esc(sName(k))}</option>`).join("");
     s.value = S.s;
+    const o = $("#f-o");
+    if (o) { o.innerHTML = [["", "o_all"], ["kalan", "o_left"], ["ogrenilen", "o_done"]].map(([k, l]) => `<option value="${k}">${esc(t(l))}</option>`).join(""); o.value = S.o; }
   }
 
   // ---------------- kart ızgarası ----------------
@@ -280,6 +303,7 @@
       const v = view(c, S.ed);
       if (S.g && v.g !== S.g) return false;
       if (S.s && v.s !== S.s) return false;
+      if (S.o && (S.o === "kalan") === isOgr(c.f)) return false;
       if (!q) return true;
       return [c.tl, c.tr, c.fil && c.fil.w, c.en && c.en.en].some((x) => x && norm(x).includes(q));
     });
@@ -322,12 +346,13 @@
   function tileHTML(c, idx) {
     const v = view(c, S.ed);
     const alt = `${v.head} — ${v.mean || v.meanFb || ""}`;
+    const ok = isOgr(c.f);
     if (v.svg) {
-      return `<li><button type="button" class="tile" data-i="${idx}" aria-label="${esc(alt)}">` +
+      return `<li><button type="button" class="tile${ok ? " learned" : ""}" data-i="${idx}" aria-label="${esc(alt + (ok ? " · " + t("learned") : ""))}">${ok ? '<span class="ogr-dot" aria-hidden="true">✓</span>' : ""}` +
         `<span class="img ph" data-alt="${esc(alt)}"><span lang="${v.headLang}">${esc(v.head)}</span></span></button></li>`;
     }
     const bx = v.boxes.slice(0, 3).map((b) => `<span class="${b.root ? "root" : ""}">${esc(b.g)}</span>`).join("");
-    return `<li><button type="button" class="tile" data-i="${idx}" aria-label="${esc(alt)}">` +
+    return `<li><button type="button" class="tile${ok ? " learned" : ""}" data-i="${idx}" aria-label="${esc(alt + (ok ? " · " + t("learned") : ""))}">${ok ? '<span class="ogr-dot" aria-hidden="true">✓</span>' : ""}` +
       `<span class="img hcard" style="--gc:${gColor(v.g)}">` +
       `<span class="meta">${esc((T[S.ui].pos[c.pos] || c.pos))} · <b>${esc(gName(v.g))}</b></span>` +
       `<span class="w" lang="${v.headLang}">${esc(v.head)}</span>` +
@@ -355,6 +380,22 @@
     $("#count").textContent = S.list.length ? t("count")(S.list.length, S.data.cards.length) : t("none");
     $("#more").hidden = S.shown >= S.list.length;
     $("#edition-lead").textContent = T[S.ui].ed_lead[S.ed];
+    renderProg();
+  }
+  function renderProg() {
+    const el = $("#prog");
+    if (!el || !S.data) return;
+    const tot = S.data.cards.length, n = S.data.cards.filter((c) => isOgr(c.f)).length;
+    let h = `<span class="prog-t">${esc(t("prog")(n, tot))}</span><span class="prog-bar" aria-hidden="true"><i style="width:${tot ? (n / tot) * 100 : 0}%"></i></span>`;
+    if (S.g) {
+      const gs = S.data.cards.filter((c) => view(c, S.ed).g === S.g), gn = gs.filter((c) => isOgr(c.f)).length;
+      h += `<span class="prog-g">${esc(S.g.replace("G", "G ") + " · " + gName(S.g))}: ${gn} / ${gs.length}</span>`;
+    }
+    el.innerHTML = h + `<small class="muted">${esc(t("prog_note"))}</small>`;
+  }
+  function ogrBtnHTML(f) {
+    const on = isOgr(f);
+    return `<button type="button" class="btn ogr-btn${on ? " on" : ""}" id="m-ogr" data-f="${esc(f)}" aria-pressed="${on}">${esc(t(on ? "ogr_on" : "ogr_off"))}</button>`;
   }
 
   // "daha fazla" düğmesi görünür olunca kendiliğinden yükle
@@ -416,7 +457,7 @@
       img +
       `<div class="d-head"><h2 id="m-title" lang="${v.headLang}">${esc(v.head)}</h2>` +
       (v.pron ? `<div class="d-pron" lang="tr">${esc(v.pron)}</div>` : "") +
-      `<p class="d-mean" lang="${v.meanLang}">${v.mean ? esc(v.mean) : `<span class="muted">${esc(v.meanFb || "")}</span>`}</p></div>` +
+      `<p class="d-mean" lang="${v.meanLang}">${v.mean ? esc(v.mean) : `<span class="muted">${esc(v.meanFb || "")}</span>`}</p>${ogrBtnHTML(c.f)}</div>` +
       `<div class="badges"><span class="badge" style="--gc:${gc}"><span class="dot"></span>${esc(v.g.replace("G", "G "))} · ${esc(gName(v.g))}</span>` +
       `<span class="badge s-${esc(v.s)}" title="${esc(L.strength_d[v.s] || "")}"><span class="pips" aria-hidden="true">${pips(v.s)}</span>${esc(sName(v.s))}</span>` +
       `<span class="badge">${esc(L.pos[c.pos] || c.pos)}</span></div>` +
@@ -510,6 +551,7 @@
     if (dlg.open) dlg.close();
   }
   dlg.addEventListener("close", () => {
+    if (S.ogrKirli) { S.ogrKirli = false; if (S.o) setTimeout(() => renderGrid(), 0); }
     const h = location.hash;
     // örnek kelimeleriyle açılan kartlar geçmişten geri alınır (n adım); vardığı adres sonra düzeltilir (show: exClose)
     const n = S.exStack.length, ilk = S.exStack[0];
@@ -909,6 +951,21 @@
     $("#f-q").addEventListener("input", (e) => { clearTimeout(tm); tm = setTimeout(() => { S.q = e.target.value; renderGrid(); }, 160); });
     $("#f-g").addEventListener("change", (e) => { S.g = e.target.value; renderGrid(); });
     $("#f-s").addEventListener("change", (e) => { S.s = e.target.value; renderGrid(); });
+    $("#f-o").addEventListener("change", (e) => { S.o = e.target.value; renderGrid(); });
+    $("#m-body").addEventListener("click", (e) => {
+      const b = e.target.closest("#m-ogr");
+      if (!b) return;
+      const on = ogrToggle(b.dataset.f);
+      b.outerHTML = ogrBtnHTML(b.dataset.f);
+      const c = S.byF[b.dataset.f], tile = c && $(`#grid .tile[data-i="${S.data.cards.indexOf(c)}"]`);
+      if (tile) {
+        tile.classList.toggle("learned", on);
+        const d = tile.querySelector(".ogr-dot");
+        if (on && !d) tile.insertAdjacentHTML("afterbegin", '<span class="ogr-dot" aria-hidden="true">✓</span>'); else if (!on && d) d.remove();
+      }
+      S.ogrKirli = true; renderProg();
+      $("#m-ogr").focus();
+    });
     $("#more").addEventListener("click", () => renderGrid(false));
     $("#grid").addEventListener("click", (e) => {
       const b = e.target.closest(".tile");

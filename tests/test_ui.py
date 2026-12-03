@@ -200,6 +200,26 @@ def test_uc12_tercih_kalici(sayfa, site):
     assert sayfa.url.startswith(site + "/en/") and ed(sayfa) == "en_tr"
 
 
+# ---------------- UC18 ----------------
+def test_uc18_ogrenme_isareti(sayfa, site):
+    sayfa.goto(site + "/tr/"); bekle(sayfa)
+    assert "0" in sayfa.inner_text("#prog")
+    sayfa.locator("#grid .tile").first.click(); bekle(sayfa, 800)
+    sayfa.click("#m-ogr"); bekle(sayfa, 300)
+    assert sayfa.get_attribute("#m-ogr", "aria-pressed") == "true"
+    sayfa.keyboard.press("Escape"); bekle(sayfa, 400)
+    expect(sayfa.locator("#grid .tile.learned")).to_have_count(1)
+    assert sayfa.inner_text("#prog").startswith("Öğrenilen 1")
+    sayfa.select_option("#f-o", "ogrenilen"); bekle(sayfa, 400)
+    assert sayfa.inner_text("#count").startswith("1 /")
+    sayfa.select_option("#f-o", "kalan"); bekle(sayfa, 400)
+    assert sayfa.locator("#grid .tile.learned").count() == 0
+    sayfa.reload(); bekle(sayfa)
+    assert sayfa.inner_text("#prog").startswith("Öğrenilen 1"), "işaret yeniden yüklemede korunmalı"
+    sayfa.select_option("#f-ed", "fil"); bekle(sayfa, 400)
+    assert sayfa.locator("#grid .tile.learned").count() == 0, "işaret baskı başına"
+
+
 # ---------------- UC13 ----------------
 def test_uc13_erisilebilirlik(sayfa, site):
     sayfa.goto(site + "/tr/"); bekle(sayfa, 2000)
