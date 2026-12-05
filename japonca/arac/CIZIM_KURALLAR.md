@@ -55,3 +55,6 @@ Her ajan kendine ÖZEL bir geçici klasör kullanır: /tmp/<iş-adı>_<rastgele>
 
 ## Hafıza sarayı: görsel olarak birbirine benzeyen kanjiler (kullanıcı kararı)
 Bir kanji, önceden çizilmiş başka bir kanjiye bir-iki çizgi eklenerek ya da çıkarılarak elde edilebiliyorsa (ör. 牛 sığır → 生 yaşamak/doğmak; 木 → 本 → 未/末; 大 → 太/犬/天; 日 → 白/目/旧; 王 → 玉/主), ikinci kanjinin resmini İLKİNİN resminden yola çıkarak çiz: aynı figür/sahne, eklenen çizgi yeni bir nesne ya da olay olarak (ör. 生 = 牛'nin sahnesinde ineğin yanında yeni doğan buzağı/filiz). Böylece kanjiler bir "hafıza sarayı" zinciriyle birbirine bağlanır. Bu yol uygun olduğu her yerde kullanılır; notta "← 牛'den bir çizgi" gibi zinciri belirt. Uydurma köken iddiası yazma (K13): bağ yalnız görsel benzerliktir.
+
+## Haç benzeri biçimler (2026-12-05 kararı)
+Yalnız tek başına duran ve dini simge gibi okunabilen haç/artı biçimlerinden kaçın (özellikle mezar, tümsek, kapı, mühür, parıltı gibi bağlamlarda). Ağaç dalı (木), el (扌), 十, 土 gibi onaylı parçaların doğal kesişimleri sorun değildir; onları değiştirme, üstünü yaprakla örtme.
