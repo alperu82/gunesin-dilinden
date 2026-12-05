@@ -45,6 +45,24 @@ select.chip{padding-right:28px}
 @media(prefers-reduced-motion:no-preference){.node{transition:opacity .25s}}
 .node{cursor:pointer}
 .node text{font-family:"Noto Serif JP",serif;fill:var(--ink)}
+.okw h2{font-size:24px;margin:0 0 6px}
+.okl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.okl button{font:inherit;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+.okl button b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.okl button .jp{display:block;font-size:19px;margin:2px 0}
+.okl button i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.okl button i u{display:block;height:100%;background:var(--sun)}
+.okv{background:var(--card);border-radius:16px;padding:20px;margin-top:14px}
+.okv .ust{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.okv h3{font-size:26px;margin:6px 0 2px;font-weight:600}
+.cm{margin:0;padding:10px 8px;border-radius:10px;font-size:22px;line-height:2.3}
+.cm.isik{background:var(--sunsoft);transition:background 1.2s}
+.cm .tr{display:block;font:15px/1.5 "Noto Sans JP",system-ui,sans-serif;color:var(--mute);margin-top:-4px}
+.okv.rt-gizli rt{visibility:hidden}.okv.tr-gizli .tr{display:none}
+.okv rt{font-size:11px;color:var(--mute)}
+.okj{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:2px dotted var(--ind);line-height:1}
+.okj.yeni{border-bottom:2px solid var(--sun)}.okj.ok{border-bottom-color:transparent;color:var(--ind)}
+.donus{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--sun);background:var(--sunsoft);color:var(--ink);cursor:pointer;margin-bottom:12px}
+.okref{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:4px 6px 0 0}
 .panel{position:sticky;top:16px;background:var(--card);border-radius:16px;padding:20px}
 .big{font:700 88px/1 "Noto Serif JP",serif;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
@@ -116,6 +134,11 @@ footer{color:var(--mute);font-size:13px}
 <div class="mapwrap" id="mapwrap"><div class="zoom" role="group" aria-label="Yakınlaştırma"><button type="button" id="z-art" aria-label="Yakınlaştır">+</button><button type="button" id="z-az" aria-label="Uzaklaştır">−</button><button type="button" id="z-sig" aria-label="Tümünü göster">⤢</button><button type="button" id="z-ort" aria-label="Seçili kanjiye ortala">◎</button></div><svg id="map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="日 merkezli kanji haritası"></svg></div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
+</section>
+<section class="band okw" id="okuma-b" style="padding-top:0">
+<h2>Okuma metinleri</h2>
+<p class="lede" style="margin:0">Kanjiler sırayla öğrenilir; her 50 kanjide bir kısa metin gelir. Metinde yalnız o ana kadar öğrenilen kanjiler kullanılır, sonrakiler kana ile yazılır. Kanjiye dokunun: kartı açılır; kartın üstündeki “Metne dön” ile kaldığınız cümleye dönersiniz. Kırmızı çizgili kanjiler o metnin yeni kanjileridir.</p>
+<div id="okuma"></div>
 </section>
 <section class="band" style="padding-top:0">
 <details id="kana-d" class="kanad"><summary><span class="kh">Kana: 46 hece kartı</span> <span class="m" id="kana-say"></span></summary>
@@ -274,6 +297,27 @@ function cizimHTML(k,kart){
 }
 function kutular(ks){return `<div class="kut">${ks.map(k=>`<div class="${k[2]?"ana":""}"><b>${esc(k[0])}</b><small>${esc(k[1])}</small></div>`).join("")}</div>`}
 
+
+const OKUMA=__OKUMA__;
+const MET=OKUMA.metinler||[];
+const GECIS={};MET.forEach(m=>m.cumleler.forEach((c,i)=>c.t.forEach(t=>{for(const ch of t[0]){if(!NO[ch])continue;const a=(GECIS[ch]??=[]);if(!a.some(x=>x.n===m.no))a.push({n:m.no,c:i})}})));
+let okAcik=null,donus=null;try{const v=JSON.parse(localStorage.getItem("gdt-jp-okuma")||"null");if(v&&MET.some(m=>m.no===v))okAcik=v}catch(e){}
+let okRt=true,okTr=true;
+const okSakla=()=>{try{localStorage.setItem("gdt-jp-okuma",JSON.stringify(okAcik))}catch(e){}};
+function okTok(t,m){const [y,r]=t;const yeni=c=>NO[c]>=m.aralik[0]&&NO[c]<=m.aralik[1];
+  const ic=[...y].map(c=>NO[c]?`<button type="button" class="okj${yeni(c)?" yeni":""}${ok(c)?" ok":""}" data-k="${esc(c)}" aria-label="${esc(c)} kartı">${esc(c)}</button>`:esc(c)).join("");
+  return r?`<ruby>${ic}<rt>${esc(r)}</rt></ruby>`:ic}
+function okuma(){const B=document.getElementById("okuma");if(!B)return;
+  if(!MET.length){B.innerHTML='<p class="m" style="margin-top:12px">Metinler hazırlanıyor.</p>';return}
+  const m=MET.find(x=>x.no===okAcik);
+  if(!m){B.innerHTML=`<div class="okl">${MET.map(x=>{const ks=SIRA.slice(x.aralik[0]-1,x.aralik[1]),n=ks.filter(ok).length;return `<button type="button" data-okn="${x.no}"><b>Okuma ${x.no} · kanji ${x.aralik[0]}–${x.aralik[1]}</b><span class="jp">${esc(x.baslik.jp.map(t=>t[0]).join(""))}</span>${esc(x.baslik.tr)}<i><u style="width:${ks.length?n/ks.length*100:0}%"></u></i></button>`}).join("")}</div>`;return}
+  const i=MET.indexOf(m),o=MET[i-1],s_=MET[i+1];
+  B.innerHTML=`<div class="okv${okRt?"":" rt-gizli"}${okTr?"":" tr-gizli"}" lang="ja"><div class="ust"><button type="button" class="chip" data-okn="0">Tüm metinler</button><button type="button" class="chip" data-okn="${o?o.no:""}" ${o?"":"disabled"}>‹ Önceki</button><button type="button" class="chip" data-okn="${s_?s_.no:""}" ${s_?"":"disabled"}>Sonraki ›</button><button type="button" class="chip" id="ok-rt" aria-pressed="${okRt}">Okunuş</button><button type="button" class="chip" id="ok-tr" aria-pressed="${okTr}">Çeviri</button></div>
+<p class="m" style="margin:0" lang="tr">Okuma ${m.no} · kanji ${m.aralik[0]}–${m.aralik[1]}</p><h3 class="jp">${m.baslik.jp.map(t=>okTok(t,m)).join("")}</h3><p class="m" style="margin:0 0 10px" lang="tr">${esc(m.baslik.tr)}</p>
+${m.cumleler.map((c,j)=>`<p class="cm jp" id="cm-${m.no}-${j}" data-n="${m.no}" data-c="${j}">${c.t.map(t=>okTok(t,m)).join("")}<span class="tr" lang="tr">${esc(c.tr)}</span></p>`).join("")}</div>`}
+function okumaAc(n,c){okAcik=n||null;okSakla();okuma();const b=document.getElementById("okuma-b");
+  if(c!=null){const el=document.getElementById(`cm-${n}-${c}`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("isik");setTimeout(()=>el.classList.remove("isik"),1600)}}else b.scrollIntoView({behavior:"smooth",block:"start"})}
+
 function panel(){
   const P=document.getElementById("panel"),k=sec,kart=KANJI.find(x=>x.kanji===k),d=DAL[k],o=ok(k);
   let h="";
@@ -297,7 +341,10 @@ ${kart.dallar.length?`${kart.kokler?`<p class="m" style="margin:14px 0 0">Kökle
   }
   const sn=komsu(1);
   h+=`<div class="altnav"><button class="toggle ${o?"on":""}" data-t="${esc(k)}">${o?"Öğrendim ✓":"Öğrendim olarak işaretle"}</button><button type="button" class="navb altsn" data-adim="1" ${sn?"":"disabled"} aria-label="Sırada sonraki kanji${sn?": "+esc(sn):""}" title="Sırada sonraki (→)">${sn?esc(sn):""} ›</button></div>`;
-  P.innerHTML=navHTML()+h;
+  const gm=GECIS[k]||[];
+  if(gm.length)h+=`<p class="m" style="margin:14px 0 0">Geçtiği okuma metinleri</p><div>${gm.slice(0,12).map(x=>`<button type="button" class="okref" data-okn="${x.n}" data-okc="${x.c}">Okuma ${x.n}</button>`).join("")}</div>`;
+  const dn=donus?`<button type="button" class="donus" data-okn="${donus.n}" data-okc="${donus.c}">← Metne dön · Okuma ${donus.n}</button>`:"";
+  P.innerHTML=dn+navHTML()+h;
   linkle(P);
 }
 
@@ -340,10 +387,14 @@ document.getElementById("hepsi-ac").addEventListener("click",()=>{const cur=heps
   addEventListener("resize",()=>{const o=oran();vb.h=vb.w*o;uygula()});
 }
 document.getElementById("kana-d").addEventListener("toggle",e=>{if(e.target.open)kana()});
-function hepsi(){harita();panel();kana();ilerleme()}
+function hepsi(){harita();panel();kana();ilerleme();okuma()}
 function degis(id){if(L[id])delete L[id];else L[id]=Date.now();save();hepsi()}
 
 document.addEventListener("click",e=>{
+  const oj=e.target.closest(".okj");if(oj){const p=oj.closest(".cm");donus=p?{n:+p.dataset.n,c:+p.dataset.c}:(okAcik?{n:okAcik,c:null}:null);git(oj.dataset.k);document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const on=e.target.closest("[data-okn]");if(on){if(on.disabled)return;const n=+on.dataset.okn||null,c=on.dataset.okc!=null?+on.dataset.okc:null;if(on.classList.contains("donus"))donus=null;okumaAc(n,c);if(on.classList.contains("donus")||on.classList.contains("okref"))panel();return}
+  if(e.target.id==="ok-rt"){okRt=!okRt;okuma();return}
+  if(e.target.id==="ok-tr"){okTr=!okTr;okuma();return}
   const kj=e.target.closest(".kj");if(kj){git(kj.dataset.k);return}
   const gb=e.target.closest(".gecb");if(gb){gecAdim(+gb.dataset.gec);return}
   const n=e.target.closest(".node,.dl button");if(n){git(n.dataset.k,{tikla:!!n.closest(".node")});if(innerWidth<=900&&n.closest(".node"))document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}

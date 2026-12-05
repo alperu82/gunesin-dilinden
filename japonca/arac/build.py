@@ -20,8 +20,22 @@ def cizim_yukle():
     json.dump(C,open("cizim_tum.json","w"),ensure_ascii=False)
     print("çizim:",len(C["resim"]),"sahne:",len(C.get("sahne",{})))
     return C
+def okuma_yukle():
+    import okuma_kontrol as OK
+    M=[]
+    for f in sorted(glob.glob("okuma_parca_*.json")):
+        try: P=json.load(open(f,encoding="utf-8"))
+        except Exception as e: print("okuma atlandı",f,e); continue
+        for m in (P if isinstance(P,list) else P.get("metinler",[])):
+            h,u,y=OK.kontrol(m)
+            if h: print("okuma reddedildi",f,m.get("no"),h[:2]); continue
+            M.append(m)
+    M.sort(key=lambda m:m["no"])
+    json.dump({"surum":"1.0","metinler":M},open("okuma_tum.json","w"),ensure_ascii=False)
+    print("okuma:",len(M),"metin")
+    return {"surum":"1.0","metinler":M}
 subprocess.run(["python3","birlestir.py"],check=True)
 K=json.load(open("kanji_tum.json"))
 j=json.dumps(K,ensure_ascii=False)
-open("gunesten_kanjiye.html","w").write(s.replace("__KANA__",k).replace("__KANJI__",j).replace("__EXTFONT__",open("ext_font.b64").read().strip() if __import__("os").path.exists("ext_font.b64") else "").replace("__CIZIM__",json.dumps(cizim_yukle(),ensure_ascii=False).replace("</","<\\/")))
+open("gunesten_kanjiye.html","w").write(s.replace("__KANA__",k).replace("__KANJI__",j).replace("__EXTFONT__",open("ext_font.b64").read().strip() if __import__("os").path.exists("ext_font.b64") else "").replace("__OKUMA__",json.dumps(okuma_yukle(),ensure_ascii=False).replace("</","<\\/")).replace("__CIZIM__",json.dumps(cizim_yukle(),ensure_ascii=False).replace("</","<\\/")))
 print("ok")
