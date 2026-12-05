@@ -23,5 +23,5 @@ def cizim_yukle():
 subprocess.run(["python3","birlestir.py"],check=True)
 K=json.load(open("kanji_tum.json"))
 j=json.dumps(K,ensure_ascii=False)
-open("gunesten_kanjiye.html","w").write(s.replace("__KANA__",k).replace("__KANJI__",j).replace("__CIZIM__",json.dumps(cizim_yukle(),ensure_ascii=False).replace("</","<\\/")))
+open("gunesten_kanjiye.html","w").write(s.replace("__KANA__",k).replace("__KANJI__",j).replace("__EXTFONT__",open("ext_font.b64").read().strip() if __import__("os").path.exists("ext_font.b64") else "").replace("__CIZIM__",json.dumps(cizim_yukle(),ensure_ascii=False).replace("</","<\\/")))
 print("ok")

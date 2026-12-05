@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"GDTExt";src:url(data:font/woff2;base64,__EXTFONT__) format("woff2");unicode-range:U+3400-4DBF,U+20000-2FFFF}
 /* VOICE: sakin bir çalışma defteri; öğrenen kendi ilerlemesini görür.
    IDEA: güneş saati / hinomaru: merkezde kızıl güneş 日, çevresinde halkalar.
    PICTURE: 日 merkezli radyal harita; halka yarıçapları altın oranla (R2 = R1 × φ).
@@ -15,12 +16,12 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1b1c20,#ecebe6);--mute:light-dark(#5d6068,#a3a6ad);--line:light-dark(#dcdde1,#2e3036);--sun:#d7261e;--sunsoft:light-dark(#fbe3e1,#3a1715);--ind:light-dark(#24476b,#8fb4dc);--indsoft:light-dark(#e6eef6,#1b2633);--card:light-dark(#f6f6f4,#1a1b1f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "GDTExt","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3.2vw,48px) max(5vw,16px);max-width:1320px;margin:0 auto}
 h1{font:700 clamp(30px,4.6vw,46px)/1.05 "Noto Serif JP",serif;margin:0 0 6px;text-wrap:balance}
 h2{font:700 24px/1.2 "Noto Serif JP",serif;margin:0 0 12px}
 .lede{color:var(--mute);margin:0;max-width:68ch}
-.jp{font-family:"Noto Serif JP",serif}
+.jp{font-family:"GDTExt","Noto Serif JP",serif}
 .prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 10px}
 .stat{background:var(--card);border-radius:12px;padding:12px 14px}
 .stat b{display:block;font:700 clamp(24px,3.4vw,34px)/1.1 "Noto Serif JP",serif}

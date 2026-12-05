@@ -36639,7 +36639,7 @@
     0
    ]
   ],
-  "ezber": "土 toprak + 𢆉: bereketli toprak: talih",
+  "ezber": "土 toprak + 干 + 丷: bereketli toprak: talih",
   "guc": "köprü",
   "dayanak": "—",
   "not": "Yalnız さち analiz edildi (しあわせ, さいわい uzun). s = oldukça geniş alan (saha tablosu): bolluk → köprü.",
@@ -86158,7 +86158,7 @@
     0
    ]
   ],
-  "ezber": "辶 yol + 𠳋: elçiyi yola çıkar: gönder",
+  "ezber": "辶 yol + 中 + 𠂤: elçiyi yola çıkar: gönder",
   "guc": "köprü",
   "dayanak": "—",
   "not": "Yalnız つか gövdesi analiz edildi. k = hareket verir (saha tablosu): birini yola çıkarmak → köprü. 使う tsuka(u) ile aynı ses.",
@@ -175283,10 +175283,10 @@
     "ozel_okunus": false
    },
    {
-    "jp": "巽",
-    "kana": "そん",
-    "r": "son",
-    "tr": "rüzgâr trigramı (Yijing)",
+    "jp": "成巽閣庭園",
+    "kana": "せいそんかくていえん",
+    "r": "Seisonkaku teien",
+    "tr": "Seisonkaku bahçesi (Kanazawa)",
     "ozel_okunus": false
    },
    {
@@ -181207,10 +181207,10 @@
     "ozel_okunus": false
    },
    {
-    "jp": "渚",
-    "kana": "みぎわ",
-    "r": "migiwa",
-    "tr": "su kenarı",
+    "jp": "下渚滑",
+    "kana": "しもしょこつ",
+    "r": "Shimoshokotsu",
+    "tr": "Shimoshokotsu (Hokkaidō'da yer)",
     "ozel_okunus": false
    },
    {
