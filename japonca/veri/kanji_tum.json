@@ -990,13 +990,6 @@
     "r": "furui / ko",
     "tr": "eski",
     "grup": "G6"
-   },
-   {
-    "k": "早",
-    "parca": "日 + 十",
-    "r": "hayai / sō",
-    "tr": "erken",
-    "grup": "G6"
    }
   ]
  },
@@ -2194,15 +2187,7 @@
   "dayanak": "—",
   "not": "Ağ'ın (s.213–214) 7. anlamı (renk); genel tablo → köprü.",
   "ses_kopru": null,
-  "dallar": [
-   {
-    "k": "百",
-    "parca": "一 + 白",
-    "r": "hyaku",
-    "tr": "yüz (100)",
-    "grup": "S"
-   }
-  ],
+  "dallar": [],
   "okunuslar": [
    {
     "tip": "on",
@@ -2904,8 +2889,7 @@
   "dallar": [],
   "parca": "日 + 十",
   "kokler": [
-   "日",
-   "十"
+   "日"
   ]
  },
  {
@@ -3351,8 +3335,7 @@
   "dallar": [],
   "parca": "一 + 白",
   "kokler": [
-   "一",
-   "白"
+   "一"
   ]
  },
  {
@@ -4520,8 +4503,7 @@
   "parca": "𠦝 + 月",
   "kokler": [
    "月",
-   "日",
-   "十"
+   "日"
   ]
  },
  {
@@ -6729,13 +6711,6 @@
   ],
   "dallar": [
    {
-    "k": "現",
-    "parca": "王 + 見",
-    "r": "arawareru / gen",
-    "tr": "görünmek",
-    "grup": "G2"
-   },
-   {
     "k": "主",
     "parca": "丶 + 王",
     "r": "nushi / shu",
@@ -7371,13 +7346,6 @@
    }
   ],
   "dallar": [
-   {
-    "k": "星",
-    "parca": "日 + 生",
-    "r": "hoshi / sei",
-    "tr": "yıldız",
-    "grup": "G2"
-   },
    {
     "k": "産",
     "parca": "产 + 生",
@@ -8043,15 +8011,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [
-   {
-    "k": "汽",
-    "parca": "氵 + 气 (気'nin eski biçimi)",
-    "r": "ki",
-    "tr": "buhar",
-    "grup": "G7"
-   }
-  ]
+  "dallar": []
  },
  {
   "id": "J091",
@@ -8636,13 +8596,6 @@
     "r": "shizuka / sei",
     "tr": "sessiz",
     "grup": "G10"
-   },
-   {
-    "k": "情",
-    "parca": "忄 + 青",
-    "r": "nasake / jō",
-    "tr": "duygu",
-    "grup": "G6"
    }
   ]
  },
@@ -9435,7 +9388,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "氵 + 日 + 皿",
+  "kokler": [
+   "水"
+  ]
  },
  {
   "id": "J105",
@@ -9670,7 +9627,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "埶 + 灬",
+  "kokler": [
+   "火"
+  ]
  },
  {
   "id": "J108",
@@ -9913,15 +9874,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [
-   {
-    "k": "暁",
-    "parca": "日 + 尭",
-    "r": "akatsuki / gyō",
-    "tr": "şafak",
-    "grup": "G1"
-   }
-  ]
+  "dallar": []
  },
  {
   "id": "J111",
@@ -10087,15 +10040,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [
-   {
-    "k": "抹",
-    "parca": "扌 + 末",
-    "r": "matsu",
-    "tr": "silmek; toz",
-    "grup": "G10"
-   }
-  ]
+  "dallar": []
  },
  {
   "id": "J113",
@@ -10172,14 +10117,10 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [
-   {
-    "k": "削",
-    "parca": "肖 + 刂",
-    "r": "kezuru / saku",
-    "tr": "yontmak, azaltmak",
-    "grup": "G10"
-   }
+  "dallar": [],
+  "parca": "氵 + 肖",
+  "kokler": [
+   "水"
   ]
  },
  {
@@ -10342,8 +10283,7 @@
   "dallar": [],
   "parca": "日 + 生",
   "kokler": [
-   "日",
-   "生"
+   "日"
   ]
  },
  {
@@ -11481,7 +11421,6 @@
   "dallar": [],
   "parca": "王 + 見",
   "kokler": [
-   "王",
    "見"
   ]
  },
@@ -11605,7 +11544,7 @@
     0
    ]
   ],
-  "ezber": "入 + 王: krallığa giren her şey, bütün",
+  "ezber": "𠆢 çatı altında 王 yeşim: eksiksiz, bütün",
   "guc": "köprü",
   "dayanak": "—",
   "not": "Yalnız すべ gövdesi analiz edildi. u = uzak, büyük; s = oldukça geniş alan (saha tablosu) → köprü.",
@@ -11640,12 +11579,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "入 + 王",
-  "kokler": [
-   "入",
-   "王"
-  ]
+  "dallar": []
  },
  {
   "id": "J131",
@@ -11826,15 +11760,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [
-   {
-    "k": "案",
-    "parca": "安 + 木",
-    "r": "an",
-    "tr": "tasarı, öneri",
-    "grup": "G9"
-   }
-  ],
+  "dallar": [],
   "parca": "宀 + 女",
   "kokler": [
    "女"
@@ -12723,15 +12649,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [
-   {
-    "k": "掘",
-    "parca": "扌 + 屈",
-    "r": "horu / kutsu",
-    "tr": "kazmak",
-    "grup": "G8"
-   }
-  ],
+  "dallar": [],
   "parca": "尸 + 出",
   "kokler": [
    "出"
@@ -13375,8 +13293,7 @@
   "dallar": [],
   "parca": "⺮ + 合",
   "kokler": [
-   "竹",
-   "口"
+   "竹"
   ]
  },
  {
@@ -13456,9 +13373,7 @@
   "dallar": [],
   "parca": "⺮ + 相",
   "kokler": [
-   "竹",
-   "木",
-   "目"
+   "竹"
   ]
  },
  {
@@ -13614,8 +13529,7 @@
   "dallar": [],
   "parca": "氵 + 气",
   "kokler": [
-   "水",
-   "気"
+   "水"
   ]
  },
  {
@@ -14186,12 +14100,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "米 + 女 + 攵",
-  "kokler": [
-   "米",
-   "女"
-  ]
+  "dallar": []
  },
  {
   "id": "J161",
@@ -15038,11 +14947,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "赤 + 攵",
-  "kokler": [
-   "赤"
-  ]
+  "dallar": []
  },
  {
   "id": "J172",
@@ -15136,11 +15041,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "青 + 争",
-  "kokler": [
-   "青"
-  ]
+  "dallar": []
  },
  {
   "id": "J173",
@@ -15380,8 +15281,7 @@
   "dallar": [],
   "parca": "忄 + 青",
   "kokler": [
-   "心",
-   "青"
+   "心"
   ]
  },
  {
@@ -17313,11 +17213,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺾ + 早",
-  "kokler": [
-   "早"
-  ]
+  "dallar": []
  },
  {
   "id": "J199",
@@ -17539,7 +17435,6 @@
   "dallar": [],
   "parca": "冂 + 一 + 口",
   "kokler": [
-   "一",
    "口"
   ]
  },
@@ -18621,7 +18516,6 @@
   "dallar": [],
   "parca": "立 + 木 + 斤",
   "kokler": [
-   "立",
    "木"
   ]
  },
@@ -18959,11 +18853,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "王 + 里",
-  "kokler": [
-   "王"
-  ]
+  "dallar": []
  },
  {
   "id": "J219",
@@ -20299,8 +20189,7 @@
   "dallar": [],
   "parca": "厂 + 白 + 小",
   "kokler": [
-   "白",
-   "小"
+   "白"
   ]
  },
  {
@@ -22714,8 +22603,6 @@
   "dallar": [],
   "parca": "立 + 木 + 見",
   "kokler": [
-   "立",
-   "木",
    "見"
   ]
  },
@@ -23303,11 +23190,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "哥 (口 + 口) + 欠",
-  "kokler": [
-   "口"
-  ]
+  "dallar": []
  },
  {
   "id": "J273",
@@ -24405,11 +24288,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "土 + 𤴓",
-  "kokler": [
-   "土"
-  ]
+  "dallar": []
  },
  {
   "id": "J287",
@@ -24718,11 +24597,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "一 + 自 + 夂",
-  "kokler": [
-   "自"
-  ]
+  "dallar": []
  },
  {
   "id": "J291",
@@ -24880,12 +24755,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "舟 + 八 + 口",
-  "kokler": [
-   "八",
-   "口"
-  ]
+  "dallar": []
  },
  {
   "id": "J293",
@@ -25131,11 +25001,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "土 + 寸",
-  "kokler": [
-   "土"
-  ]
+  "dallar": []
  },
  {
   "id": "J296",
@@ -25281,8 +25147,7 @@
   "dallar": [],
   "parca": "糸 + 会",
   "kokler": [
-   "糸",
-   "会"
+   "糸"
   ]
  },
  {
@@ -25351,8 +25216,7 @@
   "dallar": [],
   "parca": "日 + 羽 + 隹",
   "kokler": [
-   "日",
-   "羽"
+   "日"
   ]
  },
  {
@@ -25517,11 +25381,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "冂 + 人 + 人",
-  "kokler": [
-   "人"
-  ]
+  "dallar": []
  },
  {
   "id": "J301",
@@ -26231,11 +26091,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "𠂉 + 大",
-  "kokler": [
-   "大"
-  ]
+  "dallar": []
  },
  {
   "id": "J310",
@@ -27047,7 +26903,7 @@
     0
    ]
   ],
-  "ezber": "宀 çatı altında 正 doğru: sabit, belirli",
+  "ezber": "宀 çatı altında ayak yerleşir: sabit",
   "guc": "köprü",
   "dayanak": "—",
   "not": "Yalnız さだ gövdesi analiz edildi. d = yapılmış (saha tablosu): kesinleşmiş → köprü.",
@@ -27082,11 +26938,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "宀 + 正",
-  "kokler": [
-   "正"
-  ]
+  "dallar": []
  },
  {
   "id": "J321",
@@ -27231,7 +27083,6 @@
   "dallar": [],
   "parca": "門 + 口",
   "kokler": [
-   "門",
    "口"
   ]
  },
@@ -28753,11 +28604,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⻖ + 宀 + 元",
-  "kokler": [
-   "元"
-  ]
+  "dallar": []
  },
  {
   "id": "J342",
@@ -28980,8 +28827,7 @@
   "dallar": [],
   "parca": "⺮ + 弟",
   "kokler": [
-   "竹",
-   "弟"
+   "竹"
   ]
  },
  {
@@ -30071,11 +29917,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "一 + 夕 + 匕",
-  "kokler": [
-   "夕"
-  ]
+  "dallar": []
  },
  {
   "id": "J358",
@@ -30619,11 +30461,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "辶 + 軍",
-  "kokler": [
-   "車"
-  ]
+  "dallar": []
  },
  {
   "id": "J365",
@@ -31271,11 +31109,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "方 + 攵",
-  "kokler": [
-   "方"
-  ]
+  "dallar": []
  },
  {
   "id": "J373",
@@ -31351,11 +31185,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "王 + 求",
-  "kokler": [
-   "王"
-  ]
+  "dallar": []
  },
  {
   "id": "J374",
@@ -32079,11 +31909,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "穴 + 九",
-  "kokler": [
-   "九"
-  ]
+  "dallar": []
  },
  {
   "id": "J383",
@@ -32347,11 +32173,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "𦍌 + 目",
-  "kokler": [
-   "目"
-  ]
+  "dallar": []
  },
  {
   "id": "J386",
@@ -33114,7 +32936,6 @@
   "dallar": [],
   "parca": "⺾ + 世 + 木",
   "kokler": [
-   "世",
    "木"
   ]
  },
@@ -33423,11 +33244,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "土 + 厶",
-  "kokler": [
-   "土"
-  ]
+  "dallar": []
  },
  {
   "id": "J400",
@@ -34007,12 +33824,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "礻 + 一 + 口 + 田",
-  "kokler": [
-   "口",
-   "田"
-  ]
+  "dallar": []
  },
  {
   "id": "J407",
@@ -34177,8 +33989,7 @@
   "dallar": [],
   "parca": "木 + 黄",
   "kokler": [
-   "木",
-   "黄"
+   "木"
   ]
  },
  {
@@ -34654,11 +34465,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "阝 + 比 + 白",
-  "kokler": [
-   "白"
-  ]
+  "dallar": []
  },
  {
   "id": "J415",
@@ -35060,11 +34867,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "宀 + 夂 + 口",
-  "kokler": [
-   "口"
-  ]
+  "dallar": []
  },
  {
   "id": "J420",
@@ -35234,11 +35037,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "辶 + 束",
-  "kokler": [
-   "木"
-  ]
+  "dallar": []
  },
  {
   "id": "J422",
@@ -35442,10 +35241,10 @@
    }
   ],
   "dallar": [],
-  "parca": "食 + 官",
   "kokler": [
    "食"
-  ]
+  ],
+  "parca": "飠 + 官"
  },
  {
   "id": "J425",
@@ -35760,11 +35559,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "目 + 一 + ハ",
-  "kokler": [
-   "目"
-  ]
+  "dallar": []
  },
  {
   "id": "J429",
@@ -36009,8 +35804,7 @@
   "dallar": [],
   "parca": "氵 + 由",
   "kokler": [
-   "水",
-   "由"
+   "水"
   ]
  },
  {
@@ -36079,9 +35873,7 @@
   "dallar": [],
   "parca": "日 + 刀 + 口",
   "kokler": [
-   "日",
-   "刀",
-   "口"
+   "日"
   ]
  },
  {
@@ -36255,8 +36047,7 @@
   "dallar": [],
   "parca": "宀 + 亻 + 百",
   "kokler": [
-   "人",
-   "百"
+   "人"
   ]
  },
  {
@@ -36491,9 +36282,7 @@
   "dallar": [],
   "parca": "亻 + 立 + 口",
   "kokler": [
-   "人",
-   "立",
-   "口"
+   "人"
   ]
  },
  {
@@ -36885,11 +36674,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "土 + 𢆉",
-  "kokler": [
-   "土"
-  ]
+  "dallar": []
  },
  {
   "id": "J443",
@@ -37349,8 +37134,7 @@
   "dallar": [],
   "parca": "土 + 反",
   "kokler": [
-   "土",
-   "反"
+   "土"
   ]
  },
  {
@@ -37577,8 +37361,7 @@
   "dallar": [],
   "parca": "木 + 反",
   "kokler": [
-   "木",
-   "反"
+   "木"
   ]
  },
  {
@@ -37649,7 +37432,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "歹 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J453",
@@ -37729,7 +37516,6 @@
   "dallar": [],
   "parca": "辶 + 方 + 子",
   "kokler": [
-   "方",
    "子"
   ]
  },
@@ -37883,10 +37669,10 @@
    }
   ],
   "dallar": [],
-  "parca": "食 + 欠",
   "kokler": [
    "食"
-  ]
+  ],
+  "parca": "飠 + 欠"
  },
  {
   "id": "J456",
@@ -37954,8 +37740,7 @@
   "dallar": [],
   "parca": "音 + 十",
   "kokler": [
-   "音",
-   "十"
+   "音"
   ]
  },
  {
@@ -38571,7 +38356,6 @@
   "dallar": [],
   "parca": "止 + 米 + 凵",
   "kokler": [
-   "止",
    "米"
   ]
  },
@@ -39276,11 +39060,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺾ + 何",
-  "kokler": [
-   "何"
-  ]
+  "dallar": []
  },
  {
   "id": "J474",
@@ -39505,8 +39285,7 @@
   "dallar": [],
   "parca": "氵 + 日 + 勿",
   "kokler": [
-   "水",
-   "日"
+   "水"
   ]
  },
  {
@@ -39746,11 +39525,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "巾 + 長",
-  "kokler": [
-   "長"
-  ]
+  "dallar": []
  },
  {
   "id": "J480",
@@ -39985,8 +39760,7 @@
   "dallar": [],
   "parca": "自 + 田 + 廾",
   "kokler": [
-   "自",
-   "田"
+   "自"
   ]
  },
  {
@@ -40282,8 +40056,7 @@
   "dallar": [],
   "parca": "言 + 羊 + 我",
   "kokler": [
-   "言",
-   "羊"
+   "言"
   ]
  },
  {
@@ -41109,7 +40882,7 @@
     0
    ]
   ],
-  "ezber": "西 + 女 kadın: beldeki kuşak: öz, gerek",
+  "ezber": "覀 + 女 kadın: beldeki kuşak: öz, gerek",
   "guc": "köprü",
   "dayanak": "—",
   "not": "Yalnız い gövdesi analiz edildi (tek ünlü); GDT okuması zayıf.",
@@ -41145,9 +40918,8 @@
    }
   ],
   "dallar": [],
-  "parca": "西 + 女",
+  "parca": "覀 + 女",
   "kokler": [
-   "西",
    "女"
   ]
  },
@@ -41899,8 +41671,7 @@
   "dallar": [],
   "parca": "糸 + 吉",
   "kokler": [
-   "糸",
-   "口"
+   "糸"
   ]
  },
  {
@@ -41966,11 +41737,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "广 + 亻 + 寸",
-  "kokler": [
-   "人"
-  ]
+  "dallar": []
  },
  {
   "id": "J508",
@@ -42129,11 +41896,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "彳 + 旦 + 寸",
-  "kokler": [
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J510",
@@ -42207,7 +41970,6 @@
   "dallar": [],
   "parca": "⺧ + 口",
   "kokler": [
-   "牛",
    "口"
   ]
  },
@@ -42349,11 +42111,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "厶 + 大 + 彡",
-  "kokler": [
-   "大"
-  ]
+  "dallar": []
  },
  {
   "id": "J513",
@@ -42424,7 +42182,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "禾 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J514",
@@ -42487,7 +42249,6 @@
   "dallar": [],
   "parca": "安 + 木",
   "kokler": [
-   "安",
    "木"
   ]
  },
@@ -42638,8 +42399,7 @@
   "dallar": [],
   "parca": "口 + 力 + 刂",
   "kokler": [
-   "口",
-   "力"
+   "刀"
   ]
  },
  {
@@ -42725,8 +42485,7 @@
   "dallar": [],
   "parca": "亻 + 貝 + 刂",
   "kokler": [
-   "人",
-   "貝"
+   "人"
   ]
  },
  {
@@ -42803,11 +42562,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "一 + 水 + 丶",
-  "kokler": [
-   "水"
-  ]
+  "dallar": []
  },
  {
   "id": "J519",
@@ -43499,11 +43254,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "罒 + 直",
-  "kokler": [
-   "直"
-  ]
+  "dallar": []
  },
  {
   "id": "J528",
@@ -43920,7 +43671,6 @@
   "dallar": [],
   "parca": "一 + 大",
   "kokler": [
-   "一",
    "大"
   ]
  },
@@ -44141,8 +43891,7 @@
   "dallar": [],
   "parca": "畐 + 刂",
   "kokler": [
-   "口",
-   "田"
+   "刀"
   ]
  },
  {
@@ -44990,8 +44739,7 @@
   "dallar": [],
   "parca": "日 + 京",
   "kokler": [
-   "日",
-   "京"
+   "日"
   ]
  },
  {
@@ -45374,12 +45122,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺷ + 工",
-  "kokler": [
-   "羊",
-   "工"
-  ]
+  "dallar": []
  },
  {
   "id": "J552",
@@ -45447,8 +45190,7 @@
   "dallar": [],
   "parca": "言 + 果",
   "kokler": [
-   "言",
-   "果"
+   "言"
   ]
  },
  {
@@ -45623,11 +45365,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "禾 + 重",
-  "kokler": [
-   "重"
-  ]
+  "dallar": []
  },
  {
   "id": "J555",
@@ -45781,7 +45519,6 @@
   "dallar": [],
   "parca": "日 + 一 + 里",
   "kokler": [
-   "日",
    "里"
   ]
  },
@@ -45868,8 +45605,7 @@
   "dallar": [],
   "parca": "亡 + 月 + 王",
   "kokler": [
-   "月",
-   "王"
+   "月"
   ]
  },
  {
@@ -46314,11 +46050,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "覀 + 示",
-  "kokler": [
-   "西"
-  ]
+  "dallar": []
  },
  {
   "id": "J564",
@@ -46359,7 +46091,7 @@
     0
    ]
   ],
-  "ezber": "辶 yol + 幸: yolun sonuna, mutluluğa ulaş",
+  "ezber": "辶 yol + 土 + 羊 koyun: sürü hedefe varır",
   "guc": "köprü",
   "dayanak": "—",
   "not": "Yalnız -たち (çoğul eki) analiz edildi. ç = beraberlik (saha tablosu): topluluk → köprü.",
@@ -46394,11 +46126,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "辶 + 幸",
-  "kokler": [
-   "幸"
-  ]
+  "dallar": []
  },
  {
   "id": "J565",
@@ -46551,11 +46279,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "阝 + 反",
-  "kokler": [
-   "反"
-  ]
+  "dallar": []
  },
  {
   "id": "J567",
@@ -46935,8 +46659,7 @@
   "dallar": [],
   "parca": "竹 + 官",
   "kokler": [
-   "竹",
-   "官"
+   "竹"
   ]
  },
  {
@@ -47008,11 +46731,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "丘 + 八",
-  "kokler": [
-   "八"
-  ]
+  "dallar": []
  },
  {
   "id": "J573",
@@ -47091,8 +46810,7 @@
   "dallar": [],
   "parca": "口 + 口 + 大 + 口 + 口",
   "kokler": [
-   "口",
-   "大"
+   "口"
   ]
  },
  {
@@ -47309,11 +47027,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "禾 + 責",
-  "kokler": [
-   "貝"
-  ]
+  "dallar": []
  },
  {
   "id": "J577",
@@ -47478,7 +47192,6 @@
   "dallar": [],
   "parca": "少 + 目",
   "kokler": [
-   "少",
    "目"
   ]
  },
@@ -47556,12 +47269,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "冂 + 土 + 口",
-  "kokler": [
-   "土",
-   "口"
-  ]
+  "dallar": []
  },
  {
   "id": "J580",
@@ -47710,8 +47418,7 @@
   "dallar": [],
   "parca": "亻 + 建",
   "kokler": [
-   "人",
-   "建"
+   "人"
   ]
  },
  {
@@ -47942,12 +47649,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺍ + 田 + 十",
-  "kokler": [
-   "田",
-   "十"
-  ]
+  "dallar": []
  },
  {
   "id": "J585",
@@ -48322,7 +48024,6 @@
   "dallar": [],
   "parca": "厂 + 林 + 止",
   "kokler": [
-   "林",
    "止"
   ]
  },
@@ -48395,12 +48096,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "千 + 口 + 辛",
-  "kokler": [
-   "千",
-   "口"
-  ]
+  "dallar": []
  },
  {
   "id": "J591",
@@ -49583,7 +49279,6 @@
   "dallar": [],
   "parca": "女 + 又 + 力",
   "kokler": [
-   "女",
    "力"
   ]
  },
@@ -49673,11 +49368,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "囗 + 古",
-  "kokler": [
-   "古"
-  ]
+  "dallar": []
  },
  {
   "id": "J608",
@@ -49900,11 +49591,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "广 + ヨ + 氺",
-  "kokler": [
-   "水"
-  ]
+  "dallar": []
  },
  {
   "id": "J611",
@@ -49989,8 +49676,6 @@
   "dallar": [],
   "parca": "士 + 豆 + 口",
   "kokler": [
-   "士",
-   "豆",
    "口"
   ]
  },
@@ -50447,11 +50132,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "求 + 攵",
-  "kokler": [
-   "求"
-  ]
+  "dallar": []
  },
  {
   "id": "J618",
@@ -50792,11 +50473,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "大 + 示",
-  "kokler": [
-   "大"
-  ]
+  "dallar": []
  },
  {
   "id": "J623",
@@ -51196,11 +50873,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "广 + 氏",
-  "kokler": [
-   "氏"
-  ]
+  "dallar": []
  },
  {
   "id": "J628",
@@ -51277,9 +50950,8 @@
    }
   ],
   "dallar": [],
-  "parca": "羊 + 食",
+  "parca": "⺷ + 食",
   "kokler": [
-   "羊",
    "食"
   ]
  },
@@ -51366,8 +51038,7 @@
   "dallar": [],
   "parca": "行 + 土 + 土",
   "kokler": [
-   "行",
-   "土"
+   "行"
   ]
  },
  {
@@ -52015,8 +51686,7 @@
   "dallar": [],
   "parca": "亻 + 昔",
   "kokler": [
-   "人",
-   "昔"
+   "人"
   ]
  },
  {
@@ -52480,8 +52150,7 @@
   "dallar": [],
   "parca": "土 + 大 + 可",
   "kokler": [
-   "土",
-   "大"
+   "土"
   ]
  },
  {
@@ -52638,7 +52307,6 @@
   "dallar": [],
   "parca": "⺍ + 冖 + 口 + 土",
   "kokler": [
-   "口",
    "土"
   ]
  },
@@ -52717,11 +52385,10 @@
    }
   ],
   "dallar": [],
-  "parca": "食 + 反",
   "kokler": [
-   "食",
-   "反"
-  ]
+   "食"
+  ],
+  "parca": "飠 + 反"
  },
  {
   "id": "J647",
@@ -52792,12 +52459,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "曲 + 八",
-  "kokler": [
-   "曲",
-   "八"
-  ]
+  "dallar": []
  },
  {
   "id": "J648",
@@ -53106,8 +52768,7 @@
   "dallar": [],
   "parca": "口 + 日 + 日",
   "kokler": [
-   "口",
-   "日"
+   "口"
   ]
  },
  {
@@ -53335,7 +52996,6 @@
   "parca": "土 + 𠂉 + 口 + 皿",
   "kokler": [
    "土",
-   "口",
    "皿"
   ]
  },
@@ -53650,11 +53310,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "艹 + 次",
-  "kokler": [
-   "次"
-  ]
+  "dallar": []
  },
  {
   "id": "J659",
@@ -54330,7 +53986,6 @@
   "dallar": [],
   "parca": "利 + 木",
   "kokler": [
-   "利",
    "木"
   ]
  },
@@ -54403,7 +54058,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "尸 + 巾 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J669",
@@ -54688,11 +54347,7 @@
     "ozel_okunus": true
    }
   ],
-  "dallar": [],
-  "parca": "彳 + 又 + 土",
-  "kokler": [
-   "土"
-  ]
+  "dallar": []
  },
  {
   "id": "J673",
@@ -54841,8 +54496,7 @@
   "dallar": [],
   "parca": "金 + 音 + 儿",
   "kokler": [
-   "金",
-   "音"
+   "金"
   ]
  },
  {
@@ -55057,7 +54711,6 @@
   "dallar": [],
   "parca": "⺍ + 田 + 木",
   "kokler": [
-   "田",
    "木"
   ]
  },
@@ -55637,7 +55290,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "朱 benzeri + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J686",
@@ -55866,9 +55523,7 @@
   "dallar": [],
   "parca": "糸 + 公 + 心",
   "kokler": [
-   "糸",
-   "公",
-   "心"
+   "糸"
   ]
  },
  {
@@ -56097,9 +55752,7 @@
   "dallar": [],
   "parca": "亻 + 口 + 木",
   "kokler": [
-   "人",
-   "口",
-   "木"
+   "人"
   ]
  },
  {
@@ -56176,11 +55829,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "十 + 又",
-  "kokler": [
-   "十"
-  ]
+  "dallar": []
  },
  {
   "id": "J693",
@@ -56423,7 +56072,6 @@
   "dallar": [],
   "parca": "次 + 貝",
   "kokler": [
-   "次",
    "貝"
   ]
  },
@@ -56507,11 +56155,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⻖ + 祭",
-  "kokler": [
-   "祭"
-  ]
+  "dallar": []
  },
  {
   "id": "J697",
@@ -56654,7 +56298,8 @@
   "dallar": [],
   "parca": "半 + 刂",
   "kokler": [
-   "半"
+   "半",
+   "刀"
   ]
  },
  {
@@ -58065,8 +57710,7 @@
   "dallar": [],
   "parca": "木 + 各",
   "kokler": [
-   "木",
-   "各"
+   "木"
   ]
  },
  {
@@ -58521,8 +58165,7 @@
   "dallar": [],
   "parca": "耳 + 音 + 戈",
   "kokler": [
-   "耳",
-   "音"
+   "耳"
   ]
  },
  {
@@ -59668,11 +59311,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "𠦝 (十 + 日 + 十) + 𠆢 + 干",
-  "kokler": [
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J738",
@@ -59751,7 +59390,6 @@
   "dallar": [],
   "parca": "犭 + 虫",
   "kokler": [
-   "犬",
    "虫"
   ]
  },
@@ -60268,8 +59906,7 @@
   "dallar": [],
   "parca": "弓 + 長",
   "kokler": [
-   "弓",
-   "長"
+   "弓"
   ]
  },
  {
@@ -60497,11 +60134,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺶ + 我",
-  "kokler": [
-   "羊"
-  ]
+  "dallar": []
  },
  {
   "id": "J749",
@@ -60651,8 +60284,7 @@
   "dallar": [],
   "parca": "氵 + 隹 + 十",
   "kokler": [
-   "水",
-   "十"
+   "水"
   ]
  },
  {
@@ -60890,11 +60522,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "彳 + 日 + 夂",
-  "kokler": [
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J754",
@@ -61043,8 +60671,7 @@
   "dallar": [],
   "parca": "亻 + 固",
   "kokler": [
-   "人",
-   "固"
+   "人"
   ]
  },
  {
@@ -61328,8 +60955,7 @@
   "dallar": [],
   "parca": "言 + 音 + 戈",
   "kokler": [
-   "言",
-   "音"
+   "言"
   ]
  },
  {
@@ -61406,12 +61032,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "禾 + 口 + 王",
-  "kokler": [
-   "口",
-   "王"
-  ]
+  "dallar": []
  },
  {
   "id": "J761",
@@ -61485,9 +61106,7 @@
   "dallar": [],
   "parca": "扌 + 立 + 女",
   "kokler": [
-   "手",
-   "立",
-   "女"
+   "手"
   ]
  },
  {
@@ -61649,7 +61268,6 @@
   "dallar": [],
   "parca": "交 + 力",
   "kokler": [
-   "交",
    "力"
   ]
  },
@@ -62025,8 +61643,7 @@
   "dallar": [],
   "parca": "糸 + 戸 + 冊",
   "kokler": [
-   "糸",
-   "戸"
+   "糸"
   ]
  },
  {
@@ -62345,8 +61962,7 @@
   "dallar": [],
   "parca": "糸 + 音 + 戈",
   "kokler": [
-   "糸",
-   "音"
+   "糸"
   ]
  },
  {
@@ -62649,12 +62265,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "宀 + 口 + 田",
-  "kokler": [
-   "口",
-   "田"
-  ]
+  "dallar": []
  },
  {
   "id": "J777",
@@ -62946,8 +62557,7 @@
   "dallar": [],
   "parca": "氵 + 可",
   "kokler": [
-   "水",
-   "可"
+   "水"
   ]
  },
  {
@@ -63164,12 +62774,7 @@
     "ozel_okunus": true
    }
   ],
-  "dallar": [],
-  "parca": "宀 + 大 + 可",
-  "kokler": [
-   "大",
-   "可"
-  ]
+  "dallar": []
  },
  {
   "id": "J784",
@@ -63727,9 +63332,7 @@
   "dallar": [],
   "parca": "日 + 共 + 氺",
   "kokler": [
-   "日",
-   "共",
-   "水"
+   "日"
   ]
  },
  {
@@ -64428,7 +64031,8 @@
   "dallar": [],
   "parca": "貝 + 刂",
   "kokler": [
-   "貝"
+   "貝",
+   "刀"
   ]
  },
  {
@@ -64662,12 +64266,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "厂 + 日 + 子",
-  "kokler": [
-   "日",
-   "子"
-  ]
+  "dallar": []
  },
  {
   "id": "J803",
@@ -64971,11 +64570,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "片 + 反",
-  "kokler": [
-   "反"
-  ]
+  "dallar": []
  },
  {
   "id": "J807",
@@ -65221,8 +64816,7 @@
   "dallar": [],
   "parca": "糸 + 責",
   "kokler": [
-   "糸",
-   "責"
+   "糸"
   ]
  },
  {
@@ -65303,7 +64897,6 @@
   "parca": "⺮ + 工 + 凡 + 木",
   "kokler": [
    "竹",
-   "工",
    "木"
   ]
  },
@@ -65390,7 +64983,6 @@
   "dallar": [],
   "parca": "士 + 心",
   "kokler": [
-   "士",
    "心"
   ]
  },
@@ -65484,9 +65076,7 @@
   "dallar": [],
   "parca": "氵 + 日 + 比",
   "kokler": [
-   "水",
-   "日",
-   "比"
+   "水"
   ]
  },
  {
@@ -65558,11 +65148,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "尸 + 古",
-  "kokler": [
-   "古"
-  ]
+  "dallar": []
  },
  {
   "id": "J814",
@@ -65638,12 +65224,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "九 + 木 + 隹",
-  "kokler": [
-   "九",
-   "木"
-  ]
+  "dallar": []
  },
  {
   "id": "J815",
@@ -65722,9 +65303,7 @@
   "dallar": [],
   "parca": "扌 + 刀 + 口",
   "kokler": [
-   "手",
-   "刀",
-   "口"
+   "手"
   ]
  },
  {
@@ -65866,7 +65445,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "干 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J818",
@@ -66077,11 +65660,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "犭 + 㔾",
-  "kokler": [
-   "犬"
-  ]
+  "dallar": []
  },
  {
   "id": "J821",
@@ -66297,12 +65876,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "衤 + 日 + 夂",
-  "kokler": [
-   "衣",
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J824",
@@ -66624,8 +66198,7 @@
   "dallar": [],
   "parca": "火 + ⺼ + 犬 + 灬",
   "kokler": [
-   "火",
-   "犬"
+   "火"
   ]
  },
  {
@@ -67115,8 +66688,7 @@
   "dallar": [],
   "parca": "言 + 身 + 寸",
   "kokler": [
-   "言",
-   "身"
+   "言"
   ]
  },
  {
@@ -67562,12 +67134,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "𠆢 + 土 + 口",
-  "kokler": [
-   "土",
-   "口"
-  ]
+  "dallar": []
  },
  {
   "id": "J840",
@@ -67647,8 +67214,7 @@
   "dallar": [],
   "parca": "忄 + 毌 + 貝",
   "kokler": [
-   "心",
-   "貝"
+   "心"
   ]
  },
  {
@@ -68247,7 +67813,6 @@
   "dallar": [],
   "parca": "⺾ + 日 + 大 + 土",
   "kokler": [
-   "日",
    "土"
   ]
  },
@@ -68317,8 +67882,7 @@
   "dallar": [],
   "parca": "金 + 広",
   "kokler": [
-   "金",
-   "広"
+   "金"
   ]
  },
  {
@@ -68390,11 +67954,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "飠 + 司",
-  "kokler": [
-   "司"
-  ]
+  "dallar": []
  },
  {
   "id": "J851",
@@ -68766,8 +68326,7 @@
   "dallar": [],
   "parca": "亻 + 表",
   "kokler": [
-   "人",
-   "表"
+   "人"
   ]
  },
  {
@@ -68917,8 +68476,7 @@
   "dallar": [],
   "parca": "金 + 同",
   "kokler": [
-   "金",
-   "同"
+   "金"
   ]
  },
  {
@@ -69164,9 +68722,7 @@
   "dallar": [],
   "parca": "氵 + 丰 + 刀 + 糸",
   "kokler": [
-   "水",
-   "刀",
-   "糸"
+   "水"
   ]
  },
  {
@@ -69621,8 +69177,7 @@
   "dallar": [],
   "parca": "言 + 刃 + 心",
   "kokler": [
-   "言",
-   "心"
+   "言"
   ]
  },
  {
@@ -70000,11 +69555,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "匕 + 矢 + マ + 疋",
-  "kokler": [
-   "矢"
-  ]
+  "dallar": []
  },
  {
   "id": "J872",
@@ -70275,7 +69826,8 @@
   "dallar": [],
   "parca": "害 + 刂",
   "kokler": [
-   "害"
+   "害",
+   "刀"
   ]
  },
  {
@@ -70955,8 +70507,7 @@
   "dallar": [],
   "parca": "言 + 方",
   "kokler": [
-   "言",
-   "方"
+   "言"
   ]
  },
  {
@@ -71204,8 +70755,7 @@
   "dallar": [],
   "parca": "扌 + 日 + 一",
   "kokler": [
-   "手",
-   "日"
+   "手"
   ]
  },
  {
@@ -71359,7 +70909,6 @@
   "dallar": [],
   "parca": "次 + 女",
   "kokler": [
-   "次",
    "女"
   ]
  },
@@ -71434,8 +70983,7 @@
   "dallar": [],
   "parca": "門 + 各",
   "kokler": [
-   "門",
-   "各"
+   "門"
   ]
  },
  {
@@ -71744,11 +71292,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺾ + 戈 + 臣",
-  "kokler": [
-   "臣"
-  ]
+  "dallar": []
  },
  {
   "id": "J894",
@@ -72190,8 +71734,7 @@
   "dallar": [],
   "parca": "亻 + 直",
   "kokler": [
-   "人",
-   "直"
+   "人"
   ]
  },
  {
@@ -72475,9 +72018,7 @@
   "dallar": [],
   "parca": "氵 + 白 + 方 + 攵",
   "kokler": [
-   "水",
-   "白",
-   "方"
+   "水"
   ]
  },
  {
@@ -72760,7 +72301,6 @@
   "dallar": [],
   "parca": "明 + 皿",
   "kokler": [
-   "明",
    "皿"
   ]
  },
@@ -73751,11 +73291,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "辶 + 中 + 一 + 貝",
-  "kokler": [
-   "貝"
-  ]
+  "dallar": []
  },
  {
   "id": "J920",
@@ -73840,7 +73376,6 @@
   "dallar": [],
   "parca": "丬 + 士 + 衣",
   "kokler": [
-   "士",
    "衣"
   ]
  },
@@ -74059,7 +73594,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "虍 + 豕 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J924",
@@ -74133,9 +73672,7 @@
   "dallar": [],
   "parca": "木 + 艹 + 日 + 大",
   "kokler": [
-   "木",
-   "日",
-   "大"
+   "木"
   ]
  },
  {
@@ -74201,11 +73738,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "宀 + 一 + 日 + 一",
-  "kokler": [
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J926",
@@ -74772,7 +74305,7 @@
   "dallar": [],
   "parca": "倉 + 刂",
   "kokler": [
-   "倉"
+   "刀"
   ]
  },
  {
@@ -74849,11 +74382,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "阝 + 章",
-  "kokler": [
-   "章"
-  ]
+  "dallar": []
  },
  {
   "id": "J934",
@@ -75247,11 +74776,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "广 + 丁",
-  "kokler": [
-   "丁"
-  ]
+  "dallar": []
  },
  {
   "id": "J939",
@@ -75397,12 +74922,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "尸 + 丷 + 田 + 日",
-  "kokler": [
-   "田",
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J941",
@@ -75473,11 +74993,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "亠 + 里 + 𧘇",
-  "kokler": [
-   "里"
-  ]
+  "dallar": []
  },
  {
   "id": "J942",
@@ -75550,7 +75066,6 @@
   "dallar": [],
   "parca": "宀 + 必 + 山",
   "kokler": [
-   "必",
    "山"
   ]
  },
@@ -75802,12 +75317,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "艹 + 日 + 大 + 巾",
-  "kokler": [
-   "日",
-   "大"
-  ]
+  "dallar": []
  },
  {
   "id": "J946",
@@ -75900,7 +75410,6 @@
   "parca": "氵 + 九 + 木",
   "kokler": [
    "水",
-   "九",
    "木"
   ]
  },
@@ -76073,8 +75582,7 @@
   "dallar": [],
   "parca": "亻 + 𠂉 + 日 + 勿",
   "kokler": [
-   "人",
-   "日"
+   "人"
   ]
  },
  {
@@ -76302,11 +75810,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "禾 + 必",
-  "kokler": [
-   "必"
-  ]
+  "dallar": []
  },
  {
   "id": "J952",
@@ -76382,7 +75886,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "亥 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J953",
@@ -76607,11 +76115,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "疒 + マ + 用",
-  "kokler": [
-   "用"
-  ]
+  "dallar": []
  },
  {
   "id": "J956",
@@ -76714,8 +76218,7 @@
   "dallar": [],
   "parca": "糸 + 宿",
   "kokler": [
-   "糸",
-   "宿"
+   "糸"
   ]
  },
  {
@@ -76935,8 +76438,7 @@
   "dallar": [],
   "parca": "扌 + 冖 + 八 + 木",
   "kokler": [
-   "手",
-   "木"
+   "手"
   ]
  },
  {
@@ -77558,8 +77060,7 @@
   "dallar": [],
   "parca": "艹 + 日 + 大 + 日",
   "kokler": [
-   "日",
-   "大"
+   "日"
   ]
  },
  {
@@ -77628,8 +77129,7 @@
   "dallar": [],
   "parca": "⺮ + 間",
   "kokler": [
-   "竹",
-   "間"
+   "竹"
   ]
  },
  {
@@ -78254,9 +77754,7 @@
   "dallar": [],
   "parca": "扌 + 品 + 木",
   "kokler": [
-   "手",
-   "品",
-   "木"
+   "手"
   ]
  },
  {
@@ -83820,7 +83318,6 @@
   "dallar": [],
   "parca": "衤 + 皮",
   "kokler": [
-   "衣",
    "皮"
   ]
  },
@@ -84208,7 +83705,6 @@
   "dallar": [],
   "parca": "車 + 殳 + 手",
   "kokler": [
-   "車",
    "手"
   ]
  },
@@ -85107,8 +84603,7 @@
   "dallar": [],
   "parca": "氵 + 亦 + 弓",
   "kokler": [
-   "水",
-   "弓"
+   "水"
   ]
  },
  {
@@ -88257,11 +87752,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "犭 + 且",
-  "kokler": [
-   "犬"
-  ]
+  "dallar": []
  },
  {
   "id": "J1109",
@@ -90199,7 +89690,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "肖 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J1134",
@@ -91424,7 +90919,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "开 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J1150",
@@ -93018,8 +92517,7 @@
   "dallar": [],
   "parca": "⻊ + 羽 + 隹",
   "kokler": [
-   "足",
-   "羽"
+   "足"
   ]
  },
  {
@@ -95077,11 +94575,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "犭 + 蒦",
-  "kokler": [
-   "犬"
-  ]
+  "dallar": []
  },
  {
   "id": "J1196",
@@ -97781,7 +97275,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "朿 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J1230",
@@ -97936,8 +97434,7 @@
   "dallar": [],
   "parca": "馬 + 区",
   "kokler": [
-   "馬",
-   "区"
+   "馬"
   ]
  },
  {
@@ -98768,7 +98265,6 @@
   "dallar": [],
   "parca": "臣 + 又 + 土",
   "kokler": [
-   "臣",
    "土"
   ]
  },
@@ -99000,8 +98496,7 @@
   "dallar": [],
   "parca": "糸 + 岡",
   "kokler": [
-   "糸",
-   "岡"
+   "糸"
   ]
  },
  {
@@ -99075,8 +98570,7 @@
   "dallar": [],
   "parca": "扌 + 及",
   "kokler": [
-   "手",
-   "及"
+   "手"
   ]
  },
  {
@@ -99153,11 +98647,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "雇 + 頁",
-  "kokler": [
-   "雇"
-  ]
+  "dallar": []
  },
  {
   "id": "J1248",
@@ -99368,11 +98858,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "礻 + 止",
-  "kokler": [
-   "止"
-  ]
+  "dallar": []
  },
  {
   "id": "J1251",
@@ -100475,8 +99961,7 @@
   "dallar": [],
   "parca": "⺮ + 車 + 㔾",
   "kokler": [
-   "竹",
-   "車"
+   "竹"
   ]
  },
  {
@@ -100559,11 +100044,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "阝 + 爫 + ヨ + 心",
-  "kokler": [
-   "心"
-  ]
+  "dallar": []
  },
  {
   "id": "J1266",
@@ -100782,11 +100263,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "釆 + 尺",
-  "kokler": [
-   "尺"
-  ]
+  "dallar": []
  },
  {
   "id": "J1269",
@@ -100869,11 +100346,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "艹 + 亡 + 川",
-  "kokler": [
-   "亡"
-  ]
+  "dallar": []
  },
  {
   "id": "J1270",
@@ -100952,8 +100425,7 @@
   "dallar": [],
   "parca": "石 + 更",
   "kokler": [
-   "石",
-   "更"
+   "石"
   ]
  },
  {
@@ -101236,8 +100708,7 @@
   "dallar": [],
   "parca": "氵 + 帯",
   "kokler": [
-   "水",
-   "帯"
+   "水"
   ]
  },
  {
@@ -101530,11 +101001,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "疒 + 正",
-  "kokler": [
-   "正"
-  ]
+  "dallar": []
  },
  {
   "id": "J1279",
@@ -101690,11 +101157,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺼ + 干",
-  "kokler": [
-   "干"
-  ]
+  "dallar": []
  },
  {
   "id": "J1281",
@@ -101917,7 +101380,6 @@
   "dallar": [],
   "parca": "代 + 衣",
   "kokler": [
-   "代",
    "衣"
   ]
  },
@@ -102395,7 +101857,6 @@
   "dallar": [],
   "parca": "敬 + 馬",
   "kokler": [
-   "敬",
    "馬"
   ]
  },
@@ -102684,7 +102145,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "斉 + 刂",
+  "kokler": [
+   "刀"
+  ]
  },
  {
   "id": "J1294",
@@ -102752,8 +102217,7 @@
   "dallar": [],
   "parca": "氵 + 頼",
   "kokler": [
-   "水",
-   "頼"
+   "水"
   ]
  },
  {
@@ -102839,8 +102303,7 @@
   "dallar": [],
   "parca": "走 + 取",
   "kokler": [
-   "走",
-   "取"
+   "走"
   ]
  },
  {
@@ -103303,7 +102766,6 @@
   "dallar": [],
   "parca": "臣 + 又 + 貝",
   "kokler": [
-   "臣",
    "貝"
   ]
  },
@@ -103978,7 +103440,6 @@
   "dallar": [],
   "parca": "覀 + 革 + 月",
   "kokler": [
-   "革",
    "月"
   ]
  },
@@ -104299,11 +103760,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "力 + 力 + 力 + 月",
-  "kokler": [
-   "力"
-  ]
+  "dallar": []
  },
  {
   "id": "J1315",
@@ -104536,11 +103993,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "牜 + 義",
-  "kokler": [
-   "義"
-  ]
+  "dallar": []
  },
  {
   "id": "J1318",
@@ -104613,7 +104066,7 @@
   "dallar": [],
   "parca": "⻊ + 巨",
   "kokler": [
-   "巨"
+   "足"
   ]
  },
  {
@@ -105144,8 +104597,7 @@
   "dallar": [],
   "parca": "氵 + 農",
   "kokler": [
-   "水",
-   "農"
+   "水"
   ]
  },
  {
@@ -105292,11 +104744,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "鬼 + 未",
-  "kokler": [
-   "未"
-  ]
+  "dallar": []
  },
  {
   "id": "J1328",
@@ -105393,8 +104841,7 @@
   "dallar": [],
   "parca": "女 + 兼",
   "kokler": [
-   "女",
-   "兼"
+   "女"
   ]
  },
  {
@@ -105817,8 +105264,7 @@
   "dallar": [],
   "parca": "雨 + 令",
   "kokler": [
-   "雨",
-   "令"
+   "雨"
   ]
  },
  {
@@ -105979,7 +105425,6 @@
   "dallar": [],
   "parca": "女 + 又 + 心",
   "kokler": [
-   "女",
    "心"
   ]
  },
@@ -106146,8 +105591,7 @@
   "dallar": [],
   "parca": "石 + 林 + 疋",
   "kokler": [
-   "石",
-   "林"
+   "石"
   ]
  },
  {
@@ -106239,7 +105683,6 @@
   "dallar": [],
   "parca": "府 + 肉",
   "kokler": [
-   "府",
    "肉"
   ]
  },
@@ -106323,11 +105766,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "月 + 却",
-  "kokler": [
-   "却"
-  ]
+  "dallar": []
  },
  {
   "id": "J1341",
@@ -106407,8 +105846,7 @@
   "dallar": [],
   "parca": "氵 + 白",
   "kokler": [
-   "水",
-   "白"
+   "水"
   ]
  },
  {
@@ -106738,8 +106176,7 @@
   "dallar": [],
   "parca": "氵 + 骨",
   "kokler": [
-   "水",
-   "骨"
+   "水"
   ]
  },
  {
@@ -107023,11 +106460,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "元 + 頁",
-  "kokler": [
-   "元"
-  ]
+  "dallar": []
  },
  {
   "id": "J1350",
@@ -107189,8 +106622,7 @@
   "dallar": [],
   "parca": "金 + ⺌ + 貝",
   "kokler": [
-   "金",
-   "貝"
+   "金"
   ]
  },
  {
@@ -107335,7 +106767,6 @@
   "dallar": [],
   "parca": "麻 + 手",
   "kokler": [
-   "麻",
    "手"
   ]
  },
@@ -107422,7 +106853,6 @@
   "dallar": [],
   "parca": "厂 + 万 + 力",
   "kokler": [
-   "万",
    "力"
   ]
  },
@@ -107573,8 +107003,7 @@
   "dallar": [],
   "parca": "扌 + 屈",
   "kokler": [
-   "手",
-   "屈"
+   "手"
   ]
  },
  {
@@ -107959,11 +107388,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "疒 + 皮",
-  "kokler": [
-   "皮"
-  ]
+  "dallar": []
  },
  {
   "id": "J1362",
@@ -108278,8 +107703,7 @@
   "dallar": [],
   "parca": "石 + 包",
   "kokler": [
-   "石",
-   "包"
+   "石"
   ]
  },
  {
@@ -109338,11 +108762,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "冫 + 東",
-  "kokler": [
-   "東"
-  ]
+  "dallar": []
  },
  {
   "id": "J1380",
@@ -109415,8 +108835,7 @@
   "dallar": [],
   "parca": "土 + 屈",
   "kokler": [
-   "土",
-   "屈"
+   "土"
   ]
  },
  {
@@ -110820,7 +110239,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "⻊ + 甬",
+  "kokler": [
+   "足"
+  ]
  },
  {
   "id": "J1399",
@@ -121816,11 +121239,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "禾 + 爫 + 彐 + 心",
-  "kokler": [
-   "心"
-  ]
+  "dallar": []
  },
  {
   "id": "J1546",
@@ -121896,11 +121315,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "日 + 业 + 頁",
-  "kokler": [
-   "日"
-  ]
+  "dallar": []
  },
  {
   "id": "J1547",
@@ -123810,7 +123225,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "⻊ + 戋",
+  "kokler": [
+   "足"
+  ]
  },
  {
   "id": "J1573",
@@ -127940,8 +127359,7 @@
   "dallar": [],
   "parca": "氵 + 門 + 王",
   "kokler": [
-   "水",
-   "門"
+   "水"
   ]
  },
  {
@@ -128832,10 +128250,10 @@
    }
   ],
   "dallar": [],
-  "parca": "食 + 几",
   "kokler": [
    "食"
-  ]
+  ],
+  "parca": "飠 + 几"
  },
  {
   "id": "J1639",
@@ -129701,11 +129119,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "宀 + 日 + 女",
-  "kokler": [
-   "女"
-  ]
+  "dallar": []
  },
  {
   "id": "J1651",
@@ -133992,10 +133406,10 @@
    }
   ],
   "dallar": [],
-  "parca": "食 + 我",
   "kokler": [
    "食"
-  ]
+  ],
+  "parca": "飠 + 我"
  },
  {
   "id": "J1709",
@@ -134145,8 +133559,7 @@
   "dallar": [],
   "parca": "穴 + 身 + 弓",
   "kokler": [
-   "穴",
-   "身"
+   "穴"
   ]
  },
  {
@@ -134452,11 +133865,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "父 + 金",
-  "kokler": [
-   "金"
-  ]
+  "dallar": []
  },
  {
   "id": "J1715",
@@ -135652,10 +135061,10 @@
    }
   ],
   "dallar": [],
-  "parca": "食 + 包",
   "kokler": [
    "食"
-  ]
+  ],
+  "parca": "飠 + 包"
  },
  {
   "id": "J1731",
@@ -151724,8 +151133,7 @@
   "dallar": [],
   "parca": "口 + 赤 + 赤",
   "kokler": [
-   "口",
-   "赤"
+   "口"
   ]
  },
  {
@@ -151879,11 +151287,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "⺼ + 重",
-  "kokler": [
-   "重"
-  ]
+  "dallar": []
  },
  {
   "id": "J1951",
@@ -155272,11 +154676,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "口 + 冊 + 司",
-  "kokler": [
-   "司"
-  ]
+  "dallar": []
  },
  {
   "id": "J1997",
@@ -156216,8 +155616,7 @@
   "dallar": [],
   "parca": "日 + 王",
   "kokler": [
-   "日",
-   "王"
+   "日"
   ]
  },
  {
@@ -156778,7 +156177,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "⻊ + 就",
+  "kokler": [
+   "足"
+  ]
  },
  {
   "id": "J2018",
@@ -161559,7 +160962,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "亻 + 堇",
+  "kokler": [
+   "人"
+  ]
  },
  {
   "id": "J2083",
@@ -164282,7 +163689,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "⻊ + 宗",
+  "kokler": [
+   "足"
+  ]
  },
  {
   "id": "J2121",
@@ -166987,8 +166398,7 @@
   "dallar": [],
   "parca": "耳 + 公 + 心",
   "kokler": [
-   "耳",
-   "心"
+   "耳"
   ]
  },
  {
@@ -167606,7 +167016,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "亻 + 呉",
+  "kokler": [
+   "人"
+  ]
  },
  {
   "id": "J2165",
@@ -180295,11 +179709,7 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": [],
-  "parca": "厂 + 亻 + 隹",
-  "kokler": [
-   "人"
-  ]
+  "dallar": []
  },
  {
   "id": "J2327",
@@ -185274,8 +184684,7 @@
   "dallar": [],
   "parca": "亻 + 加",
   "kokler": [
-   "人",
-   "加"
+   "人"
   ]
  },
  {
@@ -189943,7 +189352,11 @@
     "ozel_okunus": false
    }
   ],
-  "dallar": []
+  "dallar": [],
+  "parca": "⻊ + 帝",
+  "kokler": [
+   "足"
+  ]
  },
  {
   "id": "J2450",
@@ -191702,9 +191115,7 @@
   "dallar": [],
   "parca": "亻 + 口 + 川",
   "kokler": [
-   "人",
-   "口",
-   "川"
+   "人"
   ]
  },
  {

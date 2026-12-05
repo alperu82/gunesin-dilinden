@@ -164,7 +164,7 @@ const KOK=new Set([center.kanji,...nums.map(k=>k.kanji),...roots.map(k=>k.kanji)
 const DAL={};
 KANJI.forEach(k=>k.dallar.forEach(d=>{if(KOK.has(d.k))return;(DAL[d.k]??=({...d,ebeveyn:[]})).ebeveyn.push(k.kanji)}));
 KANJI.filter(k=>k.kokler).forEach(k=>{const d=(DAL[k.kanji]??=({k:k.kanji,parca:k.parca,r:k.kun_r||"",tr:k.anlam,grup:k.grup,ebeveyn:[]}));k.kokler.forEach(e=>{if(!d.ebeveyn.includes(e))d.ebeveyn.push(e)})});
-const VAR={"亻":"人","氵":"水","扌":"手"};
+const VAR={"亻":"人","氵":"水","扌":"手","忄":"心","⺮":"竹","灬":"火","刂":"刀","⻊":"足","飠":"食"};
 const kokAna=d=>{let e=d.ebeveyn.find(x=>KOK.has(x)&&[...d.parca].map(c=>VAR[c]||c).includes(x))||d.ebeveyn.find(x=>KOK.has(x));if(!e){let x=d.ebeveyn[0],g=0;while(x&&!KOK.has(x)&&DAL[x]&&g++<5)x=kokAna(DAL[x]);e=x}return e};
 Object.values(DAL).forEach(d=>{const ilk=[...d.parca].map(c=>VAR[c]||c).find(c=>d.ebeveyn.includes(c));d.ana=ilk||d.ebeveyn[0];d.ebeveyn=[d.ana,...d.ebeveyn.filter(e=>e!==d.ana)]});
 Object.values(DAL).forEach(d=>d.kok=kokAna(d));

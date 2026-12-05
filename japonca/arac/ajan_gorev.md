@@ -27,7 +27,7 @@ Yerel sözlük kurulu: `python3 -c "from jamdict import Jamdict; j=Jamdict(); r=
 Kısa Türkçe: kart sayısı, kök/türemiş sayısı, güç dağılımı, ses köprüleri, emin olmadıkların. Kaynak dosyalara (kanji_tum.json, KURALLAR.md, partiler/) DOKUNMA.
 
 ## Ek kurallar (birikmiş kararlar, zorunlu)
-- kokler: yalnız kartı daha önce yazılmış (numarası bu kanjiden küçük) ve kanjide GÖRSEL olarak açıkça, değişmeden seçilen VE anlamca o kökü temsil eden bileşenler. Kabul edilen değişmiş biçimler yalnız: 亻→人, 氵→水 (su anlamındaysa), 扌→手, 忄→心, ⺮→竹, 灬→火 (ateş anlamındaysa), 刂→刀.
+- kokler: yalnız kartı daha önce yazılmış (numarası bu kanjiden küçük) ve kanjide GÖRSEL olarak açıkça, değişmeden seçilen VE anlamca o kökü temsil eden bileşenler. Kabul edilen değişmiş biçimler yalnız: 亻→人, 氵→水 (su anlamındaysa), 扌→手, 忄→心, ⺮→竹, 灬→火 (ateş anlamındaysa), 刂→刀, ⻊→足, 飠→食.
 - Kök sayılmaz: başka parçanın içinde gizli parça; yalnız benzer görünen (罒≠目, 毋≠母, 礻≠示, 衤≠衣, 耂≠老, 氐≠氏); yalnız ses veren (ses bileşeni); farklı anlamda kullanılan (beden anlamındaki ⺼/月 ≠ ay; yeşim anlamındaki 王 ≠ kral; ayak anlamındaki 灬 ≠ ateş). Emin değilsen kök bırak. Tek çizgi parçalar (一 ノ 丨) kök değil.
 - parca: temel CJK karakterleri; Ext-A/B glifi yerine kısa açıklama.
 - ses_kopru: yalnız ses ve anlam birlikte güçlüyse (cha ≈ çay, kuro ≈ kara, tane ≈ tane, kata ≈ katı, kizamu ≈ kazımak); zayıfsa null.
