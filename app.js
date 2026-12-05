@@ -51,7 +51,7 @@
       footer_extra: "",
       f_o: "Durum", o_all: "Tümü", o_left: "Öğrenmediklerim", o_done: "Öğrendiklerim",
       ogr_off: "Öğrendim olarak işaretle", ogr_on: "Öğrendim ✓", learned: "öğrenildi",
-      prog: (n, t) => `Öğrenilen ${n} · kalan ${t - n} · toplam ${t}`, prog_note: "İşaretler bu tarayıcıda, baskı başına saklanır.",
+      prog: (n, t) => `Öğrenilen ${n} · kalan ${t - n} · toplam ${t}`, prog_note: "İşaretler bu tarayıcıda, baskı başına saklanır.", prog_hesap: "İşaretler Claude hesabınıza kayıtlı; her cihazda aynı.",
     },
     fil: {
       skip: "Lumaktaw sa nilalaman", nav_cards: "Mga kard", nav_hece: "Mga kard ng pantig", nav_dl: "I-download", nav_about: "Tungkol",
@@ -91,7 +91,7 @@
       pos: { isim: "pangngalan", fiil: "pandiwa", "sıfat": "pang-uri", zarf: "pang-abay", zamir: "panghalip", edat: "pang-ukol", "sayı": "bilang", selam: "pagbati" },
       f_o: "Katayuan", o_all: "Lahat", o_left: "Hindi ko pa alam", o_done: "Natutunan ko na",
       ogr_off: "Markahan bilang natutunan", ogr_on: "Natutunan ✓", learned: "natutunan",
-      prog: (n, t) => `Natutunan ${n} · natitira ${t - n} · kabuuan ${t}`, prog_note: "Naka-save ang mga marka sa browser na ito, bawat edisyon.",
+      prog: (n, t) => `Natutunan ${n} · natitira ${t - n} · kabuuan ${t}`, prog_note: "Naka-save ang mga marka sa browser na ito, bawat edisyon.", prog_hesap: "Naka-save ang mga marka sa iyong Claude account; pareho sa bawat device.",
     },
     en: {
       skip: "Skip to content", nav_cards: "Cards", nav_hece: "Syllable cards", nav_dl: "Downloads", nav_about: "About",
@@ -131,7 +131,7 @@
       pos: { isim: "noun", fiil: "verb", "sıfat": "adjective", zarf: "adverb", zamir: "pronoun", edat: "preposition", "sayı": "number", selam: "greeting" },
       f_o: "Status", o_all: "All", o_left: "Not learned yet", o_done: "Learned",
       ogr_off: "Mark as learned", ogr_on: "Learned ✓", learned: "learned",
-      prog: (n, t) => `Learned ${n} · left ${t - n} · total ${t}`, prog_note: "Marks are saved in this browser, per edition.",
+      prog: (n, t) => `Learned ${n} · left ${t - n} · total ${t}`, prog_note: "Marks are saved in this browser, per edition.", prog_hesap: "Marks are saved to your Claude account; the same on every device.",
     },
   };
 
@@ -170,7 +170,32 @@
     const m = ogrSet(ed);
     if (m[f]) delete m[f]; else m[f] = Date.now();
     try { localStorage.setItem(OGR_KEY, JSON.stringify(OGR)); } catch (e) {}
+    bulutYaz();
     return !!m[f];
+  }
+  // K19 (2026-12-05): claude.ai'da açılınca işaretler kişinin Claude hesabına kaydedilir (artifact db, kişiye özel)
+  let BREF = null;
+  async function bulutYaz() {
+    if (!BREF) return;
+    try { await BREF.set({ m: OGR, t: Date.now() }); } catch (e) {}
+  }
+  async function bulutBaslat() {
+    try {
+      if (typeof claude === "undefined" || !claude.use) return false;
+      const db = await claude.use("db"), u = await claude.use("user");
+      if (!db || !u) return false;
+      const id = await u.id(); if (!id) return false;
+      const ref = db.collection("data/users/" + id).doc("ogrenme");
+      const sn = await ref.get();
+      const uzak = (sn.exists && sn.data() && sn.data().m) || {};
+      let ilk = true; try { ilk = localStorage.getItem(OGR_KEY + "-senk") !== "1"; } catch (e) {}
+      const yeni = {};
+      for (const ed of new Set([...Object.keys(uzak), ...(ilk ? Object.keys(OGR) : [])])) yeni[ed] = { ...(uzak[ed] || {}), ...(ilk ? OGR[ed] || {} : {}) };
+      OGR = yeni; BREF = ref;
+      try { localStorage.setItem(OGR_KEY, JSON.stringify(OGR)); localStorage.setItem(OGR_KEY + "-senk", "1"); } catch (e) {}
+      if (ilk) await bulutYaz();
+      return true;
+    } catch (e) { BREF = null; return false; }
   }
   const chunkCache = new Map();
   const blobCache = new Map();
@@ -391,7 +416,7 @@
       const gs = S.data.cards.filter((c) => view(c, S.ed).g === S.g), gn = gs.filter((c) => isOgr(c.f)).length;
       h += `<span class="prog-g">${esc(S.g.replace("G", "G ") + " · " + gName(S.g))}: ${gn} / ${gs.length}</span>`;
     }
-    el.innerHTML = h + `<small class="muted">${esc(t("prog_note"))}</small>`;
+    el.innerHTML = h + `<small class="muted">${esc(t(BREF ? "prog_hesap" : "prog_note"))}</small>`;
   }
   function ogrBtnHTML(f) {
     const on = isOgr(f);
@@ -987,6 +1012,7 @@
     }
     S.byF = Object.fromEntries(S.data.cards.map((c) => [c.f, c]));
     applyI18n(); fillSelects(); bind(); renderGrid(); show(false);
+    if (await bulutBaslat()) renderGrid();
   }
   init();
 })();
