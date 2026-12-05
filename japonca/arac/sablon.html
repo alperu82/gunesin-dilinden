@@ -54,6 +54,7 @@ select.chip{padding-right:28px}
 .guc{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;background:var(--indsoft);color:var(--ind)}
 .guc.kaynak{background:var(--sunsoft);color:var(--sun)}
 .m{color:var(--mute);font-size:14px}
+.altnav{display:flex;gap:8px;margin-top:14px;align-items:stretch}.altnav .toggle{margin-top:0;flex:1}.altsn{min-height:48px;border-radius:10px}
 .toggle{width:100%;min-height:48px;margin-top:14px;font:500 16px "Noto Sans JP",sans-serif;border-radius:10px;border:2px solid var(--sun);background:var(--bg);color:var(--sun);cursor:pointer}
 .toggle.on{background:var(--sun);color:#fff}
 .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -293,7 +294,8 @@ ${kart.dallar.length?`${kart.kokler?`<p class="m" style="margin:14px 0 0">Kökle
 <p class="m" style="margin:10px 0 0">GDT okuması sonraki turda eklenecek.</p>
 <p class="m" style="margin:14px 0 0">Kökleri (ilki ana dal)</p><div class="dl">${d.ebeveyn.map(e=>`<button data-k="${esc(e)}" class="${ok(e)?"ok":""}">${esc(e)}</button>`).join("")}</div>`;
   }
-  h+=`<button class="toggle ${o?"on":""}" data-t="${esc(k)}">${o?"Öğrendim ✓":"Öğrendim olarak işaretle"}</button>`;
+  const sn=komsu(1);
+  h+=`<div class="altnav"><button class="toggle ${o?"on":""}" data-t="${esc(k)}">${o?"Öğrendim ✓":"Öğrendim olarak işaretle"}</button><button type="button" class="navb altsn" data-adim="1" ${sn?"":"disabled"} aria-label="Sırada sonraki kanji${sn?": "+esc(sn):""}" title="Sırada sonraki (→)">${sn?esc(sn):""} ›</button></div>`;
   P.innerHTML=navHTML()+h;
   linkle(P);
 }
