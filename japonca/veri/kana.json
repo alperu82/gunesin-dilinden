@@ -1,0 +1,1117 @@
+[
+ {
+  "id": "K01",
+  "hiragana": "あ",
+  "katakana": "ア",
+  "romaji": "a",
+  "tr_okunus": "a",
+  "kutular": [
+   [
+    "a",
+    "yakın",
+    1
+   ]
+  ],
+  "ezber": "yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "安",
+  "okunus_notu": null,
+  "deger_uzun": "a: yakın"
+ },
+ {
+  "id": "K02",
+  "hiragana": "い",
+  "katakana": "イ",
+  "romaji": "i",
+  "tr_okunus": "i",
+  "kutular": [
+   [
+    "i",
+    "yakın",
+    1
+   ]
+  ],
+  "ezber": "yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "以",
+  "okunus_notu": null,
+  "deger_uzun": "i: yakın"
+ },
+ {
+  "id": "K03",
+  "hiragana": "う",
+  "katakana": "ウ",
+  "romaji": "u",
+  "tr_okunus": "u",
+  "kutular": [
+   [
+    "u",
+    "uzak, büyük",
+    1
+   ]
+  ],
+  "ezber": "uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "宇",
+  "okunus_notu": "dudak yuvarlanmadan, ı'ya yakın",
+  "deger_uzun": "u: uzak, büyük alan"
+ },
+ {
+  "id": "K04",
+  "hiragana": "え",
+  "katakana": "エ",
+  "romaji": "e",
+  "tr_okunus": "e",
+  "kutular": [
+   [
+    "e",
+    "yakın",
+    1
+   ]
+  ],
+  "ezber": "yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "衣",
+  "okunus_notu": null,
+  "deger_uzun": "e: yakın"
+ },
+ {
+  "id": "K05",
+  "hiragana": "お",
+  "katakana": "オ",
+  "romaji": "o",
+  "tr_okunus": "o",
+  "kutular": [
+   [
+    "o",
+    "uzak, büyük",
+    1
+   ]
+  ],
+  "ezber": "uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "於",
+  "okunus_notu": null,
+  "deger_uzun": "o: uzak, büyük alan"
+ },
+ {
+  "id": "K06",
+  "hiragana": "か",
+  "katakana": "カ",
+  "romaji": "ka",
+  "tr_okunus": "ka",
+  "kutular": [
+   [
+    "k",
+    "tamamlar",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "加",
+  "okunus_notu": null,
+  "deger_uzun": "k: tamamlar, harekete geçirir · a: yakın"
+ },
+ {
+  "id": "K07",
+  "hiragana": "き",
+  "katakana": "キ",
+  "romaji": "ki",
+  "tr_okunus": "ki",
+  "kutular": [
+   [
+    "k",
+    "tamamlar",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "幾",
+  "okunus_notu": null,
+  "deger_uzun": "k: tamamlar, harekete geçirir · i: yakın"
+ },
+ {
+  "id": "K08",
+  "hiragana": "く",
+  "katakana": "ク",
+  "romaji": "ku",
+  "tr_okunus": "ku",
+  "kutular": [
+   [
+    "k",
+    "tamamlar",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "久",
+  "okunus_notu": "dudak yuvarlanmadan, ı'ya yakın",
+  "deger_uzun": "k: tamamlar, harekete geçirir · u: uzak, büyük alan"
+ },
+ {
+  "id": "K09",
+  "hiragana": "け",
+  "katakana": "ケ",
+  "romaji": "ke",
+  "tr_okunus": "ke",
+  "kutular": [
+   [
+    "k",
+    "tamamlar",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "計",
+  "okunus_notu": null,
+  "deger_uzun": "k: tamamlar, harekete geçirir · e: yakın"
+ },
+ {
+  "id": "K10",
+  "hiragana": "こ",
+  "katakana": "コ",
+  "romaji": "ko",
+  "tr_okunus": "ko",
+  "kutular": [
+   [
+    "k",
+    "tamamlar",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "己",
+  "okunus_notu": null,
+  "deger_uzun": "k: tamamlar, harekete geçirir · o: uzak, büyük alan"
+ },
+ {
+  "id": "K11",
+  "hiragana": "さ",
+  "katakana": "サ",
+  "romaji": "sa",
+  "tr_okunus": "sa",
+  "kutular": [
+   [
+    "s",
+    "geniş alan",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "geniş alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "左",
+  "okunus_notu": null,
+  "deger_uzun": "s: oldukça geniş alan · a: yakın"
+ },
+ {
+  "id": "K12",
+  "hiragana": "し",
+  "katakana": "シ",
+  "romaji": "shi",
+  "tr_okunus": "şi",
+  "kutular": [
+   [
+    "ş",
+    "dar alan",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "dar alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "之",
+  "okunus_notu": null,
+  "deger_uzun": "ş: dar, değişen alan · i: yakın"
+ },
+ {
+  "id": "K13",
+  "hiragana": "す",
+  "katakana": "ス",
+  "romaji": "su",
+  "tr_okunus": "su",
+  "kutular": [
+   [
+    "s",
+    "geniş alan",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "geniş alan + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "寸",
+  "okunus_notu": "dudak yuvarlanmadan, ı'ya yakın",
+  "deger_uzun": "s: oldukça geniş alan · u: uzak, büyük alan"
+ },
+ {
+  "id": "K14",
+  "hiragana": "せ",
+  "katakana": "セ",
+  "romaji": "se",
+  "tr_okunus": "se",
+  "kutular": [
+   [
+    "s",
+    "geniş alan",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "geniş alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "世",
+  "okunus_notu": null,
+  "deger_uzun": "s: oldukça geniş alan · e: yakın"
+ },
+ {
+  "id": "K15",
+  "hiragana": "そ",
+  "katakana": "ソ",
+  "romaji": "so",
+  "tr_okunus": "so",
+  "kutular": [
+   [
+    "s",
+    "geniş alan",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "geniş alan + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "曽",
+  "okunus_notu": null,
+  "deger_uzun": "s: oldukça geniş alan · o: uzak, büyük alan"
+ },
+ {
+  "id": "K16",
+  "hiragana": "た",
+  "katakana": "タ",
+  "romaji": "ta",
+  "tr_okunus": "ta",
+  "kutular": [
+   [
+    "t",
+    "yapıcı",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "yapıcı + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "太",
+  "okunus_notu": null,
+  "deger_uzun": "t: yapıcılık · a: yakın"
+ },
+ {
+  "id": "K17",
+  "hiragana": "ち",
+  "katakana": "チ",
+  "romaji": "chi",
+  "tr_okunus": "çi",
+  "kutular": [
+   [
+    "ç",
+    "dar alan",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "dar alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "知",
+  "okunus_notu": null,
+  "deger_uzun": "ç: dar, değişen alan · i: yakın"
+ },
+ {
+  "id": "K18",
+  "hiragana": "つ",
+  "katakana": "ツ",
+  "romaji": "tsu",
+  "tr_okunus": "tsu",
+  "kutular": [
+   [
+    "ts",
+    "yapıcı",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "yapıcı + uzak, büyük",
+  "guc": "köprü",
+  "dayanak": "—",
+  "yazi_koken": "川",
+  "okunus_notu": "t ve s birlikte, tek hece",
+  "deger_uzun": "ts: tabloda yok; t (yapıcılık) gibi okunur · u: uzak, büyük alan"
+ },
+ {
+  "id": "K19",
+  "hiragana": "て",
+  "katakana": "テ",
+  "romaji": "te",
+  "tr_okunus": "te",
+  "kutular": [
+   [
+    "t",
+    "yapıcı",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "yapıcı + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "天",
+  "okunus_notu": null,
+  "deger_uzun": "t: yapıcılık · e: yakın"
+ },
+ {
+  "id": "K20",
+  "hiragana": "と",
+  "katakana": "ト",
+  "romaji": "to",
+  "tr_okunus": "to",
+  "kutular": [
+   [
+    "t",
+    "yapıcı",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "yapıcı + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "止",
+  "okunus_notu": null,
+  "deger_uzun": "t: yapıcılık · o: uzak, büyük alan"
+ },
+ {
+  "id": "K21",
+  "hiragana": "な",
+  "katakana": "ナ",
+  "romaji": "na",
+  "tr_okunus": "na",
+  "kutular": [
+   [
+    "n",
+    "bitişik",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "bitişik + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "奈",
+  "okunus_notu": null,
+  "deger_uzun": "n: bize bitişik, sınırlı alan · a: yakın"
+ },
+ {
+  "id": "K22",
+  "hiragana": "に",
+  "katakana": "ニ",
+  "romaji": "ni",
+  "tr_okunus": "ni",
+  "kutular": [
+   [
+    "n",
+    "bitişik",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "bitişik + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "仁",
+  "okunus_notu": null,
+  "deger_uzun": "n: bize bitişik, sınırlı alan · i: yakın"
+ },
+ {
+  "id": "K23",
+  "hiragana": "ぬ",
+  "katakana": "ヌ",
+  "romaji": "nu",
+  "tr_okunus": "nu",
+  "kutular": [
+   [
+    "n",
+    "bitişik",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "bitişik + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "奴",
+  "okunus_notu": "dudak yuvarlanmadan, ı'ya yakın",
+  "deger_uzun": "n: bize bitişik, sınırlı alan · u: uzak, büyük alan"
+ },
+ {
+  "id": "K24",
+  "hiragana": "ね",
+  "katakana": "ネ",
+  "romaji": "ne",
+  "tr_okunus": "ne",
+  "kutular": [
+   [
+    "n",
+    "bitişik",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "bitişik + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "祢",
+  "okunus_notu": null,
+  "deger_uzun": "n: bize bitişik, sınırlı alan · e: yakın"
+ },
+ {
+  "id": "K25",
+  "hiragana": "の",
+  "katakana": "ノ",
+  "romaji": "no",
+  "tr_okunus": "no",
+  "kutular": [
+   [
+    "n",
+    "bitişik",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "bitişik + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "乃",
+  "okunus_notu": null,
+  "deger_uzun": "n: bize bitişik, sınırlı alan · o: uzak, büyük alan"
+ },
+ {
+  "id": "K26",
+  "hiragana": "は",
+  "katakana": "ハ",
+  "romaji": "ha",
+  "tr_okunus": "ha",
+  "kutular": [
+   [
+    "h",
+    "tamamlar",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "波",
+  "okunus_notu": null,
+  "deger_uzun": "h: tamamlar, harekete geçirir · a: yakın"
+ },
+ {
+  "id": "K27",
+  "hiragana": "ひ",
+  "katakana": "ヒ",
+  "romaji": "hi",
+  "tr_okunus": "hi",
+  "kutular": [
+   [
+    "h",
+    "tamamlar",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "比",
+  "okunus_notu": null,
+  "deger_uzun": "h: tamamlar, harekete geçirir · i: yakın"
+ },
+ {
+  "id": "K28",
+  "hiragana": "ふ",
+  "katakana": "フ",
+  "romaji": "fu",
+  "tr_okunus": "fu",
+  "kutular": [
+   [
+    "f",
+    "en yakın",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "en yakın + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "不",
+  "okunus_notu": "f ile h arası, dudaklar hafif",
+  "deger_uzun": "f: en yakın alan (m grubu) · u: uzak, büyük alan"
+ },
+ {
+  "id": "K29",
+  "hiragana": "へ",
+  "katakana": "ヘ",
+  "romaji": "he",
+  "tr_okunus": "he",
+  "kutular": [
+   [
+    "h",
+    "tamamlar",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "部",
+  "okunus_notu": null,
+  "deger_uzun": "h: tamamlar, harekete geçirir · e: yakın"
+ },
+ {
+  "id": "K30",
+  "hiragana": "ほ",
+  "katakana": "ホ",
+  "romaji": "ho",
+  "tr_okunus": "ho",
+  "kutular": [
+   [
+    "h",
+    "tamamlar",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "tamamlar + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "保",
+  "okunus_notu": null,
+  "deger_uzun": "h: tamamlar, harekete geçirir · o: uzak, büyük alan"
+ },
+ {
+  "id": "K31",
+  "hiragana": "ま",
+  "katakana": "マ",
+  "romaji": "ma",
+  "tr_okunus": "ma",
+  "kutular": [
+   [
+    "m",
+    "en yakın",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "en yakın + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "末",
+  "okunus_notu": null,
+  "deger_uzun": "m: en yakın alan, sahiplik · a: yakın"
+ },
+ {
+  "id": "K32",
+  "hiragana": "み",
+  "katakana": "ミ",
+  "romaji": "mi",
+  "tr_okunus": "mi",
+  "kutular": [
+   [
+    "m",
+    "en yakın",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "en yakın + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "美",
+  "okunus_notu": null,
+  "deger_uzun": "m: en yakın alan, sahiplik · i: yakın"
+ },
+ {
+  "id": "K33",
+  "hiragana": "む",
+  "katakana": "ム",
+  "romaji": "mu",
+  "tr_okunus": "mu",
+  "kutular": [
+   [
+    "m",
+    "en yakın",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "en yakın + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "武",
+  "okunus_notu": "dudak yuvarlanmadan, ı'ya yakın",
+  "deger_uzun": "m: en yakın alan, sahiplik · u: uzak, büyük alan"
+ },
+ {
+  "id": "K34",
+  "hiragana": "め",
+  "katakana": "メ",
+  "romaji": "me",
+  "tr_okunus": "me",
+  "kutular": [
+   [
+    "m",
+    "en yakın",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "en yakın + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "女",
+  "okunus_notu": null,
+  "deger_uzun": "m: en yakın alan, sahiplik · e: yakın"
+ },
+ {
+  "id": "K35",
+  "hiragana": "も",
+  "katakana": "モ",
+  "romaji": "mo",
+  "tr_okunus": "mo",
+  "kutular": [
+   [
+    "m",
+    "en yakın",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "en yakın + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "毛",
+  "okunus_notu": null,
+  "deger_uzun": "m: en yakın alan, sahiplik · o: uzak, büyük alan"
+ },
+ {
+  "id": "K36",
+  "hiragana": "や",
+  "katakana": "ヤ",
+  "romaji": "ya",
+  "tr_okunus": "ya",
+  "kutular": [
+   [
+    "y",
+    "en yakın",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "en yakın + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "也",
+  "okunus_notu": null,
+  "deger_uzun": "y: en yakın alan (m grubu) · a: yakın"
+ },
+ {
+  "id": "K37",
+  "hiragana": "ゆ",
+  "katakana": "ユ",
+  "romaji": "yu",
+  "tr_okunus": "yu",
+  "kutular": [
+   [
+    "y",
+    "en yakın",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "en yakın + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "由",
+  "okunus_notu": "dudak yuvarlanmadan, ı'ya yakın",
+  "deger_uzun": "y: en yakın alan (m grubu) · u: uzak, büyük alan"
+ },
+ {
+  "id": "K38",
+  "hiragana": "よ",
+  "katakana": "ヨ",
+  "romaji": "yo",
+  "tr_okunus": "yo",
+  "kutular": [
+   [
+    "y",
+    "en yakın",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "en yakın + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "与",
+  "okunus_notu": null,
+  "deger_uzun": "y: en yakın alan (m grubu) · o: uzak, büyük alan"
+ },
+ {
+  "id": "K39",
+  "hiragana": "ら",
+  "katakana": "ラ",
+  "romaji": "ra",
+  "tr_okunus": "ra",
+  "kutular": [
+   [
+    "r",
+    "kesin alan",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "kesin alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "良",
+  "okunus_notu": "l ile r arası, dil bir kez dokunur",
+  "deger_uzun": "r: yakın, kesin alan; ayırt etme · a: yakın"
+ },
+ {
+  "id": "K40",
+  "hiragana": "り",
+  "katakana": "リ",
+  "romaji": "ri",
+  "tr_okunus": "ri",
+  "kutular": [
+   [
+    "r",
+    "kesin alan",
+    1
+   ],
+   [
+    "i",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "kesin alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "利",
+  "okunus_notu": "l ile r arası, dil bir kez dokunur",
+  "deger_uzun": "r: yakın, kesin alan; ayırt etme · i: yakın"
+ },
+ {
+  "id": "K41",
+  "hiragana": "る",
+  "katakana": "ル",
+  "romaji": "ru",
+  "tr_okunus": "ru",
+  "kutular": [
+   [
+    "r",
+    "kesin alan",
+    1
+   ],
+   [
+    "u",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "kesin alan + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "留",
+  "okunus_notu": "l ile r arası, dil bir kez dokunur",
+  "deger_uzun": "r: yakın, kesin alan; ayırt etme · u: uzak, büyük alan"
+ },
+ {
+  "id": "K42",
+  "hiragana": "れ",
+  "katakana": "レ",
+  "romaji": "re",
+  "tr_okunus": "re",
+  "kutular": [
+   [
+    "r",
+    "kesin alan",
+    1
+   ],
+   [
+    "e",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "kesin alan + yakın",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "礼",
+  "okunus_notu": "l ile r arası, dil bir kez dokunur",
+  "deger_uzun": "r: yakın, kesin alan; ayırt etme · e: yakın"
+ },
+ {
+  "id": "K43",
+  "hiragana": "ろ",
+  "katakana": "ロ",
+  "romaji": "ro",
+  "tr_okunus": "ro",
+  "kutular": [
+   [
+    "r",
+    "kesin alan",
+    1
+   ],
+   [
+    "o",
+    "uzak, büyük",
+    0
+   ]
+  ],
+  "ezber": "kesin alan + uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "呂",
+  "okunus_notu": "l ile r arası, dil bir kez dokunur",
+  "deger_uzun": "r: yakın, kesin alan; ayırt etme · o: uzak, büyük alan"
+ },
+ {
+  "id": "K44",
+  "hiragana": "わ",
+  "katakana": "ワ",
+  "romaji": "wa",
+  "tr_okunus": "ua",
+  "kutular": [
+   [
+    "w",
+    "m grubu?",
+    1
+   ],
+   [
+    "a",
+    "yakın",
+    0
+   ]
+  ],
+  "ezber": "m grubu? + yakın",
+  "guc": "köprü",
+  "dayanak": "—",
+  "yazi_koken": "和",
+  "okunus_notu": "Türkçede w yok: 'ua' gibi",
+  "deger_uzun": "w: kitapta yok; v gibi okunur → m grubu · a: yakın"
+ },
+ {
+  "id": "K45",
+  "hiragana": "を",
+  "katakana": "ヲ",
+  "romaji": "wo",
+  "tr_okunus": "o",
+  "kutular": [
+   [
+    "o",
+    "uzak, büyük",
+    1
+   ]
+  ],
+  "ezber": "uzak, büyük",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "遠",
+  "okunus_notu": "bugün 'o' okunur; yalnız nesne eki",
+  "deger_uzun": "o: uzak, büyük alan"
+ },
+ {
+  "id": "K46",
+  "hiragana": "ん",
+  "katakana": "ン",
+  "romaji": "n",
+  "tr_okunus": "n",
+  "kutular": [
+   [
+    "n",
+    "bitişik",
+    1
+   ]
+  ],
+  "ezber": "bitişik",
+  "guc": "kaynak",
+  "dayanak": "saha tab. s.204–207",
+  "yazi_koken": "无",
+  "okunus_notu": "hece sonu genizden n",
+  "deger_uzun": "n: bize bitişik, sınırlı alan"
+ }
+]

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güneşten Kanjiye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin bir çalışma defteri; öğrenen kendi ilerlemesini görür.
+   IDEA: güneş saati / hinomaru: merkezde kızıl güneş 日, çevresinde halkalar.
+   PICTURE: 日 merkezli radyal harita; halka yarıçapları altın oranla (R2 = R1 × φ).
+   COLOUR and TYPE: beyaz zemin, sumi mürekkebi, kızıl güneş, çivit destek; Noto Serif JP kanji, Noto Sans JP metin.
+   LAYOUT: harita | kart paneli = 1.618 : 1; telefonda alt alta. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#1b1c20,#ecebe6);--mute:light-dark(#5d6068,#a3a6ad);--line:light-dark(#dcdde1,#2e3036);--sun:#d7261e;--sunsoft:light-dark(#fbe3e1,#3a1715);--ind:light-dark(#24476b,#8fb4dc);--indsoft:light-dark(#e6eef6,#1b2633);--card:light-dark(#f6f6f4,#1a1b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.2vw,48px) max(5vw,16px);max-width:1320px;margin:0 auto}
+h1{font:700 clamp(30px,4.6vw,46px)/1.05 "Noto Serif JP",serif;margin:0 0 6px;text-wrap:balance}
+h2{font:700 24px/1.2 "Noto Serif JP",serif;margin:0 0 12px}
+.lede{color:var(--mute);margin:0;max-width:68ch}
+.jp{font-family:"Noto Serif JP",serif}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 10px}
+.stat{background:var(--card);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:700 clamp(24px,3.4vw,34px)/1.1 "Noto Serif JP",serif}
+.stat span{color:var(--mute);font-size:14px}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 18px;margin:8px 0 0}
+.bar{font-size:13px;color:var(--mute)}
+.bar i{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:3px;overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--sun)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;align-items:center}
+.chip{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+select.chip{padding-right:28px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.node:focus-visible,button:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.618fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+.mapwrap{position:relative;overflow:hidden;border-radius:16px;background:var(--card);height:clamp(380px,72vh,860px)}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 20px "Noto Sans JP",sans-serif;cursor:pointer}
+.zoom button:focus-visible{outline:3px solid var(--ind)}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.kayiyor{cursor:grabbing}
+@media(prefers-reduced-motion:no-preference){.node{transition:opacity .25s}}
+.node{cursor:pointer}
+.node text{font-family:"Noto Serif JP",serif;fill:var(--ink)}
+.panel{position:sticky;top:16px;background:var(--card);border-radius:16px;padding:20px}
+.big{font:700 88px/1 "Noto Serif JP",serif;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.kut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.kut div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.kut div.ana{border-color:var(--sun);background:var(--sunsoft)}
+.kut b{display:block;font-size:18px}.kut small{color:var(--mute)}
+.guc{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;background:var(--indsoft);color:var(--ind)}
+.guc.kaynak{background:var(--sunsoft);color:var(--sun)}
+.m{color:var(--mute);font-size:14px}
+.toggle{width:100%;min-height:48px;margin-top:14px;font:500 16px "Noto Sans JP",sans-serif;border-radius:10px;border:2px solid var(--sun);background:var(--bg);color:var(--sun);cursor:pointer}
+.toggle.on{background:var(--sun);color:#fff}
+.dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dl button{font:500 20px "Noto Serif JP",serif;min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.dl button.ok{border-color:var(--sun)}
+.oku{margin:12px 0 0;display:grid;gap:2px}.oku b.on{letter-spacing:.02em}.oku b.kun{font-style:italic;font-weight:500}
+.bil{width:100%;border-collapse:collapse;font-size:15px}.bil td{padding:6px 6px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.bil .ref{text-align:right;white-space:nowrap;color:var(--mute);font-size:13px}.ileri{color:var(--ind)}.yeni{opacity:.7}
+.nav{display:grid;grid-template-columns:4.2em auto 1fr auto;align-items:center;gap:8px;margin:-4px 0 8px}
+.nav.gec{margin-bottom:14px}.navl{font-size:13px;color:var(--mute)}.navn{text-align:center;font-size:13px}
+.gecb{min-width:44px;min-height:40px;padding:0 12px;border-radius:10px;border:1px dashed var(--line);background:transparent;color:var(--ink);font:500 17px "Noto Serif JP",serif;cursor:pointer}.gecb:disabled{opacity:.35;cursor:default}
+.kj{font:inherit;color:var(--ind);background:none;border:0;padding:0 1px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;min-width:0}.kj:hover{color:var(--sun)}
+.navb{min-width:44px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 18px "Noto Serif JP",serif;cursor:pointer}
+.navb:disabled{opacity:.35;cursor:default}
+.czrow{display:flex;align-items:center;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.cz{width:88px;height:88px;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
+.ok_{color:var(--mute);font-size:20px}
+.czmini{display:flex;align-items:center;gap:6px;margin:-4px 0 8px}.czmini span{display:flex;align-items:center;gap:3px}.czmini .cz{width:40px;height:40px;border-radius:8px}.czmini b{font-size:16px}
+.kanad{background:var(--card);border-radius:16px;padding:4px 18px}
+.kanad>summary{cursor:pointer;min-height:56px;display:flex;align-items:center;gap:10px;list-style:none}
+.kanad>summary::-webkit-details-marker{display:none}
+.kanad>summary::before{content:"▸";color:var(--sun);font-size:18px;transition:transform .2s}
+.kanad[open]>summary::before{transform:rotate(90deg)}
+.kanad .kh{font:700 22px/1.2 "Noto Serif JP",serif}
+.kanad[open]{padding-bottom:18px}
+.kana{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kc{background:var(--card);border-radius:12px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;border:2px solid transparent}
+.kc.ok{border-color:var(--sun)}
+.kc .h{font:500 40px/1 "Noto Serif JP",serif;grid-row:span 3}
+.kc .t{font-weight:500}.kc .e{font-size:13px;color:var(--mute)}
+.kc label{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px;cursor:pointer}
+.kc input{width:20px;height:20px;accent-color:var(--sun)}
+.hide{display:none!important}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:600px){.prog{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:10px}.big{font-size:72px}}
+@media(prefers-reduced-motion:no-preference){.node circle{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>Güneşten kanjiye</h1>
+<p class="lede">Güneş Dil Teorisi ile Japonca: merkezde <span class="jp">日</span> (güneş), çevresinde GDT anlam halkaları. İlk halkada 一〜十 sayıları, ikinci halkada kök kanjiler, en dışta onlardan türeyen kanjiler var. Kökteki +n rozeti kapalı dalları gösterir: köke dokununca dalları açılır. Halkaların yarıçapları altın oranla büyür. Bir düğüme dokununca kartı açılır.</p>
+<div class="prog" id="prog"></div>
+<div class="bars" id="bars"></div>
+<p class="m" id="senk" style="margin:10px 0 0">İşaretler yalnız bu tarayıcıda saklanıyor.</p>
+<div class="ctl" role="group" aria-label="Filtre">
+<button class="chip" data-f="hepsi" aria-pressed="true">Tümü</button>
+<button class="chip" data-f="kalan" aria-pressed="false">Öğrenmediklerim</button>
+<button class="chip" data-f="ogrenilen" aria-pressed="false">Öğrendiklerim</button>
+<label class="m" for="gsec" style="margin-left:8px">Harita</label>
+<select id="gsec" class="chip"><option value="">Tüm halkalar</option></select>
+<button class="chip" id="hepsi-ac" type="button">Tüm dalları aç</button>
+</div>
+</header>
+<section class="band" style="padding-top:0">
+<div class="main">
+<div class="mapwrap" id="mapwrap"><div class="zoom" role="group" aria-label="Yakınlaştırma"><button type="button" id="z-art" aria-label="Yakınlaştır">+</button><button type="button" id="z-az" aria-label="Uzaklaştır">−</button><button type="button" id="z-sig" aria-label="Tümünü göster">⤢</button><button type="button" id="z-ort" aria-label="Seçili kanjiye ortala">◎</button></div><svg id="map" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="日 merkezli kanji haritası"></svg></div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+</section>
+<section class="band" style="padding-top:0">
+<details id="kana-d" class="kanad"><summary><span class="kh">Kana: 46 hece kartı</span> <span class="m" id="kana-say"></span></summary>
+<p class="lede" style="margin:12px 0 16px">Her hece bir ünsüz ve bir ünlüden oluşur, her birinin GDT alan değeri vardır. Okunuşun yanında katakana biçimi ve hiraganın türediği kanji yer alır.</p>
+<div class="kana" id="kana"></div>
+</details>
+</section>
+<footer class="band">46 kana ve 2.500+ kanji hedefi (2.136 jōyō + en sık jinmeiyō); kartlar partiler halinde ekleniyor. Okunuş, çizgi sayısı ve bileşikler KANJIDIC2 / JMdict (EDRDG, CC BY-SA 4.0) ile doğrulanır. Öğrenme işaretleri Claude hesabına kişiye özel kaydedilir; sayfa sahibi dahil kimse göremez. GDT değerleri Atatürk 1935'e (Alaca 2019) göre verilmiştir. Güç etiketleri: kaynak = saha tablosundan doğrudan, emsal = kitapta benzer çözümleme var, köprü = ezber köprüsü. Kanji sırası kanji60s'ten esinlenir ama ondan farklıdır. Okunuş ve bileşik düzeni Hadamitzky ve Spahn'ın Kanji & Kana kitabındaki gibidir: ON büyük harfle, kun eğik harfle ve eki parantezde; bileşiğin yanındaki sayı, içindeki diğer kanjinin bu listedeki numarasıdır (→ ileride öğrenilecek).</footer>
+<script>
+{
+const KANA=__KANA__;
+const KANJI=__KANJI__;
+const CIZ=__CIZIM__;
+const G={S:"sayılar",G1:"güneş, gün",G2:"ışık, görme",G3:"sıcaklık",G4:"ateş",G5:"büyüklük, kuvvet",G6:"hareket, hayat, zaman",G7:"su, renk",G8:"yer, toprak, beden",G9:"ses, söz",G10:"yokluk, olumsuzluk"};
+const PHI=(1+Math.sqrt(5))/2;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="gdt-jp-ogrenme-v1";
+let L={};try{L=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){L={}}
+let REF=null,yaziyor=false,bekleyen=false;
+function durumYaz(d){const el=document.getElementById("senk");if(!el)return;el.textContent={hesap:"✓ İşaretler Claude hesabına kaydediliyor; her cihazda aynı görünür.",yerel:"İşaretler yalnız bu tarayıcıda saklanıyor (hesap kaydı bu görünümde kullanılamıyor).",bekliyor:"Hesap kaydına ulaşılamıyor; işaretler şimdilik bu tarayıcıda.",hata:"Hesaba kaydedilemedi; işaret bu tarayıcıda duruyor, tekrar denenecek."}[d]||"";el.dataset.d=d}
+async function bulutYaz(){if(!REF)return;if(yaziyor){bekleyen=true;return}yaziyor=true;try{await REF.set({m:{...L},t:Date.now()});durumYaz("hesap")}catch(e){durumYaz("hata")}yaziyor=false;if(bekleyen){bekleyen=false;bulutYaz()}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}bulutYaz()};
+async function bulutBaslat(){
+  try{
+    if(typeof claude==="undefined"||!claude.use){durumYaz("yerel");return}
+    const db=await claude.use("db"),u=await claude.use("user");
+    if(!db||!u){durumYaz("yerel");return}
+    const id=await u.id();if(!id){durumYaz("yerel");return}
+    REF=db.collection("data/users/"+id).doc("ogrenme");
+    const tm=setTimeout(()=>durumYaz("bekliyor"),10000);
+    const sn=await REF.get();clearTimeout(tm);
+    const uzak=(sn.exists&&sn.data()&&sn.data().m)||{};
+    let ilk=true;try{ilk=localStorage.getItem(KEY+"-senk")!=="1"}catch(e){}
+    const yeni=ilk?{...uzak,...L}:{...uzak};
+    const fark=Object.keys(yeni).length!==Object.keys(uzak).length;
+    L=yeni;try{localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem(KEY+"-senk","1")}catch(e){}
+    hepsi();
+    if(fark)await bulutYaz();else durumYaz("hesap");
+  }catch(e){REF=null;durumYaz("yerel")}
+}
+let filtre="hepsi", sec="日", gsec=null, hepsiAcik=null;
+const acik=new Set();
+
+const center=KANJI.find(k=>k.kanji==="日");
+const nums=KANJI.filter(k=>k.grup==="S"&&!k.kokler&&k!==center),roots=KANJI.filter(k=>k!==center&&k.grup!=="S"&&!k.kokler).sort((a,b)=>(+a.grup.slice(1))-(+b.grup.slice(1))||(+a.id.slice(1))-(+b.id.slice(1)));
+const KOK=new Set([center.kanji,...nums.map(k=>k.kanji),...roots.map(k=>k.kanji)]);
+const DAL={};
+KANJI.forEach(k=>k.dallar.forEach(d=>{if(KOK.has(d.k))return;(DAL[d.k]??=({...d,ebeveyn:[]})).ebeveyn.push(k.kanji)}));
+KANJI.filter(k=>k.kokler).forEach(k=>{const d=(DAL[k.kanji]??=({k:k.kanji,parca:k.parca,r:k.kun_r||"",tr:k.anlam,grup:k.grup,ebeveyn:[]}));k.kokler.forEach(e=>{if(!d.ebeveyn.includes(e))d.ebeveyn.push(e)})});
+const VAR={"亻":"人","氵":"水","扌":"手"};
+const kokAna=d=>{let e=d.ebeveyn.find(x=>KOK.has(x)&&[...d.parca].map(c=>VAR[c]||c).includes(x))||d.ebeveyn.find(x=>KOK.has(x));if(!e){let x=d.ebeveyn[0],g=0;while(x&&!KOK.has(x)&&DAL[x]&&g++<5)x=kokAna(DAL[x]);e=x}return e};
+Object.values(DAL).forEach(d=>{const ilk=[...d.parca].map(c=>VAR[c]||c).find(c=>d.ebeveyn.includes(c));d.ana=ilk||d.ebeveyn[0];d.ebeveyn=[d.ana,...d.ebeveyn.filter(e=>e!==d.ana)]});
+Object.values(DAL).forEach(d=>d.kok=kokAna(d));
+if(gsec===null)gsec=roots.length>60?"S":"";
+const dalSay={};Object.values(DAL).forEach(d=>dalSay[d.kok]=(dalSay[d.kok]||0)+1);
+const tumKanji=[center.kanji,...nums.map(r=>r.kanji),...roots.map(r=>r.kanji),...Object.keys(DAL)];
+const grupOf=k=>(KANJI.find(x=>x.kanji===k)||DAL[k]).grup;
+const ok=k=>!!L[k];
+function gorunur(k){return filtre==="hepsi"||(filtre==="kalan"?!ok(k):ok(k))}
+
+let pos={},V=1000,C=500,RN=146,R1=236,R1b=236,R2=368,DV=[];
+function yerlesim(){
+  pos={};
+  const vr=roots.filter(k=>!gsec||k.grup===gsec), vn=(!gsec||gsec==="S")?nums:[];
+  const tumAc=hepsiAcik===null?Object.keys(DAL).length<=48:hepsiAcik;
+  DV=Object.values(DAL).filter(d=>(tumAc||acik.has(d.kok)||d.k===sec||DAL[sec]?.kok===d.kok)&&(vr.some(r=>r.kanji===d.kok)||vn.some(r=>r.kanji===d.kok)||d.kok===center.kanji&&(!gsec||roots.length>60)));
+  const n=vr.length, zig=n>18;
+  R1=Math.max(236,Math.round(n*(zig?40:78)/(2*Math.PI))); R1b=zig?R1+46:R1; RN=Math.round(R1/PHI);
+  R2=Math.max(Math.round(R1*PHI)-14,R1b+110);
+  const tumAcik=hepsiAcik===null?Object.keys(DAL).length<=48:hepsiAcik;
+  const yelpaze={};let satirMax=1;
+  if(!tumAcik){DV.forEach(d=>{(yelpaze[d.kok]??=[]).push(d)});Object.values(yelpaze).forEach(L=>{let i=0,r=0;while(i<L.length){const R=R2+r*54,cap=Math.max(3,Math.floor(1.15*R/62));i+=cap;r++}satirMax=Math.max(satirMax,r)})}
+  const Rmax=DV.length?(tumAcik?R2+54+30:R2+(satirMax-1)*54+30):R1b+40; V=2*(Rmax+24); C=V/2;
+  pos[center.kanji]={x:C,y:C,a:-Math.PI/2,t:"kok"};
+  vn.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/vn.length;pos[k.kanji]={x:C+RN*Math.cos(a),y:C+RN*Math.sin(a),a,t:"kok",n:1}});
+  vr.forEach((k,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(n,1),R=zig&&i%2?R1b:R1;pos[k.kanji]={x:C+R*Math.cos(a),y:C+R*Math.sin(a),a,t:"kok"}});
+  const dl=DV.map(d=>({d,a:(pos[d.kok]||pos[center.kanji]).a}));
+  dl.sort((p,q)=>p.a-q.a);
+  const gap=Math.min(5.4*Math.PI/180,2*Math.PI/Math.max(dl.length,1)*1.9);
+  for(let it=0;it<300&&dl.length>1;it++)for(let i=0;i<dl.length;i++){const p=dl[i],q=dl[(i+1)%dl.length];let df=q.a-p.a;if(i===dl.length-1)df+=2*Math.PI;if(df<gap){const s=(gap-df)/2;p.a-=s;q.a+=s}}
+  if(tumAcik)dl.forEach(({d,a},i)=>{const R=i%2?R2+54:R2;pos[d.k]={x:C+R*Math.cos(a),y:C+R*Math.sin(a),a,t:"dal"}});
+  else Object.entries(yelpaze).forEach(([kk,L])=>{const a0=(pos[kk]||pos[center.kanji]).a;let i=0,r=0;while(i<L.length){const R=R2+r*54,cap=Math.max(3,Math.floor(1.15*R/62)),n=Math.min(cap,L.length-i),st=62/R;for(let j=0;j<n;j++){const a=a0+(j-(n-1)/2)*st;pos[L[i+j].k]={x:C+R*Math.cos(a),y:C+R*Math.sin(a),a,t:"dal"}}i+=n;r++}});
+}
+
+function harita(){
+  yerlesim();
+  const s=document.getElementById("map");
+  
+  let h=Object.keys(pos).some(k=>pos[k].n)?`<circle cx="${C}" cy="${C}" r="${RN}" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>`:"";
+  h+=`<circle cx="${C}" cy="${C}" r="${(R1+R1b)/2}" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>`+(DV.length?`<circle cx="${C}" cy="${C}" r="${R2+27}" fill="none" stroke="var(--line)" stroke-dasharray="3 6"/>`:"");
+  Object.keys(pos).forEach(k=>{const p=pos[k];if(p.t==="kok"&&!p.n&&k!==center.kanji)h+=`<line x1="${C}" y1="${C}" x2="${p.x}" y2="${p.y}" stroke="var(--line)" stroke-width="1.5"/>`});
+  const RL=ilgili(sec);
+  DV.forEach(d=>d.ebeveyn.forEach(e=>{const a=pos[e],b=pos[d.k];if(!a||!b)return;const ana=e===d.ana,on=RL.has(e)&&RL.has(d.k);h+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on?"var(--sun)":"var(--ind)"}" stroke-opacity="${on?.9:ana?.4:.22}" stroke-width="${on?3:ana?1.6:1}" ${ana?"":'stroke-dasharray="5 5"'}/>`}));
+  Object.keys(pos).forEach(k=>{
+    const p=pos[k],kok=p.t==="kok",mer=k===center.kanji,r=mer?70:p.n?22:kok?34:26,o=ok(k),gor=gorunur(k),act=k===sec,ilg=RL.has(k)||mer;
+    const fill=mer?"var(--sun)":o?"var(--sunsoft)":"var(--bg)";
+    const st=act?"var(--ind)":o||mer?"var(--sun)":"var(--line)";
+    const kapali=kok&&!mer&&dalSay[k]&&!DV.some(d=>d.kok===k);
+    h+=`<g class="node" tabindex="0" role="button" aria-label="${esc(k)}${kapali?" +"+dalSay[k]:""}" data-k="${esc(k)}" opacity="${!gor?.12:ilg?1:.3}">
+<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="${st}" stroke-width="${act?4:2}"/>
+<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-size="${mer?78:p.n?24:kok?36:28}" ${mer?'style="fill:#fff"':""}>${esc(k)}</text>
+${o&&!mer?`<circle cx="${p.x+r*.72}" cy="${p.y-r*.72}" r="9" fill="var(--sun)"/><path d="M${p.x+r*.72-4} ${p.y-r*.72} l3 3 l5 -6" stroke="#fff" stroke-width="2" fill="none"/>`:""}
+${kapali?`<rect x="${p.x+r*.45}" y="${p.y+r*.45}" width="${String(dalSay[k]).length*9+16}" height="20" rx="10" fill="var(--ind)"/><text x="${p.x+r*.45+(String(dalSay[k]).length*9+16)/2}" y="${p.y+r*.45+10}" text-anchor="middle" dominant-baseline="central" font-size="13" style="fill:#fff;font-family:'Noto Sans JP',sans-serif">+${dalSay[k]}</text>`:""}
+</g>`});
+  s.innerHTML=h;
+  if(vbV!==V){vbV=V;vb={x:0,y:0,w:V,h:V}}
+  odakla(sec);
+  const hb=document.getElementById("hepsi-ac");if(hb)hb.textContent=(hepsiAcik===null?Object.keys(DAL).length<=48:hepsiAcik)?"Dalları kapat":"Tüm dalları aç";
+}
+function ilgili(k){const R=new Set([k]);if(DAL[k])DAL[k].ebeveyn.forEach(e=>R.add(e));Object.values(DAL).forEach(d=>{if(d.ebeveyn.includes(k))R.add(d.k)});const kt=KANJI.find(x=>x.kanji===k);if(kt&&kt.kokler)kt.kokler.forEach(e=>R.add(e));return R}
+let vb={x:0,y:0,w:1000,h:1000},vbV=0,anim=0;
+const hareketAz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function oran(){const el=document.getElementById("mapwrap");return el.clientHeight/Math.max(el.clientWidth,1)}
+function uygula(){document.getElementById("map").setAttribute("viewBox",`${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`)}
+function hedefe(t,sure=380){cancelAnimationFrame(anim);const o=oran();t.h=t.w*o;if(hareketAz||!sure){vb=t;uygula();return}const b={...vb},t0=performance.now();const ad=n=>{const q=Math.min(1,(n-t0)/sure),e=1-Math.pow(1-q,3);vb={x:b.x+(t.x-b.x)*e,y:b.y+(t.y-b.y)*e,w:b.w+(t.w-b.w)*e,h:b.h+(t.h-b.h)*e};uygula();if(q<1)anim=requestAnimationFrame(ad)};anim=requestAnimationFrame(ad)}
+function kutuyaSigdir(ks,pad){const ps=ks.map(k=>pos[k]).filter(Boolean);if(!ps.length)return;let x0=Math.min(...ps.map(p=>p.x))-pad,x1=Math.max(...ps.map(p=>p.x))+pad,y0=Math.min(...ps.map(p=>p.y))-pad,y1=Math.max(...ps.map(p=>p.y))+pad;const o=oran();let w=Math.max(x1-x0,(y1-y0)/o,720);const cx=(x0+x1)/2,cy=(y0+y1)/2;hedefe({x:cx-w/2,y:cy-w*o/2,w})}
+function odakla(k){if(!pos[k]||k===center.kanji&&!DV.length){tumu(0);return}kutuyaSigdir([...ilgili(k)],90)}
+function tumu(sure){const o=oran();const w=Math.max(V,V/o);hedefe({x:(V-w)/2,y:(V-w*o)/2,w},sure)}
+function yakin(f,cx,cy){const o=oran();if(cx===undefined){cx=vb.x+vb.w/2;cy=vb.y+vb.h/2}const w=Math.min(Math.max(vb.w*f,220),Math.max(V,V/o)*1.6);const kx=(cx-vb.x)/vb.w,ky=(cy-vb.y)/vb.h;cancelAnimationFrame(anim);vb={x:cx-kx*w,y:cy-ky*w*o,w,h:w*o};uygula()}
+function svgNokta(ev){const r=document.getElementById("map").getBoundingClientRect(),o=oran();const sc=Math.max(vb.w/r.width,vb.h/r.height);const ox=(r.width*sc-vb.w)/2,oy=(r.height*sc-vb.h)/2;return{x:vb.x-ox+(ev.clientX-r.left)*sc,y:vb.y-oy+(ev.clientY-r.top)*sc,sc}}
+function sec_(k,tikla=true){
+  sec=k;
+  const kalab=roots.length>60, gs=document.getElementById("gsec");
+  if(kalab){const r=DAL[k]?DAL[k].kok:k;const g=r===center.kanji?(gsec||"S"):nums.some(n=>n.kanji===r)?"S":grupOf(r);if(g!==gsec){gsec=g;if(gs)gs.value=g}if(tikla&&KOK.has(k)&&dalSay[k]){acik.has(k)?acik.delete(k):acik.add(k)}return}
+  if(DAL[k]){const r=DAL[k].kok;if(gsec&&grupOf(r)!==gsec&&!(gsec==="S"&&nums.some(n=>n.kanji===r)))gsec=kalab&&r!==center.kanji?grupOf(r):"";if(gs)gs.value=gsec}
+  else if(tikla&&KOK.has(k)&&dalSay[k]){acik.has(k)?acik.delete(k):acik.add(k)}
+  if(KOK.has(k)&&gsec&&k!==center.kanji&&grupOf(k)!==gsec&&!(gsec==="S"&&nums.some(n=>n.kanji===k))){gsec=kalab?grupOf(k):"";if(gs)gs.value=gsec}
+}
+
+const NO={};KANJI.forEach(x=>NO[x.kanji]=+x.id.slice(1));
+function ref(w,self){return [...w].filter(c=>/\p{Script=Han}/u.test(c)&&c!==self&&c!=="々").map(c=>NO[c]?(NO[c]<NO[self]?`<span title="önceden öğrenildi">${NO[c]}</span>`:`<span class="ileri" title="ileride">→${NO[c]}</span>`):DAL[c]?`<span class="ileri" title="türeyen kanji">${esc(c)}</span>`:`<span class="yeni" title="henüz listede yok">${esc(c)}</span>`).join(" ")}
+const svgK=(ic)=>`<svg viewBox="0 0 100 100" class="cz" aria-hidden="true">${ic}</svg>`;
+const glif=(k,renk)=>`<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="84" style="font-family:'Noto Serif JP',serif;fill:${renk}">${esc(k)}</text>`;
+const SIRA=KANJI.slice().sort((a,b)=>(+a.id.slice(1))-(+b.id.slice(1))).map(x=>x.kanji);
+function komsu(d){const L=SIRA.filter(k=>k===sec||gorunur(k));let i=L.indexOf(sec);if(i<0){const n=SIRA.indexOf(sec);i=L.findIndex(k=>SIRA.indexOf(k)>n)-(d>0?1:0)}const j=i+d;return j>=0&&j<L.length?L[j]:null}
+function navHTML(){const o=komsu(-1),s_=komsu(1),n=SIRA.indexOf(sec),g0=gecmis[gidx-1],g1=gecmis[gidx+1];
+return `<div class="nav" role="group" aria-label="Öğrenme sırası"><span class="navl">Sıra</span><button type="button" class="navb" data-adim="-1" ${o?"":"disabled"} aria-label="Sırada önceki kanji${o?": "+esc(o):""}" title="Sırada önceki (←)">‹ ${o?esc(o):""}</button><span class="m navn">${n>=0?(n+1)+" / "+SIRA.length:"—"}</span><button type="button" class="navb" data-adim="1" ${s_?"":"disabled"} aria-label="Sırada sonraki kanji${s_?": "+esc(s_):""}" title="Sırada sonraki (→)">${s_?esc(s_):""} ›</button></div>
+<div class="nav gec" role="group" aria-label="Gezinme geçmişi"><span class="navl">Geçmiş</span><button type="button" class="gecb" data-gec="-1" ${g0?"":"disabled"} aria-label="Önce baktığın kanji${g0?": "+esc(g0):""}" title="Geri (Alt + ←)">↶ ${g0?esc(g0):""}</button><span class="m navn">baktıkların</span><button type="button" class="gecb" data-gec="1" ${g1?"":"disabled"} aria-label="Sonra baktığın kanji${g1?": "+esc(g1):""}" title="İleri (Alt + →)">${g1?esc(g1):""} ↷</button></div>`}
+let gecmis=["日"],gidx=0;
+function git(k,o={}){if(!k||!(KANJI.some(x=>x.kanji===k)||DAL[k]))return;const kayit=o.kayit!==false;
+  if(kayit&&k!==gecmis[gidx]){gecmis=gecmis.slice(0,gidx+1);gecmis.push(k);if(gecmis.length>300){gecmis.shift()}gidx=gecmis.length-1}
+  if(o.tikla){sec_(k,true)}else{acik.clear();sec_(k,false);acik.clear();if(DAL[k])acik.add(DAL[k].kok);else if(dalSay[k])acik.add(k)}
+  harita();panel();if(o.odak){const b=document.querySelector(o.odak);if(b&&!b.disabled)b.focus()}}
+function adim(d){const k=komsu(d);if(k)git(k,{odak:`.navb[data-adim="${d}"]`})}
+function gecAdim(d){const j=gidx+d;if(j<0||j>=gecmis.length)return;gidx=j;git(gecmis[j],{kayit:false,odak:`.gecb[data-gec="${d}"]`})}
+function linkle(P){const ok_=c=>c!==sec&&(NO[c]||DAL[c]);const w=document.createTreeWalker(P,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("button,.big,.nav,svg,.ref"))return NodeFilter.FILTER_REJECT;return /[\u3400-\u9fff]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{const t=n.nodeValue;if(![...t].some(ok_))return;const f=document.createDocumentFragment();let buf="";for(const c of t){if(ok_(c)){if(buf){f.append(buf);buf=""}const b=document.createElement("button");b.type="button";b.className="kj";b.dataset.k=c;b.textContent=c;b.setAttribute("aria-label",c+" kartına git");f.append(b)}else buf+=c}if(buf)f.append(buf);n.replaceWith(f)})}
+function cizimHTML(k,kart){
+  const R=CIZ.resim||{};
+  if(R[k])return `<div class="czrow" role="img" aria-label="${esc(k)} çizimi">${svgK(R[k])}<span class="ok_">→</span>${svgK(`<g opacity=".38">${R[k]}</g>`+glif(k,"var(--sun)"))}<span class="ok_">→</span>${svgK(glif(k,"var(--ink)"))}</div>${CIZ.not&&CIZ.not[k]?`<p class="m" style="margin:4px 0 0">${esc(CIZ.not[k])}</p>`:""}`;
+  const par=(kart&&kart.kokler)||(DAL[k]&&DAL[k].ebeveyn)||[];
+  const S=CIZ.sahne||{};
+  if(S[k]){const serit=par.length?`<div class="czmini">${par.map(p=>`<span>${R[p]?svgK(R[p]):""}<b class="jp">${esc(p)}</b></span>`).join('<span class="ok_">+</span>')}</div>`:"";return `<div class="czrow" role="img" aria-label="${esc(k)} sahnesi">${svgK(S[k])}<span class="ok_">→</span>${svgK(`<g opacity=".38">${S[k]}</g>`+glif(k,"var(--sun)"))}<span class="ok_">→</span>${svgK(glif(k,"var(--ink)"))}</div>${serit}${CIZ.not&&CIZ.not[k]?`<p class="m" style="margin:4px 0 0">${esc(CIZ.not[k])}</p>`:""}`}
+  if(!par.length||!par.some(p=>R[p]))return "";
+  return `<div class="czrow" role="img" aria-label="${esc(k)} = ${esc(par.join(" + "))}">${par.map(p=>svgK(R[p]||glif(p,"var(--ink)"))).join('<span class="ok_">+</span>')}<span class="ok_">=</span>${svgK(glif(k,"var(--sun)"))}</div>`;
+}
+function kutular(ks){return `<div class="kut">${ks.map(k=>`<div class="${k[2]?"ana":""}"><b>${esc(k[0])}</b><small>${esc(k[1])}</small></div>`).join("")}</div>`}
+
+function panel(){
+  const P=document.getElementById("panel"),k=sec,kart=KANJI.find(x=>x.kanji===k),d=DAL[k],o=ok(k);
+  let h="";
+  if(kart){
+    h=cizimHTML(k,kart)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${esc(kart.anlam)}</div><div class="m">No. ${+kart.id.slice(1)} · ${esc(kart.grup)} · ${esc(G[kart.grup])} · ${kart.cizgi} çizgi</div></div></div>
+<div class="oku">${kart.okunuslar.map(o=>`<div><b class="${o.tip}">${esc(o.r)}</b> <span class="jp m">${esc(o.kana)}</span> <span>– ${esc(o.anlam)}</span></div>`).join("")}</div>
+<p style="margin:12px 0 0"><span class="m">GDT okuması</span> <b>${esc(kart.seg)}</b> <span class="guc ${esc(kart.guc)}">${esc(kart.guc)}</span></p>
+${kutular(kart.kutular)}
+<p style="margin:0;font-size:18px">${esc(kart.ezber)}</p>
+${kart.ses_kopru?`<p style="margin:8px 0 0"><span class="m">Ses köprüsü</span> ${esc(kart.ses_kopru)}</p>`:""}
+<p class="m" style="margin:8px 0 0">Dayanak: ${esc(kart.dayanak)}${kart.not?" · "+esc(kart.not):""}</p>
+<p class="m" style="margin:14px 0 4px">Bileşik kelimeler</p><table class="bil">${kart.bilesikler.map(b=>`<tr><td class="jp" style="font-size:20px">${esc(b.jp)}</td><td><span class="jp m">${esc(b.kana)}</span><br>${esc(b.r)}${b.ozel_okunus?' <span class="m">(özel okunuş)</span>':""}</td><td>${esc(b.tr)}</td><td class="ref">${ref(b.jp,k)}</td></tr>`).join("")}</table>
+${kart.dallar.length?`${kart.kokler?`<p class="m" style="margin:14px 0 0">Kökleri (ilki ana dal) · ${esc(kart.parca)}</p><div class="dl">${kart.kokler.map(e=>`<button data-k="${esc(e)}" class="${ok(e)?"ok":""}">${esc(e)}</button>`).join("")}</div>`:""}
+<p class="m" style="margin:14px 0 0">Bundan türeyenler</p><div class="dl">${kart.dallar.map(x=>`<button data-k="${esc(x.k)}" class="${ok(x.k)?"ok":""}" aria-label="${esc(x.k)} ${esc(x.tr)}">${esc(x.k)}</button>`).join("")}</div>`:""}`;
+  }else if(d){
+    h=cizimHTML(k,null)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${esc(d.tr)}</div><div class="m">${esc(d.grup)} · ${esc(G[d.grup])}</div></div></div>
+<p style="margin:12px 0 0"><span class="m">Parçalar</span> <span class="jp" style="font-size:20px">${esc(d.parca)}</span></p>
+<p style="margin:6px 0 0"><span class="m">Okunuş</span> ${esc(d.r)}</p>
+<p class="m" style="margin:10px 0 0">GDT okuması sonraki turda eklenecek.</p>
+<p class="m" style="margin:14px 0 0">Kökleri (ilki ana dal)</p><div class="dl">${d.ebeveyn.map(e=>`<button data-k="${esc(e)}" class="${ok(e)?"ok":""}">${esc(e)}</button>`).join("")}</div>`;
+  }
+  h+=`<button class="toggle ${o?"on":""}" data-t="${esc(k)}">${o?"Öğrendim ✓":"Öğrendim olarak işaretle"}</button>`;
+  P.innerHTML=navHTML()+h;
+  linkle(P);
+}
+
+function kana(){const ks=KANA.filter(x=>ok("kana:"+x.hiragana)).length;const ke=document.getElementById("kana-say");if(ke)ke.textContent=`· öğrenilen ${ks} / ${KANA.length}`;if(!document.getElementById("kana-d").open)return;
+  document.getElementById("kana").innerHTML=KANA.map(x=>{const id="kana:"+x.hiragana,o=ok(id);return `<div class="kc ${o?"ok":""} ${gorunur(id)?"":"hide"}">
+<span class="h">${esc(x.hiragana)}</span><span class="t">${esc(x.tr_okunus)} <span class="m jp">${esc(x.katakana)} · ${esc(x.yazi_koken)}</span></span>
+<span class="e">${esc(x.ezber)}</span><span class="e">${x.okunus_notu?esc(x.okunus_notu):"&nbsp;"} <span class="guc ${esc(x.guc)}" style="font-size:11px">${esc(x.guc)}</span></span>
+<label><input type="checkbox" data-t="${esc(id)}" ${o?"checked":""}> Öğrendim</label></div>`}).join("");
+}
+
+function ilerleme(){
+  const kanaIds=KANA.map(x=>"kana:"+x.hiragana);
+  const say=a=>a.filter(ok).length;
+  const top=kanaIds.length+tumKanji.length, og=say(kanaIds)+say(tumKanji);
+  document.getElementById("prog").innerHTML=`<div class="stat"><b>${og}</b><span>öğrenilen</span></div><div class="stat"><b>${top-og}</b><span>kalan</span></div><div class="stat"><b>${top}</b><span>toplam kart</span></div>`;
+  const satir=(ad,arr)=>{const n=say(arr),t=arr.length;return `<div class="bar">${esc(ad)} · ${n}/${t}<i><u style="width:${t?n/t*100:0}%"></u></i></div>`};
+  let b=satir("Kana",kanaIds)+satir("Sayılar",nums.map(r=>r.kanji))+satir("Kök kanji",[center.kanji,...roots.map(r=>r.kanji)])+satir("Türeyen kanji",Object.keys(DAL));
+  Object.keys(G).forEach(g=>{const arr=tumKanji.filter(k=>grupOf(k)===g);if(arr.length)b+=satir(g+" "+G[g],arr)});
+  document.getElementById("bars").innerHTML=b;
+}
+
+document.getElementById("gsec").innerHTML+=Object.keys(G).filter(g=>KANJI.some(k=>k.grup===g)).map(g=>`<option value="${g}">${g} · ${esc(G[g])}</option>`).join("");
+document.getElementById("gsec").value=gsec;
+document.getElementById("gsec").addEventListener("change",e=>{gsec=e.target.value;harita()});
+document.getElementById("hepsi-ac").addEventListener("click",()=>{const cur=hepsiAcik===null?Object.keys(DAL).length<=48:hepsiAcik;hepsiAcik=!cur;acik.clear();harita()});
+{
+  const m=document.getElementById("map"),P=new Map();let bas=null,kaydi=false,pinch=null;
+  m.addEventListener("pointerdown",e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1){bas={x:e.clientX,y:e.clientY,vb:{...vb}};kaydi=false}if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),w:vb.w}}});
+  m.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===2&&pinch){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const mid=svgNokta({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2});yakin(pinch.w*pinch.d/Math.max(d,1)/vb.w,mid.x,mid.y);kaydi=true;return}
+    if(P.size===1&&bas){const dx=e.clientX-bas.x,dy=e.clientY-bas.y;if(!kaydi&&Math.hypot(dx,dy)<6)return;if(!kaydi){kaydi=true;m.classList.add("kayiyor");try{m.setPointerCapture(e.pointerId)}catch(_){}}cancelAnimationFrame(anim);const sc=svgNokta(e).sc;vb={...bas.vb,x:bas.vb.x-dx*sc,y:bas.vb.y-dy*sc,h:vb.h};uygula()}});
+  const bit=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null;if(!P.size){m.classList.remove("kayiyor");setTimeout(()=>{kaydi=false},0);bas=null}};
+  m.addEventListener("pointerup",bit);m.addEventListener("pointercancel",bit);
+  m.addEventListener("click",e=>{if(kaydi){e.stopPropagation();e.preventDefault()}},true);
+  m.addEventListener("wheel",e=>{e.preventDefault();const p=svgNokta(e);yakin(Math.exp(e.deltaY*0.0015),p.x,p.y)},{passive:false});
+  document.getElementById("z-art").onclick=()=>yakin(1/1.4);
+  document.getElementById("z-az").onclick=()=>yakin(1.4);
+  document.getElementById("z-sig").onclick=()=>tumu();
+  document.getElementById("z-ort").onclick=()=>odakla(sec);
+  addEventListener("resize",()=>{const o=oran();vb.h=vb.w*o;uygula()});
+}
+document.getElementById("kana-d").addEventListener("toggle",e=>{if(e.target.open)kana()});
+function hepsi(){harita();panel();kana();ilerleme()}
+function degis(id){if(L[id])delete L[id];else L[id]=Date.now();save();hepsi()}
+
+document.addEventListener("click",e=>{
+  const kj=e.target.closest(".kj");if(kj){git(kj.dataset.k);return}
+  const gb=e.target.closest(".gecb");if(gb){gecAdim(+gb.dataset.gec);return}
+  const n=e.target.closest(".node,.dl button");if(n){git(n.dataset.k,{tikla:!!n.closest(".node")});if(innerWidth<=900&&n.closest(".node"))document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const nb=e.target.closest(".navb");if(nb){adim(+nb.dataset.adim);return}
+  const t=e.target.closest(".toggle");if(t){degis(t.dataset.t);return}
+  const c=e.target.closest(".chip");if(c){filtre=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));hepsi()}
+});
+document.addEventListener("change",e=>{const t=e.target.closest("input[data-t]");if(t)degis(t.dataset.t)});
+document.addEventListener("keydown",e=>{if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();const d=e.key==="ArrowRight"?1:-1;if(e.altKey)gecAdim(d);else adim(d);return}const n=e.target.closest&&e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();git(n.dataset.k,{tikla:true})}});
+hepsi();
+bulutBaslat();
+}
+</script>
+</body>
+</html>

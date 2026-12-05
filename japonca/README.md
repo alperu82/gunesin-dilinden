@@ -1,0 +1,14 @@
+# Güneşten Kanjiye — Japonca kolu (K18–K22)
+
+Türkçe bilenler için Güneş Dil Teorisi (GDT) yöntemiyle Japonca: 46 kana ve 2.500+ kanji hedefi (2.136 jōyō + en sık jinmeiyō). Kartlar partiler halinde ekleniyor.
+
+- **Sayfa:** `index.html` — 日 merkezli kanji haritası, kartlar, çizimler, öğrenme işareti. GitHub Pages'te öğrenme işaretleri tarayıcıda saklanır; claude.ai sürümünde Claude hesabına kaydedilir.
+- **Veri:** `veri/kanji_tum.json` (kanji kartları), `veri/kana.json`, `veri/cizim_tum.json` (kök resimleri ve sahneler; kart verisinden ayrı katman, K21).
+- **Araçlar:** `arac/` — sayfa şablonu, derleme ve birleştirme betikleri, sıralama, ajan kuralları (`KURALLAR.md`, `CIZIM_KURALLAR.md`, `ajan_gorev.md`).
+
+## Kaynaklar ve lisans
+- GDT değerleri: Atatürk, *Güneş-Dil Teorisi* (1935), Alaca Yayınları 2019 baskısı. Kitabın metni yayımlanmaz.
+- Okunuş, çizgi sayısı ve bileşik doğrulaması: KANJIDIC2 ve JMdict — © Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0.
+- Okunuş ve bileşik düzeni Hadamitzky & Spahn, *Kanji & Kana* biçiminden esinlenir; kitabın listeleri kopyalanmaz. Harita sırası kanji60s'ten esinlenir, aynısı değildir.
+- Proje içeriği: CC BY-NC-SA 4.0 (K16). EDRDG verisinin CC BY-SA koşullarıyla uyum yayın öncesi ayrıca denetlenecek.
+- Yapay zekâ notu: Claude (Anthropic) desteğiyle hazırlandı; denetim sürüyor.
