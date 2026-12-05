@@ -10,5 +10,6 @@ Türkçe bilenler için Güneş Dil Teorisi (GDT) yöntemiyle Japonca: 46 kana v
 - GDT değerleri: Atatürk, *Güneş-Dil Teorisi* (1935), Alaca Yayınları 2019 baskısı. Kitabın metni yayımlanmaz.
 - Okunuş, çizgi sayısı ve bileşik doğrulaması: KANJIDIC2 ve JMdict — © Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0.
 - Okunuş ve bileşik düzeni Hadamitzky & Spahn, *Kanji & Kana* biçiminden esinlenir; kitabın listeleri kopyalanmaz. Harita sırası kanji60s'ten esinlenir, aynısı değildir.
+- Seyrek parça karakterleri (𠆢 vb.) için sayfaya gömülü küçük yazı tipi alt kümesi: Noto Serif CJK JP — © Adobe / Google, SIL Open Font License 1.1.
 - Proje içeriği: CC BY-NC-SA 4.0 (K16). EDRDG verisinin CC BY-SA koşullarıyla uyum yayın öncesi ayrıca denetlenecek.
 - Yapay zekâ notu: Claude (Anthropic) desteğiyle hazırlandı; denetim sürüyor.
