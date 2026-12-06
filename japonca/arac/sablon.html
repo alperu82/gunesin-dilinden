@@ -57,7 +57,8 @@ select.chip{padding-right:28px}
 .cm{margin:0;padding:10px 8px;border-radius:10px;font-size:22px;line-height:2.3}
 .cm.isik{background:var(--sunsoft);transition:background 1.2s}
 .cm .tr{display:block;font:15px/1.5 "Noto Sans JP",system-ui,sans-serif;color:var(--mute);margin-top:-4px}
-.okv.rt-gizli rt{visibility:hidden}.okv.tr-gizli .tr{display:none}
+.okv.rt-gizli rt{visibility:hidden}.okv.tr-gizli .cm:not(.acik) .tr{display:none}
+.trb{display:block;font:13px/1 "Noto Sans JP",system-ui,sans-serif;color:var(--ind);background:none;border:0;padding:6px 0 2px;cursor:pointer;min-height:28px}.okv:not(.tr-gizli) .trb{display:none}
 .okv rt{font-size:11px;color:var(--mute)}
 .okj{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;border-bottom:2px dotted var(--ind);line-height:1}
 .okj.yeni{border-bottom:2px solid var(--sun)}.okj.ok{border-bottom-color:transparent;color:var(--ind)}
@@ -302,7 +303,7 @@ const OKUMA=__OKUMA__;
 const MET=OKUMA.metinler||[];
 const GECIS={};MET.forEach(m=>m.cumleler.forEach((c,i)=>c.t.forEach(t=>{for(const ch of t[0]){if(!NO[ch])continue;const a=(GECIS[ch]??=[]);if(!a.some(x=>x.n===m.no))a.push({n:m.no,c:i})}})));
 let okAcik=null,donus=null;try{const v=JSON.parse(localStorage.getItem("gdt-jp-okuma")||"null");if(v&&MET.some(m=>m.no===v))okAcik=v}catch(e){}
-let okRt=true,okTr=true;
+let okRt=true,okTr=false;
 const okSakla=()=>{try{localStorage.setItem("gdt-jp-okuma",JSON.stringify(okAcik))}catch(e){}};
 function okTok(t,m){const [y,r]=t;const yeni=c=>NO[c]>=m.aralik[0]&&NO[c]<=m.aralik[1];
   const ic=[...y].map(c=>NO[c]?`<button type="button" class="okj${yeni(c)?" yeni":""}${ok(c)?" ok":""}" data-k="${esc(c)}" aria-label="${esc(c)} kartı">${esc(c)}</button>`:esc(c)).join("");
@@ -312,9 +313,9 @@ function okuma(){const B=document.getElementById("okuma");if(!B)return;
   const m=MET.find(x=>x.no===okAcik);
   if(!m){B.innerHTML=`<div class="okl">${MET.map(x=>{const ks=SIRA.slice(x.aralik[0]-1,x.aralik[1]),n=ks.filter(ok).length;return `<button type="button" data-okn="${x.no}"><b>Okuma ${x.no} · kanji ${x.aralik[0]}–${x.aralik[1]}</b><span class="jp">${esc(x.baslik.jp.map(t=>t[0]).join(""))}</span>${esc(x.baslik.tr)}<i><u style="width:${ks.length?n/ks.length*100:0}%"></u></i></button>`}).join("")}</div>`;return}
   const i=MET.indexOf(m),o=MET[i-1],s_=MET[i+1];
-  B.innerHTML=`<div class="okv${okRt?"":" rt-gizli"}${okTr?"":" tr-gizli"}" lang="ja"><div class="ust"><button type="button" class="chip" data-okn="0">Tüm metinler</button><button type="button" class="chip" data-okn="${o?o.no:""}" ${o?"":"disabled"}>‹ Önceki</button><button type="button" class="chip" data-okn="${s_?s_.no:""}" ${s_?"":"disabled"}>Sonraki ›</button><button type="button" class="chip" id="ok-rt" aria-pressed="${okRt}">Okunuş</button><button type="button" class="chip" id="ok-tr" aria-pressed="${okTr}">Çeviri</button></div>
+  B.innerHTML=`<div class="okv${okRt?"":" rt-gizli"}${okTr?"":" tr-gizli"}" lang="ja"><div class="ust"><button type="button" class="chip" data-okn="0">Tüm metinler</button><button type="button" class="chip" data-okn="${o?o.no:""}" ${o?"":"disabled"}>‹ Önceki</button><button type="button" class="chip" data-okn="${s_?s_.no:""}" ${s_?"":"disabled"}>Sonraki ›</button><button type="button" class="chip" id="ok-rt" aria-pressed="${okRt}">Okunuş</button><button type="button" class="chip" id="ok-tr" aria-pressed="${okTr}">Tüm çeviriler</button></div>
 <p class="m" style="margin:0" lang="tr">Okuma ${m.no} · kanji ${m.aralik[0]}–${m.aralik[1]}</p><h3 class="jp">${m.baslik.jp.map(t=>okTok(t,m)).join("")}</h3><p class="m" style="margin:0 0 10px" lang="tr">${esc(m.baslik.tr)}</p>
-${m.cumleler.map((c,j)=>`<p class="cm jp" id="cm-${m.no}-${j}" data-n="${m.no}" data-c="${j}">${c.t.map(t=>okTok(t,m)).join("")}<span class="tr" lang="tr">${esc(c.tr)}</span></p>`).join("")}</div>`}
+${m.cumleler.map((c,j)=>`<p class="cm jp" id="cm-${m.no}-${j}" data-n="${m.no}" data-c="${j}">${c.t.map(t=>okTok(t,m)).join("")}<button type="button" class="trb" aria-expanded="false" lang="tr">Türkçesi ▾</button><span class="tr" lang="tr">${esc(c.tr)}</span></p>`).join("")}</div>`}
 function okumaAc(n,c){okAcik=n||null;okSakla();okuma();const b=document.getElementById("okuma-b");
   if(c!=null){const el=document.getElementById(`cm-${n}-${c}`);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("isik");setTimeout(()=>el.classList.remove("isik"),1600)}}else b.scrollIntoView({behavior:"smooth",block:"start"})}
 
@@ -395,6 +396,7 @@ document.addEventListener("click",e=>{
   const on=e.target.closest("[data-okn]");if(on){if(on.disabled)return;const n=+on.dataset.okn||null,c=on.dataset.okc!=null?+on.dataset.okc:null;if(on.classList.contains("donus"))donus=null;okumaAc(n,c);if(on.classList.contains("donus")||on.classList.contains("okref"))panel();return}
   if(e.target.id==="ok-rt"){okRt=!okRt;okuma();return}
   if(e.target.id==="ok-tr"){okTr=!okTr;okuma();return}
+  const tb=e.target.closest(".trb");if(tb){const p=tb.closest(".cm"),a=p.classList.toggle("acik");tb.setAttribute("aria-expanded",a);tb.textContent=a?"Türkçesi ▴":"Türkçesi ▾";return}
   const kj=e.target.closest(".kj");if(kj){git(kj.dataset.k);return}
   const gb=e.target.closest(".gecb");if(gb){gecAdim(+gb.dataset.gec);return}
   const n=e.target.closest(".node,.dl button");if(n){git(n.dataset.k,{tikla:!!n.closest(".node")});if(innerWidth<=900&&n.closest(".node"))document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
