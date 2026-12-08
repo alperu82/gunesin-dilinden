@@ -67,6 +67,8 @@ select.chip{padding-right:28px}
 .panel{position:sticky;top:16px;background:var(--card);border-radius:16px;padding:20px}
 .big{font:700 88px/1 "Noto Serif JP",serif;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.gzk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:14px}.gzk button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;cursor:pointer}.gzk button[aria-pressed="true"]{background:var(--ind);color:#fff}
+.gz{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--ind);padding:0;margin:0;cursor:pointer;letter-spacing:.06em;text-align:left}.gz.acik{letter-spacing:normal;border-bottom-style:dotted}.gze{color:var(--ind);font-size:15px}
 .kut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .kut div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
 .kut div.ana{border-color:var(--sun);background:var(--sunsoft)}
@@ -156,6 +158,11 @@ const CIZ=__CIZIM__;
 const G={S:"sayılar",G1:"güneş, gün",G2:"ışık, görme",G3:"sıcaklık",G4:"ateş",G5:"büyüklük, kuvvet",G6:"hareket, hayat, zaman",G7:"su, renk",G8:"yer, toprak, beden",G9:"ses, söz",G10:"yokluk, olumsuzluk"};
 const PHI=(1+Math.sqrt(5))/2;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let gzMod=(()=>{try{return localStorage.getItem("gdt-jp-gizle")||"acik"}catch(e){return "acik"}})();
+const maske=t=>String(t??"").replace(/\p{L}+/gu,w=>{const a=[...w],n=a.length;if(gzMod==="gizli")return "*".repeat(n);return n<=2?a[0]+"*".repeat(n-1):a[0]+"*".repeat(n-2)+a[n-1]});
+const gz=t=>gzMod==="acik"?esc(t):`<button type="button" class="gz" data-tam="${esc(t)}" data-mask="${esc(maske(t))}" aria-label="Türkçesini göster">${esc(maske(t))}</button>`;
+const gzE=t=>gzMod==="acik"?esc(t):`<button type="button" class="gz gze" data-tam="${esc(t)}" data-mask="Ezber ipucu ▾">Ezber ipucu ▾</button>`;
+const gzKontrol=()=>`<div class="gzk" role="group" aria-label="Türkçe anlamları gizle"><span class="m">Türkçe</span>${[["acik","Açık"],["ipucu","İlk-son harf"],["gizli","Gizli"]].map(([v,l])=>`<button type="button" data-gm="${v}" aria-pressed="${gzMod===v}">${l}</button>`).join("")}</div>`;
 const KEY="gdt-jp-ogrenme-v1";
 let L={};try{L=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){L={}}
 let REF=null,yaziyor=false,bekleyen=false;
@@ -323,23 +330,24 @@ function panel(){
   const P=document.getElementById("panel"),k=sec,kart=KANJI.find(x=>x.kanji===k),d=DAL[k],o=ok(k);
   let h="";
   if(kart){
-    h=cizimHTML(k,kart)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${esc(kart.anlam)}</div><div class="m">No. ${+kart.id.slice(1)} · ${esc(kart.grup)} · ${esc(G[kart.grup])} · ${kart.cizgi} çizgi</div></div></div>
-<div class="oku">${kart.okunuslar.map(o=>`<div><b class="${o.tip}">${esc(o.r)}</b> <span class="jp m">${esc(o.kana)}</span> <span>– ${esc(o.anlam)}</span></div>`).join("")}</div>
+    h=cizimHTML(k,kart)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${gz(kart.anlam)}</div><div class="m">No. ${+kart.id.slice(1)} · ${esc(kart.grup)} · ${esc(G[kart.grup])} · ${kart.cizgi} çizgi</div></div></div>
+<div class="oku">${kart.okunuslar.map(o=>`<div><b class="${o.tip}">${esc(o.r)}</b> <span class="jp m">${esc(o.kana)}</span> <span>– ${gz(o.anlam)}</span></div>`).join("")}</div>
 <p style="margin:12px 0 0"><span class="m">GDT okuması</span> <b>${esc(kart.seg)}</b> <span class="guc ${esc(kart.guc)}">${esc(kart.guc)}</span></p>
 ${kutular(kart.kutular)}
-<p style="margin:0;font-size:18px">${esc(kart.ezber)}</p>
+<p style="margin:0;font-size:18px">${gzE(kart.ezber)}</p>
 ${kart.ses_kopru?`<p style="margin:8px 0 0"><span class="m">Ses köprüsü</span> ${esc(kart.ses_kopru)}</p>`:""}
 <p class="m" style="margin:8px 0 0">Dayanak: ${esc(kart.dayanak)}${kart.not?" · "+esc(kart.not):""}</p>
-<p class="m" style="margin:14px 0 4px">Bileşik kelimeler</p><table class="bil">${kart.bilesikler.map(b=>`<tr><td class="jp" style="font-size:20px">${esc(b.jp)}</td><td><span class="jp m">${esc(b.kana)}</span><br>${esc(b.r)}${b.ozel_okunus?' <span class="m">(özel okunuş)</span>':""}</td><td>${esc(b.tr)}</td><td class="ref">${ref(b.jp,k)}</td></tr>`).join("")}</table>
+<p class="m" style="margin:14px 0 4px">Bileşik kelimeler</p><table class="bil">${kart.bilesikler.map(b=>`<tr><td class="jp" style="font-size:20px">${esc(b.jp)}</td><td><span class="jp m">${esc(b.kana)}</span><br>${esc(b.r)}${b.ozel_okunus?' <span class="m">(özel okunuş)</span>':""}</td><td>${gz(b.tr)}</td><td class="ref">${ref(b.jp,k)}</td></tr>`).join("")}</table>
 ${kart.dallar.length?`${kart.kokler?`<p class="m" style="margin:14px 0 0">Kökleri (ilki ana dal) · ${esc(kart.parca)}</p><div class="dl">${kart.kokler.map(e=>`<button data-k="${esc(e)}" class="${ok(e)?"ok":""}">${esc(e)}</button>`).join("")}</div>`:""}
 <p class="m" style="margin:14px 0 0">Bundan türeyenler</p><div class="dl">${kart.dallar.map(x=>`<button data-k="${esc(x.k)}" class="${ok(x.k)?"ok":""}" aria-label="${esc(x.k)} ${esc(x.tr)}">${esc(x.k)}</button>`).join("")}</div>`:""}`;
   }else if(d){
-    h=cizimHTML(k,null)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${esc(d.tr)}</div><div class="m">${esc(d.grup)} · ${esc(G[d.grup])}</div></div></div>
+    h=cizimHTML(k,null)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${gz(d.tr)}</div><div class="m">${esc(d.grup)} · ${esc(G[d.grup])}</div></div></div>
 <p style="margin:12px 0 0"><span class="m">Parçalar</span> <span class="jp" style="font-size:20px">${esc(d.parca)}</span></p>
 <p style="margin:6px 0 0"><span class="m">Okunuş</span> ${esc(d.r)}</p>
 <p class="m" style="margin:10px 0 0">GDT okuması sonraki turda eklenecek.</p>
 <p class="m" style="margin:14px 0 0">Kökleri (ilki ana dal)</p><div class="dl">${d.ebeveyn.map(e=>`<button data-k="${esc(e)}" class="${ok(e)?"ok":""}">${esc(e)}</button>`).join("")}</div>`;
   }
+  if(h)h=gzKontrol()+h;
   const sn=komsu(1);
   h+=`<div class="altnav"><button class="toggle ${o?"on":""}" data-t="${esc(k)}">${o?"Öğrendim ✓":"Öğrendim olarak işaretle"}</button><button type="button" class="navb altsn" data-adim="1" ${sn?"":"disabled"} aria-label="Sırada sonraki kanji${sn?": "+esc(sn):""}" title="Sırada sonraki (→)">${sn?esc(sn):""} ›</button></div>`;
   const gm=GECIS[k]||[];
@@ -392,6 +400,8 @@ function hepsi(){harita();panel();kana();ilerleme();okuma()}
 function degis(id){if(L[id])delete L[id];else L[id]=Date.now();save();hepsi()}
 
 document.addEventListener("click",e=>{
+  const gm=e.target.closest("[data-gm]");if(gm){gzMod=gm.dataset.gm;try{localStorage.setItem("gdt-jp-gizle",gzMod)}catch(_){}panel();return}
+  const g=e.target.closest(".gz");if(g){const a=g.classList.toggle("acik");g.textContent=a?g.dataset.tam:g.dataset.mask;a?g.removeAttribute("aria-label"):g.setAttribute("aria-label","Türkçesini göster");return}
   const oj=e.target.closest(".okj");if(oj){const p=oj.closest(".cm");donus=p?{n:+p.dataset.n,c:+p.dataset.c}:(okAcik?{n:okAcik,c:null}:null);git(oj.dataset.k);document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
   const on=e.target.closest("[data-okn]");if(on){if(on.disabled)return;const n=+on.dataset.okn||null,c=on.dataset.okc!=null?+on.dataset.okc:null;if(on.classList.contains("donus"))donus=null;okumaAc(n,c);if(on.classList.contains("donus")||on.classList.contains("okref"))panel();return}
   if(e.target.id==="ok-rt"){okRt=!okRt;okuma();return}
