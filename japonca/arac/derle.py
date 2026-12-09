@@ -15,6 +15,7 @@ def derle():
          "__OKUMA__":js(json.loads(oku("veri/okuma_tum.json"))).replace("</","<\\/"),
          "__CIZIM__":js(json.loads(oku("veri/cizim_tum.json"))).replace("</","<\\/"),
          "__FOTO__":json.dumps(foto),
+         "__OTOFOTO__":js(json.loads(oku("veri/foto_oto.json"))["foto"]).replace("</","<\\/"),
          "__ZINCIR__":js({"sira":z["sira"],"bag":z["bag"]}).replace("</","<\\/")}
     for a,b in yer.items():
         assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)

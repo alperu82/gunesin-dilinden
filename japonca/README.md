@@ -21,3 +21,7 @@ Türkçe bilenler için Güneş Dil Teorisi (GDT) yöntemiyle Japonca: 46 kana v
 
 ## Gerçek fotoğraflar
 - 当: Jack Soley, "Archery Arrows in Paper Target", Wikimedia Commons, CC BY-SA 4.0. Harf bindirmeli hâli (veri/foto/5f53-foto-*.webp) de CC BY-SA 4.0 lisanslıdır; deponun geri kalanının lisansından ayrıdır.
+
+## Hatırlatıcı fotoğraflar (otomatik)
+
+692 kanji kartında Wikimedia Commons'tan büyük (HD) bir hatırlatıcı fotoğraf gösterilir. Fotoğraflar depoya kopyalanmaz, Commons'tan bağlanır; her birinin yazarı ve lisansı kartta yazar ve dosya sayfasına bağlanır. Yalnız CC0, CC BY, CC BY-SA ve kamu malı. Liste: `veri/foto_oto.json` (Wikidata P18 eşleştirmesi, otomatik). Elle hazırlanmış foto kartları (`veri/foto.json`) önceliklidir.

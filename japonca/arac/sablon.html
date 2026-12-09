@@ -69,7 +69,7 @@ select.chip{padding-right:28px}
 .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .gzk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:14px}.gzk button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;cursor:pointer}.gzk button[aria-pressed="true"]{background:var(--ind);color:#fff}
 .tpl textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.tplf summary{cursor:pointer;color:var(--ind);min-height:36px;display:flex;align-items:center;font-size:15px}.tplb{display:flex;gap:10px;align-items:center;margin-top:6px}.tpl button[data-tpl]{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;font-size:14px;cursor:pointer}.tpl button.tplx{border-color:var(--line);color:var(--mute)}.tpli{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}.tplo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}.tplo span{flex:1;min-width:12em}
-.czf{margin:0 0 6px}.czfb{display:block;width:100%;max-width:440px;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden}.czfb img{display:block;width:100%;height:auto}
+.oto{margin:0 0 10px}.oto img{display:block;width:100%;max-height:72vh;object-fit:cover;border-radius:14px;background:#0001}.oto figcaption{margin-top:4px;opacity:.75}.oto figcaption a{color:inherit}.czf{margin:0 0 6px}.czfb{display:block;width:100%;max-width:440px;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden}.czfb img{display:block;width:100%;height:auto}
 .bag{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--ind);background:var(--indsoft);border-radius:0 8px 8px 0;font-size:17px}.bag .m{font-size:13px;margin-right:4px}.bagc{font-size:15px;margin-top:4px;color:var(--ink)}
 .gz{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--ind);padding:0;margin:0;cursor:pointer;letter-spacing:.06em;text-align:left}.gz.acik{letter-spacing:normal;border-bottom-style:dotted}.gze{color:var(--ind);font-size:15px}
 .kut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -162,6 +162,7 @@ const KANJI=__KANJI__;
 const CIZ=__CIZIM__;
 const ZINCIR=__ZINCIR__;
 const FOTO=__FOTO__;
+const OTO=__OTOFOTO__;
 const G={S:"sayılar",G1:"güneş, gün",G2:"ışık, görme",G3:"sıcaklık",G4:"ateş",G5:"büyüklük, kuvvet",G6:"hareket, hayat, zaman",G7:"su, renk",G8:"yer, toprak, beden",G9:"ses, söz",G10:"yokluk, olumsuzluk"};
 const PHI=(1+Math.sqrt(5))/2;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -349,7 +350,10 @@ function adim(d){const k=komsu(d);if(k)git(k,{odak:`.navb[data-adim="${d}"]`})}
 function gecAdim(d){const j=gidx+d;if(j<0||j>=gecmis.length)return;gidx=j;git(gecmis[j],{kayit:false,odak:`.gecb[data-gec="${d}"]`})}
 function linkle(P){const ok_=c=>c!==sec&&(NO[c]||DAL[c]);const w=document.createTreeWalker(P,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("button,.big,.nav,svg,.ref"))return NodeFilter.FILTER_REJECT;return /[\u3400-\u9fff]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const L=[];while(w.nextNode())L.push(w.currentNode);
   L.forEach(n=>{const t=n.nodeValue;if(![...t].some(ok_))return;const f=document.createDocumentFragment();let buf="";for(const c of t){if(ok_(c)){if(buf){f.append(buf);buf=""}const b=document.createElement("button");b.type="button";b.className="kj";b.dataset.k=c;b.textContent=c;b.setAttribute("aria-label",c+" kartına git");f.append(b)}else buf+=c}if(buf)f.append(buf);n.replaceWith(f)})}
-function cizimHTML(k,kart){
+function otoHTML(k){const f=OTO[k];if(!f||FOTO[k])return "";const d=encodeURIComponent(f[0].replace(/ /g,"_")),u="https://commons.wikimedia.org/wiki/Special:FilePath/"+d;
+  return `<figure class="oto"><a href="${u}" target="_blank" rel="noopener" aria-label="${esc(k)}: hatırlatıcı fotoğrafı tam boy aç"><img src="${u}?width=1280" srcset="${u}?width=960 960w, ${u}?width=1280 1280w, ${u}?width=1920 1920w" sizes="(max-width:700px) 100vw, 700px" alt="${esc(k)} için hatırlatıcı fotoğraf" loading="lazy" decoding="async"></a><figcaption><small>Hatırlatıcı foto: <a href="https://commons.wikimedia.org/wiki/File:${d}" target="_blank" rel="noopener">${esc(f[1]||"Wikimedia Commons")}</a> · ${esc(f[2])} · Wikimedia Commons</small></figcaption></figure>`}
+function cizimHTML(k,kart){return otoHTML(k)+cizimHTML0(k,kart)}
+function cizimHTML0(k,kart){
   if(FOTO[k])return `<div class="czf"><button type="button" class="czfb" data-foto="${esc(k)}" data-h="1" aria-label="${esc(k)}: harfli ve harfsiz sahne arasında geç"><img src="${FOTO[k].pencere}" alt="${esc(k)} sahnesi" width="800" height="800"></button><p class="m" style="margin:4px 0 0">Dokun: harfli / harfsiz sahne${FOTO[k].kaynak?`<br><small>${esc(FOTO[k].kaynak)}</small>`:""}</p></div>${CIZ.not&&CIZ.not[k]?`<p class="m" style="margin:4px 0 0">${esc(CIZ.not[k])}</p>`:""}`;
   const R=CIZ.resim||{};
   if(R[k])return `<div class="czrow" role="img" aria-label="${esc(k)} çizimi">${svgK(R[k])}<span class="ok_">→</span>${svgK(`<g opacity=".38">${R[k]}</g>`+glif(k,"var(--sun)"))}<span class="ok_">→</span>${svgK(glif(k,"var(--ink)"))}</div>${CIZ.not&&CIZ.not[k]?`<p class="m" style="margin:4px 0 0">${esc(CIZ.not[k])}</p>`:""}`;
