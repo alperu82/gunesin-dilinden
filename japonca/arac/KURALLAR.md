@@ -62,3 +62,10 @@ Bileşikler: 4 yaygın kelime; mümkünse daha önce kartı olan kanjilerden. D�
 - Görseller veri/foto/<kod>-pencere.webp ve <kod>-sade.webp (800 px), sayfaya veri/foto.json'dan gömülür (build.py __FOTO__). Sahne kaynağı arac/foto/<kod>_<okunuş>.py.
 - Sahnedeki her detay bir çizgiyi taşır; harfle ilgisiz süs konmaz. Önce yazı tipindeki çizgi konumları piksel olarak ölçülür, sahne ona göre kurulur.
 - İlk örnek: 方 (tabela = 亠, yol = ノ, nehir = 𠃌).
+
+## Çizim zinciri (09.12.2026, 7 rollü tartışmanın uzlaşısı)
+- Ana sıra (id) ve 51 okuma metni değişmez. "Çizim zinciri" ikinci sıradır: 250'lik sıklık katmanları içinde aile/zincir (veri/zincir.json). Seçim kullanıcı ayarında saklanır.
+- Her kartta bağ satırı: "A (anlam) + X (anlam) → B (anlam)", türü: öncekine ek / aynı aileden / hatırla. Köken iddiası taşımaz (K13).
+- Yazarın kendi benzetmesi olan kartlarda bağ satırı o benzetmeye uyar (買, 忘, 意, 前, 今, 新).
+- Yazılı bağ cümlesi en çok 60 karakter, sade Türkçe; önce ilk 250 kanji için partiler hâlinde.
+- Bir iki çizgi farklı komşu çiftlerde (牛/生) fark vurgulanır, resim öncekinden türetilir (hafıza sarayı kuralı).

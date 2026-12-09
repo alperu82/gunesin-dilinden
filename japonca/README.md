@@ -13,3 +13,8 @@ Türkçe bilenler için Güneş Dil Teorisi (GDT) yöntemiyle Japonca: 46 kana v
 - Seyrek parça karakterleri (𠆢 vb.) için sayfaya gömülü küçük yazı tipi alt kümesi: Noto Serif CJK JP — © Adobe / Google, SIL Open Font License 1.1.
 - Proje içeriği: CC BY-NC-SA 4.0 (K16). EDRDG verisinin CC BY-SA koşullarıyla uyum yayın öncesi ayrıca denetlenecek.
 - Yapay zekâ notu: Claude (Anthropic) desteğiyle hazırlandı; denetim sürüyor.
+
+## Çizim zinciri ve bağ satırı (09.12.2026)
+- `veri/zincir.json`: 250'lik sıklık katmanları içinde "öncekine küçük ek" sırası ve her kanji için bağ satırı (A + X → B). Üreten betik: `arac/corap.py`.
+- Parça ilişkileri hesaplanırken cjkvi-ids (CHISE IDS) verisi yalnız araç olarak kullanıldı; bu veri depoda yok. Sıra ve bağ metinleri projenin kendi çıktısıdır.
+- Okuma metinleri ve bileşik etiketleri her zaman sıklık (id) sırasına bağlıdır; çizim zinciri yalnız gezinme sırasını değiştirir.

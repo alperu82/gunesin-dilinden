@@ -70,6 +70,7 @@ select.chip{padding-right:28px}
 .gzk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:14px}.gzk button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;cursor:pointer}.gzk button[aria-pressed="true"]{background:var(--ind);color:#fff}
 .tpl textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.tplf summary{cursor:pointer;color:var(--ind);min-height:36px;display:flex;align-items:center;font-size:15px}.tplb{display:flex;gap:10px;align-items:center;margin-top:6px}.tpl button[data-tpl]{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;font-size:14px;cursor:pointer}.tpl button.tplx{border-color:var(--line);color:var(--mute)}.tpli{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}.tplo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}.tplo span{flex:1;min-width:12em}
 .czf{margin:0 0 6px}.czfb{display:block;width:100%;max-width:440px;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden}.czfb img{display:block;width:100%;height:auto}
+.bag{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--ind);background:var(--indsoft);border-radius:0 8px 8px 0;font-size:17px}.bag .m{font-size:13px;margin-right:4px}.bagc{font-size:15px;margin-top:4px;color:var(--ink)}
 .gz{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--ind);padding:0;margin:0;cursor:pointer;letter-spacing:.06em;text-align:left}.gz.acik{letter-spacing:normal;border-bottom-style:dotted}.gze{color:var(--ind);font-size:15px}
 .kut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .kut div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
@@ -129,6 +130,8 @@ footer{color:var(--mute);font-size:13px}
 <button class="chip" data-f="hepsi" aria-pressed="true">Tümü</button>
 <button class="chip" data-f="kalan" aria-pressed="false">Öğrenmediklerim</button>
 <button class="chip" data-f="ogrenilen" aria-pressed="false">Öğrendiklerim</button>
+<label class="m" for="sirasec" style="margin-left:8px">Sıra</label>
+<select id="sirasec" class="chip"><option value="siklik">Sıklık (okuma metinleri)</option><option value="zincir">Çizim zinciri</option></select>
 <label class="m" for="gsec" style="margin-left:8px">Harita</label>
 <select id="gsec" class="chip"><option value="">Tüm halkalar</option></select>
 <button class="chip" id="hepsi-ac" type="button">Tüm dalları aç</button>
@@ -157,6 +160,7 @@ footer{color:var(--mute);font-size:13px}
 const KANA=__KANA__;
 const KANJI=__KANJI__;
 const CIZ=__CIZIM__;
+const ZINCIR=__ZINCIR__;
 const FOTO=__FOTO__;
 const G={S:"sayılar",G1:"güneş, gün",G2:"ışık, görme",G3:"sıcaklık",G4:"ateş",G5:"büyüklük, kuvvet",G6:"hareket, hayat, zaman",G7:"su, renk",G8:"yer, toprak, beden",G9:"ses, söz",G10:"yokluk, olumsuzluk"};
 const PHI=(1+Math.sqrt(5))/2;
@@ -226,11 +230,11 @@ let filtre="hepsi", sec="日", gsec=null, hepsiAcik=null;
 const AYKEY="gdt-jp-ayar";let AY={};try{AY=JSON.parse(localStorage.getItem(AYKEY)||"{}")||{}}catch(e){AY={}}
 if(["hepsi","kalan","ogrenilen"].includes(AY.filtre))filtre=AY.filtre;
 let ayZ=null,aySon=null,ayYaziyor=false;
-const ayDurum=()=>JSON.stringify({filtre,sec,okRt,okTr});
+const ayDurum=()=>JSON.stringify({filtre,sec,okRt,okTr,sira:siraTur});
 function ayarKaydet(){clearTimeout(ayZ);ayZ=setTimeout(async()=>{const d=ayDurum();if(d===aySon)return;aySon=d;AY={...JSON.parse(d),t:Date.now()};try{localStorage.setItem(AYKEY,JSON.stringify(AY))}catch(e){}
   if(TDB&&TUID&&!ayYaziyor){ayYaziyor=true;try{await TDB.doc("data/users/"+TUID+"/ayar").set(AY)}catch(e){}ayYaziyor=false;if(ayDurum()!==aySon)ayarKaydet()}},800)}
 function ayarCip(){document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===filtre))}
-function ayarUygula(a){AY={...a};if(["hepsi","kalan","ogrenilen"].includes(a.filtre))filtre=a.filtre;if(typeof a.okRt==="boolean")okRt=a.okRt;if(typeof a.okTr==="boolean")okTr=a.okTr;aySon=ayDurum();ayarCip();hepsi();if(a.sec&&a.sec!==sec)git(a.sec,{kayit:false})}
+function ayarUygula(a){AY={...a};if(["hepsi","kalan","ogrenilen"].includes(a.filtre))filtre=a.filtre;if(typeof a.okRt==="boolean")okRt=a.okRt;if(typeof a.okTr==="boolean")okTr=a.okTr;if(a.sira)siraSec(a.sira);aySon=ayDurum();ayarCip();hepsi();if(a.sec&&a.sec!==sec)git(a.sec,{kayit:false})}
 const acik=new Set();
 
 const center=KANJI.find(k=>k.kanji==="日");
@@ -323,7 +327,15 @@ const NO={};KANJI.forEach(x=>NO[x.kanji]=+x.id.slice(1));
 function ref(w,self){return [...w].filter(c=>/\p{Script=Han}/u.test(c)&&c!==self&&c!=="々").map(c=>NO[c]?(NO[c]<NO[self]?`<span title="önceden öğrenildi">${NO[c]}</span>`:`<span class="ileri" title="ileride">→${NO[c]}</span>`):DAL[c]?`<span class="ileri" title="türeyen kanji">${esc(c)}</span>`:`<span class="yeni" title="henüz listede yok">${esc(c)}</span>`).join(" ")}
 const svgK=(ic)=>`<svg viewBox="0 0 100 100" class="cz" aria-hidden="true">${ic}</svg>`;
 const glif=(k,renk)=>`<text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="84" style="font-family:'Noto Serif JP',serif;fill:${renk}">${esc(k)}</text>`;
-const SIRA=KANJI.slice().sort((a,b)=>(+a.id.slice(1))-(+b.id.slice(1))).map(x=>x.kanji);
+const SIRA_ID=KANJI.slice().sort((a,b)=>(+a.id.slice(1))-(+b.id.slice(1))).map(x=>x.kanji);
+const KSET=new Set(SIRA_ID);
+const SIRA_Z=(()=>{const z=(ZINCIR.sira||[]).filter(k=>KSET.has(k)),g=new Set(z);return z.length?z.concat(SIRA_ID.filter(k=>!g.has(k))):[]})();
+let siraTur=AY.sira==="zincir"&&SIRA_Z.length?"zincir":"siklik";
+let SIRA=siraTur==="zincir"?SIRA_Z:SIRA_ID;
+function siraSec(t){siraTur=t==="zincir"&&SIRA_Z.length?"zincir":"siklik";SIRA=siraTur==="zincir"?SIRA_Z:SIRA_ID;const s=document.getElementById("sirasec");if(s)s.value=siraTur}
+function bagHTML(k){const b=ZINCIR.bag&&ZINCIR.bag[k];if(!b||!b[1])return "";const t=b[1],i=t.lastIndexOf("(");let gov=t,son="";if(i>0&&t.endsWith(")")){gov=t.slice(0,i);son=t.slice(i+1,-1)}
+  const lk=s=>[...s].map(c=>c!==k&&(KSET.has(c)||DAL[c])?`<button type="button" class="kj" data-k="${esc(c)}">${esc(c)}</button>`:esc(c)).join("");
+  return `<div class="bag"><span class="m">${esc({e:"Öncekine ek",k:"Aynı aileden",c:"Hatırla"}[b[0]]||"Bağ")}</span> ${lk(gov)}${son?"("+gz(son)+")":""}${b[2]?`<div class="bagc">${gzE(b[2])}</div>`:""}</div>`}
 function komsu(d){const L=SIRA.filter(k=>k===sec||gorunur(k));let i=L.indexOf(sec);if(i<0){const n=SIRA.indexOf(sec);i=L.findIndex(k=>SIRA.indexOf(k)>n)-(d>0?1:0)}const j=i+d;return j>=0&&j<L.length?L[j]:null}
 function navHTML(){const o=komsu(-1),s_=komsu(1),n=SIRA.indexOf(sec),g0=gecmis[gidx-1],g1=gecmis[gidx+1];
 return `<div class="nav" role="group" aria-label="Öğrenme sırası"><span class="navl">Sıra</span><button type="button" class="navb" data-adim="-1" ${o?"":"disabled"} aria-label="Sırada önceki kanji${o?": "+esc(o):""}" title="Sırada önceki (←)">‹ ${o?esc(o):""}</button><span class="m navn">${n>=0?(n+1)+" / "+SIRA.length:"—"}</span><button type="button" class="navb" data-adim="1" ${s_?"":"disabled"} aria-label="Sırada sonraki kanji${s_?": "+esc(s_):""}" title="Sırada sonraki (→)">${s_?esc(s_):""} ›</button></div>
@@ -362,7 +374,7 @@ function okTok(t,m){const [y,r]=t;const yeni=c=>NO[c]>=m.aralik[0]&&NO[c]<=m.ara
 function okuma(){const B=document.getElementById("okuma");if(!B)return;
   if(!MET.length){B.innerHTML='<p class="m" style="margin-top:12px">Metinler hazırlanıyor.</p>';return}
   const m=MET.find(x=>x.no===okAcik);
-  if(!m){B.innerHTML=`<div class="okl">${MET.map(x=>{const ks=SIRA.slice(x.aralik[0]-1,x.aralik[1]),n=ks.filter(ok).length;return `<button type="button" data-okn="${x.no}"><b>Okuma ${x.no} · kanji ${x.aralik[0]}–${x.aralik[1]}</b><span class="jp">${esc(x.baslik.jp.map(t=>t[0]).join(""))}</span>${esc(x.baslik.tr)}<i><u style="width:${ks.length?n/ks.length*100:0}%"></u></i></button>`}).join("")}</div>`;return}
+  if(!m){B.innerHTML=`<div class="okl">${MET.map(x=>{const ks=SIRA_ID.slice(x.aralik[0]-1,x.aralik[1]),n=ks.filter(ok).length;return `<button type="button" data-okn="${x.no}"><b>Okuma ${x.no} · kanji ${x.aralik[0]}–${x.aralik[1]}</b><span class="jp">${esc(x.baslik.jp.map(t=>t[0]).join(""))}</span>${esc(x.baslik.tr)}<i><u style="width:${ks.length?n/ks.length*100:0}%"></u></i></button>`}).join("")}</div>`;return}
   const i=MET.indexOf(m),o=MET[i-1],s_=MET[i+1];
   B.innerHTML=`<div class="okv${okRt?"":" rt-gizli"}${okTr?"":" tr-gizli"}" lang="ja"><div class="ust"><button type="button" class="chip" data-okn="0">Tüm metinler</button><button type="button" class="chip" data-okn="${o?o.no:""}" ${o?"":"disabled"}>‹ Önceki</button><button type="button" class="chip" data-okn="${s_?s_.no:""}" ${s_?"":"disabled"}>Sonraki ›</button><button type="button" class="chip" id="ok-rt" aria-pressed="${okRt}">Okunuş</button><button type="button" class="chip" id="ok-tr" aria-pressed="${okTr}">Tüm çeviriler</button></div>
 <p class="m" style="margin:0" lang="tr">Okuma ${m.no} · kanji ${m.aralik[0]}–${m.aralik[1]}</p><h3 class="jp">${m.baslik.jp.map(t=>okTok(t,m)).join("")}</h3><p class="m" style="margin:0 0 10px" lang="tr">${esc(m.baslik.tr)}</p>
@@ -375,7 +387,7 @@ function panel(){
   let h="";
   if(kart){
     h=cizimHTML(k,kart)+`<div class="row"><p class="big">${esc(k)}</p><div><div style="font-size:22px;font-weight:500">${gz(kart.anlam)}</div><div class="m">No. ${+kart.id.slice(1)} · ${esc(kart.grup)} · ${esc(G[kart.grup])} · ${kart.cizgi} çizgi</div></div></div>
-<div class="oku">${kart.okunuslar.map(o=>`<div><b class="${o.tip}">${esc(o.r)}</b> <span class="jp m">${esc(o.kana)}</span> <span>– ${gz(o.anlam)}</span></div>`).join("")}</div>
+${bagHTML(k)}<div class="oku">${kart.okunuslar.map(o=>`<div><b class="${o.tip}">${esc(o.r)}</b> <span class="jp m">${esc(o.kana)}</span> <span>– ${gz(o.anlam)}</span></div>`).join("")}</div>
 <p style="margin:12px 0 0"><span class="m">GDT okuması</span> <b>${esc(kart.seg)}</b> <span class="guc ${esc(kart.guc)}">${esc(kart.guc)}</span></p>
 ${kutular(kart.kutular)}
 <p style="margin:0;font-size:18px">${gzE(kart.ezber)}</p>${tplHTML(k)}
@@ -463,6 +475,8 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const t=e.target.closest("input[data-t]");if(t)degis(t.dataset.t)});
 document.addEventListener("keydown",e=>{if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();const d=e.key==="ArrowRight"?1:-1;if(e.altKey)gecAdim(d);else adim(d);return}const n=e.target.closest&&e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();git(n.dataset.k,{tikla:true})}});
+siraSec(siraTur);
+document.getElementById("sirasec").addEventListener("change",e=>{siraSec(e.target.value);ayarKaydet();panel()});
 ayarCip();
 hepsi();
 if(AY.sec&&AY.sec!==sec)git(AY.sec,{kayit:false});
