@@ -18,3 +18,6 @@ Türkçe bilenler için Güneş Dil Teorisi (GDT) yöntemiyle Japonca: 46 kana v
 - `veri/zincir.json`: 250'lik sıklık katmanları içinde "öncekine küçük ek" sırası ve her kanji için bağ satırı (A + X → B). Üreten betik: `arac/corap.py`.
 - Parça ilişkileri hesaplanırken cjkvi-ids (CHISE IDS) verisi yalnız araç olarak kullanıldı; bu veri depoda yok. Sıra ve bağ metinleri projenin kendi çıktısıdır.
 - Okuma metinleri ve bileşik etiketleri her zaman sıklık (id) sırasına bağlıdır; çizim zinciri yalnız gezinme sırasını değiştirir.
+
+## Gerçek fotoğraflar
+- 当: Jack Soley, "Archery Arrows in Paper Target", Wikimedia Commons, CC BY-SA 4.0. Harf bindirmeli hâli (veri/foto/5f53-foto-*.webp) de CC BY-SA 4.0 lisanslıdır; deponun geri kalanının lisansından ayrıdır.
