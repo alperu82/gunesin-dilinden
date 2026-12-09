@@ -1,0 +1,1 @@
+Bu sohbet "Tagalog kitabı" iş alanı. alperu82/gunesin-dilinden deposunu çek. Önce calisma/CALISMA.md dosyasını oku ve oradaki akışa uy (Japonca dosyalarına dokunma). Proje kararları proje belgelerinde (claude/kitap/proje_kararlari.md). Kaldığımız yerden devam edelim; önce bana açık işleri listele.
