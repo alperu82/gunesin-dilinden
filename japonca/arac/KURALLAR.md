@@ -56,3 +56,9 @@ Bileşikler: 4 yaygın kelime; mümkünse daha önce kartı olan kanjilerden. D�
 - Yazarın kendi benzetmesi kartın resmini ve ezber cümlesini değiştirir (ilk örnek: 買 = başında merdiven taşıyan adam). Yeni derlemede bu kayıt korunur: cizim_tum.json / kanji_tum.json içindeki 買 satırları elle düzeltildi.
 - claude.ai sayfasında okurlar karta kendi ezberini önerir (db: oneriler/<kullanıcı>). Yalnız sayfa sahibi öneri listesini görür; "Yayınla" dediği öneri ezberler/<kanji kodu> altında herkese görünür. Ad gösterilmez.
 - Öneri gönderebilmek için sayfa kişiyle en az "Contributor" düzeyinde paylaşılmalı; görüntüleyenler yalnız yayınlananları okur. GitHub Pages sürümünde bu bölüm görünmez (sunucu yok).
+
+## Detaylı sahne (foto) kartları (09.12.2026)
+- Yazarın zorlandığı kanjilerde basit çizim yerine harfin çizgilerine birebir oturan detaylı bir sahne kullanılır. Kartta "harf penceresi" görünür (sahne karartılır, harfin içi aydınlık); dokununca harfsiz sahneye geçer.
+- Görseller veri/foto/<kod>-pencere.webp ve <kod>-sade.webp (800 px), sayfaya veri/foto.json'dan gömülür (build.py __FOTO__). Sahne kaynağı arac/foto/<kod>_<okunuş>.py.
+- Sahnedeki her detay bir çizgiyi taşır; harfle ilgisiz süs konmaz. Önce yazı tipindeki çizgi konumları piksel olarak ölçülür, sahne ona göre kurulur.
+- İlk örnek: 方 (tabela = 亠, yol = ノ, nehir = 𠃌).

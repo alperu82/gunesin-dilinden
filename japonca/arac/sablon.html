@@ -69,6 +69,7 @@ select.chip{padding-right:28px}
 .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .gzk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:14px}.gzk button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;cursor:pointer}.gzk button[aria-pressed="true"]{background:var(--ind);color:#fff}
 .tpl textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.tplf summary{cursor:pointer;color:var(--ind);min-height:36px;display:flex;align-items:center;font-size:15px}.tplb{display:flex;gap:10px;align-items:center;margin-top:6px}.tpl button[data-tpl]{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;font-size:14px;cursor:pointer}.tpl button.tplx{border-color:var(--line);color:var(--mute)}.tpli{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}.tplo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}.tplo span{flex:1;min-width:12em}
+.czf{margin:0 0 6px}.czfb{display:block;width:100%;max-width:440px;padding:0;border:0;background:none;cursor:pointer;border-radius:14px;overflow:hidden}.czfb img{display:block;width:100%;height:auto}
 .gz{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--ind);padding:0;margin:0;cursor:pointer;letter-spacing:.06em;text-align:left}.gz.acik{letter-spacing:normal;border-bottom-style:dotted}.gze{color:var(--ind);font-size:15px}
 .kut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .kut div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
@@ -156,6 +157,7 @@ footer{color:var(--mute);font-size:13px}
 const KANA=__KANA__;
 const KANJI=__KANJI__;
 const CIZ=__CIZIM__;
+const FOTO=__FOTO__;
 const G={S:"sayılar",G1:"güneş, gün",G2:"ışık, görme",G3:"sıcaklık",G4:"ateş",G5:"büyüklük, kuvvet",G6:"hareket, hayat, zaman",G7:"su, renk",G8:"yer, toprak, beden",G9:"ses, söz",G10:"yokluk, olumsuzluk"};
 const PHI=(1+Math.sqrt(5))/2;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -336,6 +338,7 @@ function gecAdim(d){const j=gidx+d;if(j<0||j>=gecmis.length)return;gidx=j;git(ge
 function linkle(P){const ok_=c=>c!==sec&&(NO[c]||DAL[c]);const w=document.createTreeWalker(P,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest("button,.big,.nav,svg,.ref"))return NodeFilter.FILTER_REJECT;return /[\u3400-\u9fff]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});const L=[];while(w.nextNode())L.push(w.currentNode);
   L.forEach(n=>{const t=n.nodeValue;if(![...t].some(ok_))return;const f=document.createDocumentFragment();let buf="";for(const c of t){if(ok_(c)){if(buf){f.append(buf);buf=""}const b=document.createElement("button");b.type="button";b.className="kj";b.dataset.k=c;b.textContent=c;b.setAttribute("aria-label",c+" kartına git");f.append(b)}else buf+=c}if(buf)f.append(buf);n.replaceWith(f)})}
 function cizimHTML(k,kart){
+  if(FOTO[k])return `<div class="czf"><button type="button" class="czfb" data-foto="${esc(k)}" data-h="1" aria-label="${esc(k)}: harfli ve harfsiz sahne arasında geç"><img src="${FOTO[k].pencere}" alt="${esc(k)} sahnesi" width="800" height="800"></button><p class="m" style="margin:4px 0 0">Dokun: harfli / harfsiz sahne</p></div>${CIZ.not&&CIZ.not[k]?`<p class="m" style="margin:4px 0 0">${esc(CIZ.not[k])}</p>`:""}`;
   const R=CIZ.resim||{};
   if(R[k])return `<div class="czrow" role="img" aria-label="${esc(k)} çizimi">${svgK(R[k])}<span class="ok_">→</span>${svgK(`<g opacity=".38">${R[k]}</g>`+glif(k,"var(--sun)"))}<span class="ok_">→</span>${svgK(glif(k,"var(--ink)"))}</div>${CIZ.not&&CIZ.not[k]?`<p class="m" style="margin:4px 0 0">${esc(CIZ.not[k])}</p>`:""}`;
   const par=(kart&&kart.kokler)||(DAL[k]&&DAL[k].ebeveyn)||[];
@@ -442,6 +445,7 @@ function hepsi(){harita();panel();kana();ilerleme();okuma()}
 function degis(id){if(L[id])delete L[id];else L[id]=Date.now();save();hepsi()}
 
 document.addEventListener("click",e=>{
+  const fb=e.target.closest(".czfb");if(fb){const f=FOTO[fb.dataset.foto];if(f){const h=fb.dataset.h==="1";fb.dataset.h=h?"0":"1";fb.querySelector("img").src=h?f.sade:f.pencere}return}
   const tp=e.target.closest("[data-tpl]");if(tp){tplIs(tp);return}
   const gm=e.target.closest("[data-gm]");if(gm){gzMod=gm.dataset.gm;try{localStorage.setItem("gdt-jp-gizle",gzMod)}catch(_){}panel();return}
   const g=e.target.closest(".gz");if(g){const a=g.classList.toggle("acik");g.textContent=a?g.dataset.tam:g.dataset.mask;a?g.removeAttribute("aria-label"):g.setAttribute("aria-label","Türkçesini göster");return}
