@@ -1,10 +1,10 @@
-# Çalışma düzeni: sohbetler, roller, yayın
+# Çalışma düzeni: oturumlar, roller, yayın
 
-Bu depo birden çok Claude sohbetinde ve ajanla aynı anda geliştirilir. Ortak zemin bu depodur. Kurallar ve kararlar burada ve `japonca/arac/KURALLAR.md` içinde durur.
+Bu depo birden çok Claude Code oturumunda (ya da claude.ai sohbetinde) ve rol ajanlarıyla aynı anda geliştirilir. Rol ajanları `.claude/agents/`, hafızaları `.claude/agent-memory/<rol>/MEMORY.md`. Ortak zemin bu depodur. Kurallar ve kararlar burada ve `japonca/arac/KURALLAR.md` içinde durur.
 
-## İş alanları (her biri ayrı bir sohbet)
+## İş alanları (her biri ayrı bir oturum)
 
-| Sohbet | Alan | Yazdığı dosyalar |
+| Oturum | Alan | Yazdığı dosyalar |
 |---|---|---|
 | 1 · Site ve altyapı | Japonca sayfa kodu, Firebase/kullanıcı kaydı, testler, Tagalog sitesi kodu | `japonca/arac/sablon.html`, `japonca/arac/*.py`, kök site dosyaları, `tests/` |
 | 2 · Japonca çizim ve fotoğraf | Detaylı sahneler, gerçek fotoğraflar, yazarın benzetmeleri | `japonca/veri/foto*`, `japonca/veri/cizim_tum.json`, `japonca/arac/foto/` |
@@ -43,3 +43,8 @@ Bir sohbet başka alanın dosyasına ancak gerekirse ve küçük dokunur; commit
 - Kod git ile sürümlenir. Her push'tan önce origin'den son hâl alınır.
 - Grafiklerde uluslararası danışmanlık biçimi, görsellerde altın oran.
 - Fotoğraflar yalnız serbest lisanslı (CC0, CC BY, CC BY-SA) ya da yazarın kendi fotoğrafı; kaynak kartta yazılır.
+
+## Paralel oturumlar (Claude Code)
+- Her iş alanı için ayrı bir Claude Code oturumu aç (ayrı terminal, masaüstü uygulamasında ayrı oturum ya da web'de ayrı görev).
+- Aynı makinede çakışmamak için her oturum kendi git worktree'sinde çalışabilir: `git worktree add ../gd-cizim main` gibi; ya da ajan tanımında `isolation: worktree`.
+- Başlangıç metinleri `calisma/baslangic/` altında.
