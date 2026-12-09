@@ -51,3 +51,8 @@ Bileşikler: 4 yaygın kelime; mümkünse daha önce kartı olan kanjilerden. D�
 - Sade Türkçe (K11).
 - grup: kanjinin ANLAMINA göre G1–G10 (S = sayılar). G10 = yokluk, olumsuzluk, uzaklaşma, bitme.
 - Japonca doğruluk: okunuş, çizgi sayısı, anlam jisho.org (https://jisho.org/search/<kanji>%23kanji) ile doğrulanır.
+
+## Topluluk ezberleri ve yazarın ezberi (09.12.2026)
+- Yazarın kendi benzetmesi kartın resmini ve ezber cümlesini değiştirir (ilk örnek: 買 = başında merdiven taşıyan adam). Yeni derlemede bu kayıt korunur: cizim_tum.json / kanji_tum.json içindeki 買 satırları elle düzeltildi.
+- claude.ai sayfasında okurlar karta kendi ezberini önerir (db: oneriler/<kullanıcı>). Yalnız sayfa sahibi öneri listesini görür; "Yayınla" dediği öneri ezberler/<kanji kodu> altında herkese görünür. Ad gösterilmez.
+- Öneri gönderebilmek için sayfa kişiyle en az "Contributor" düzeyinde paylaşılmalı; görüntüleyenler yalnız yayınlananları okur. GitHub Pages sürümünde bu bölüm görünmez (sunucu yok).

@@ -68,6 +68,7 @@ select.chip{padding-right:28px}
 .big{font:700 88px/1 "Noto Serif JP",serif;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .gzk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:14px}.gzk button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;cursor:pointer}.gzk button[aria-pressed="true"]{background:var(--ind);color:#fff}
+.tpl textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}.tplf summary{cursor:pointer;color:var(--ind);min-height:36px;display:flex;align-items:center;font-size:15px}.tplb{display:flex;gap:10px;align-items:center;margin-top:6px}.tpl button[data-tpl]{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--ind);background:var(--bg);color:var(--ind);font:inherit;font-size:14px;cursor:pointer}.tpl button.tplx{border-color:var(--line);color:var(--mute)}.tpli{padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}.tplo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px dashed var(--line)}.tplo span{flex:1;min-width:12em}
 .gz{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dashed var(--ind);padding:0;margin:0;cursor:pointer;letter-spacing:.06em;text-align:left}.gz.acik{letter-spacing:normal;border-bottom-style:dotted}.gze{color:var(--ind);font-size:15px}
 .kut{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .kut div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
@@ -163,6 +164,37 @@ const maske=t=>String(t??"").replace(/\p{L}+/gu,w=>{const a=[...w],n=a.length;if
 const gz=t=>gzMod==="acik"?esc(t):`<button type="button" class="gz" data-tam="${esc(t)}" data-mask="${esc(maske(t))}" aria-label="Türkçesini göster">${esc(maske(t))}</button>`;
 const gzE=t=>gzMod==="acik"?esc(t):`<button type="button" class="gz gze" data-tam="${esc(t)}" data-mask="Ezber ipucu ▾">Ezber ipucu ▾</button>`;
 const gzKontrol=()=>`<div class="gzk" role="group" aria-label="Türkçe anlamları gizle"><span class="m">Türkçe</span>${[["acik","Açık"],["ipucu","İlk-son harf"],["gizli","Gizli"]].map(([v,l])=>`<button type="button" data-gm="${v}" aria-pressed="${gzMod===v}">${l}</button>`).join("")}</div>`;
+let TDB=null,TUID=null,TSAHIP=false,TYAZ=true,TOPLU={},BENIM={},GELEN=null,GHAM={};
+const kod=k=>[...String(k)].map(c=>c.codePointAt(0).toString(16)).join("-");
+function tplHTML(k){if(!TDB)return "";return `<div class="tpl"><p class="m" style="margin:14px 0 4px">Topluluk ezberleri</p><div id="tpl-liste" data-tk="${esc(k)}"></div>${TYAZ?`<details class="tplf"><summary>Kendi ezberini öner</summary><textarea id="tpl-metin" maxlength="200" rows="3" placeholder="Bu kanjiyi nasıl hatırlıyorsun?"></textarea><div class="tplb"><button type="button" data-tpl="gonder">Gönder</button><span id="tpl-d" class="m" role="status"></span></div><p class="m" style="margin:6px 0 0">Önerin onaylanınca bu kartta herkese görünür; adın gösterilmez.</p></details>`:""}</div>`}
+function tplListe(){const el=document.getElementById("tpl-liste");if(!el)return;const k=el.dataset.tk,c=kod(k);let h="";
+  const L=(TOPLU[c]&&TOPLU[c].liste)||[];
+  h+=L.length?L.map((x,i)=>`<div class="tpli">${gzE(x.metin)}${TSAHIP?` <button type="button" class="tplx" data-tpl="kaldir" data-i="${i}">Kaldır</button>`:""}</div>`).join(""):`<p class="m" style="margin:0">Henüz yok.</p>`;
+  const b=BENIM[c];if(b)h+=`<p class="m" style="margin:6px 0 0">Önerin onay bekliyor: “${esc(b.metin)}”</p>`;
+  if(TSAHIP&&GELEN){const g=GELEN[c]||[];
+    if(g.length)h+=`<p class="m" style="margin:10px 0 4px">Gelen öneriler (${g.length})</p>`+g.map(x=>`<div class="tplo"><span>${esc(x.metin)}</span><button type="button" data-tpl="yayinla" data-u="${esc(x.u)}">Yayınla</button><button type="button" class="tplx" data-tpl="sil" data-u="${esc(x.u)}">Sil</button></div>`).join("");
+    const dg=Object.keys(GELEN).filter(x=>x!==c&&GELEN[x].length);
+    if(dg.length)h+=`<p class="m" style="margin:10px 0 4px">Öneri bekleyen kartlar</p><div class="dl">${dg.slice(0,40).map(x=>`<button data-k="${esc(GELEN[x][0].k)}">${esc(GELEN[x][0].k)}</button>`).join("")}</div>`}
+  el.innerHTML=h}
+async function tplIs(b){const el=document.getElementById("tpl-liste");if(!el||!TDB)return;const k=el.dataset.tk,c=kod(k),a=b.dataset.tpl,d=document.getElementById("tpl-d");b.disabled=true;
+  try{
+    if(a==="gonder"){const ta=document.getElementById("tpl-metin"),t=(ta&&ta.value||"").trim().slice(0,200);if(!t){b.disabled=false;return}
+      await TDB.doc("oneriler/"+TUID).set({m:{...BENIM,[c]:{k,metin:t,t:Date.now()}}});ta.value="";if(d)d.textContent="Gönderildi, onay bekliyor."}
+    else if(a==="yayinla"||a==="sil"){const u=b.dataset.u,m={...(GHAM[u]||{})},x=m[c];if(!x){b.disabled=false;return}
+      if(a==="yayinla")await TDB.doc("ezberler/"+c).set({k,liste:[...((TOPLU[c]&&TOPLU[c].liste)||[]),{metin:String(x.metin).slice(0,200),t:Date.now()}]});
+      delete m[c];if(Object.keys(m).length)await TDB.doc("oneriler/"+u).set({m});else await TDB.doc("oneriler/"+u).delete()}
+    else if(a==="kaldir"){const L=[...((TOPLU[c]&&TOPLU[c].liste)||[])];L.splice(+b.dataset.i,1);if(L.length)await TDB.doc("ezberler/"+c).set({k,liste:L});else await TDB.doc("ezberler/"+c).delete()}
+  }catch(e){const msg=e&&e.code==="invalid_argument"?"Bu sayfada öneri gönderme iznin yok.":"Kaydedilemedi, tekrar dene.";if(d)d.textContent=msg;else console.warn(msg,e)}
+  b.disabled=false}
+async function tplBaslat(){try{
+  if(typeof claude==="undefined"||!claude.use)return;const db=await claude.use("db"),u=await claude.use("user");if(!db||!u)return;
+  const id=await u.id();if(!id)return;TDB=db;TUID=id;
+  try{TSAHIP=!!(await u.isOwner())}catch(e){}try{TYAZ=(await u.can("data.write"))!==false}catch(e){}
+  panel();
+  db.collection("ezberler").onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});TOPLU=o;tplListe()},()=>{});
+  db.doc("oneriler/"+id).onSnapshot(s=>{BENIM=(s.exists&&s.data()&&s.data().m)||{};tplListe()},()=>{});
+  if(TSAHIP)db.collection("oneriler").onSnapshot(s=>{const g={},ham={};s.docs.forEach(x=>{const m=(x.data()||{}).m||{};ham[x.id]=m;for(const cc in m)(g[cc]??=[]).push({u:x.id,...m[cc]})});GHAM=ham;GELEN=g;tplListe()},()=>{GELEN=null});
+}catch(e){}}
 const KEY="gdt-jp-ogrenme-v1";
 let L={};try{L=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){L={}}
 let REF=null,yaziyor=false,bekleyen=false;
@@ -334,7 +366,7 @@ function panel(){
 <div class="oku">${kart.okunuslar.map(o=>`<div><b class="${o.tip}">${esc(o.r)}</b> <span class="jp m">${esc(o.kana)}</span> <span>– ${gz(o.anlam)}</span></div>`).join("")}</div>
 <p style="margin:12px 0 0"><span class="m">GDT okuması</span> <b>${esc(kart.seg)}</b> <span class="guc ${esc(kart.guc)}">${esc(kart.guc)}</span></p>
 ${kutular(kart.kutular)}
-<p style="margin:0;font-size:18px">${gzE(kart.ezber)}</p>
+<p style="margin:0;font-size:18px">${gzE(kart.ezber)}</p>${tplHTML(k)}
 ${kart.ses_kopru?`<p style="margin:8px 0 0"><span class="m">Ses köprüsü</span> ${esc(kart.ses_kopru)}</p>`:""}
 <p class="m" style="margin:8px 0 0">Dayanak: ${esc(kart.dayanak)}${kart.not?" · "+esc(kart.not):""}</p>
 <p class="m" style="margin:14px 0 4px">Bileşik kelimeler</p><table class="bil">${kart.bilesikler.map(b=>`<tr><td class="jp" style="font-size:20px">${esc(b.jp)}</td><td><span class="jp m">${esc(b.kana)}</span><br>${esc(b.r)}${b.ozel_okunus?' <span class="m">(özel okunuş)</span>':""}</td><td>${gz(b.tr)}</td><td class="ref">${ref(b.jp,k)}</td></tr>`).join("")}</table>
@@ -354,6 +386,7 @@ ${kart.dallar.length?`${kart.kokler?`<p class="m" style="margin:14px 0 0">Kökle
   if(gm.length)h+=`<p class="m" style="margin:14px 0 0">Geçtiği okuma metinleri</p><div>${gm.slice(0,12).map(x=>`<button type="button" class="okref" data-okn="${x.n}" data-okc="${x.c}">Okuma ${x.n}</button>`).join("")}</div>`;
   const dn=donus?`<button type="button" class="donus" data-okn="${donus.n}" data-okc="${donus.c}">← Metne dön · Okuma ${donus.n}</button>`:"";
   P.innerHTML=dn+navHTML()+h;
+  tplListe();
   linkle(P);
 }
 
@@ -400,6 +433,7 @@ function hepsi(){harita();panel();kana();ilerleme();okuma()}
 function degis(id){if(L[id])delete L[id];else L[id]=Date.now();save();hepsi()}
 
 document.addEventListener("click",e=>{
+  const tp=e.target.closest("[data-tpl]");if(tp){tplIs(tp);return}
   const gm=e.target.closest("[data-gm]");if(gm){gzMod=gm.dataset.gm;try{localStorage.setItem("gdt-jp-gizle",gzMod)}catch(_){}panel();return}
   const g=e.target.closest(".gz");if(g){const a=g.classList.toggle("acik");g.textContent=a?g.dataset.tam:g.dataset.mask;a?g.removeAttribute("aria-label"):g.setAttribute("aria-label","Türkçesini göster");return}
   const oj=e.target.closest(".okj");if(oj){const p=oj.closest(".cm");donus=p?{n:+p.dataset.n,c:+p.dataset.c}:(okAcik?{n:okAcik,c:null}:null);git(oj.dataset.k);document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -418,6 +452,7 @@ document.addEventListener("change",e=>{const t=e.target.closest("input[data-t]")
 document.addEventListener("keydown",e=>{if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();const d=e.key==="ArrowRight"?1:-1;if(e.altKey)gecAdim(d);else adim(d);return}const n=e.target.closest&&e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();git(n.dataset.k,{tikla:true})}});
 hepsi();
 bulutBaslat();
+tplBaslat();
 }
 </script>
 </body>
