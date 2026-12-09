@@ -191,6 +191,7 @@ async function tplBaslat(){try{
   const id=await u.id();if(!id)return;TDB=db;TUID=id;
   try{TSAHIP=!!(await u.isOwner())}catch(e){}try{TYAZ=(await u.can("data.write"))!==false}catch(e){}
   panel();
+  try{const sn=await db.doc("data/users/"+id+"/ayar").get();const r=sn.exists&&sn.data();if(r&&(r.t||0)>(AY.t||0))ayarUygula(r)}catch(e){}
   db.collection("ezberler").onSnapshot(s=>{const o={};s.docs.forEach(x=>{o[x.id]=x.data()});TOPLU=o;tplListe()},()=>{});
   db.doc("oneriler/"+id).onSnapshot(s=>{BENIM=(s.exists&&s.data()&&s.data().m)||{};tplListe()},()=>{});
   if(TSAHIP)db.collection("oneriler").onSnapshot(s=>{const g={},ham={};s.docs.forEach(x=>{const m=(x.data()||{}).m||{};ham[x.id]=m;for(const cc in m)(g[cc]??=[]).push({u:x.id,...m[cc]})});GHAM=ham;GELEN=g;tplListe()},()=>{GELEN=null});
@@ -220,6 +221,14 @@ async function bulutBaslat(){
   }catch(e){REF=null;durumYaz("yerel")}
 }
 let filtre="hepsi", sec="日", gsec=null, hepsiAcik=null;
+const AYKEY="gdt-jp-ayar";let AY={};try{AY=JSON.parse(localStorage.getItem(AYKEY)||"{}")||{}}catch(e){AY={}}
+if(["hepsi","kalan","ogrenilen"].includes(AY.filtre))filtre=AY.filtre;
+let ayZ=null,aySon=null,ayYaziyor=false;
+const ayDurum=()=>JSON.stringify({filtre,sec,okRt,okTr});
+function ayarKaydet(){clearTimeout(ayZ);ayZ=setTimeout(async()=>{const d=ayDurum();if(d===aySon)return;aySon=d;AY={...JSON.parse(d),t:Date.now()};try{localStorage.setItem(AYKEY,JSON.stringify(AY))}catch(e){}
+  if(TDB&&TUID&&!ayYaziyor){ayYaziyor=true;try{await TDB.doc("data/users/"+TUID+"/ayar").set(AY)}catch(e){}ayYaziyor=false;if(ayDurum()!==aySon)ayarKaydet()}},800)}
+function ayarCip(){document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===filtre))}
+function ayarUygula(a){AY={...a};if(["hepsi","kalan","ogrenilen"].includes(a.filtre))filtre=a.filtre;if(typeof a.okRt==="boolean")okRt=a.okRt;if(typeof a.okTr==="boolean")okTr=a.okTr;aySon=ayDurum();ayarCip();hepsi();if(a.sec&&a.sec!==sec)git(a.sec,{kayit:false})}
 const acik=new Set();
 
 const center=KANJI.find(k=>k.kanji==="日");
@@ -342,7 +351,7 @@ const OKUMA={"surum": "1.0", "metinler": [{"no": 1, "aralik": [1, 50], "baslik":
 const MET=OKUMA.metinler||[];
 const GECIS={};MET.forEach(m=>m.cumleler.forEach((c,i)=>c.t.forEach(t=>{for(const ch of t[0]){if(!NO[ch])continue;const a=(GECIS[ch]??=[]);if(!a.some(x=>x.n===m.no))a.push({n:m.no,c:i})}})));
 let okAcik=null,donus=null;try{const v=JSON.parse(localStorage.getItem("gdt-jp-okuma")||"null");if(v&&MET.some(m=>m.no===v))okAcik=v}catch(e){}
-let okRt=true,okTr=false;
+let okRt=typeof AY.okRt==="boolean"?AY.okRt:true,okTr=AY.okTr===true;
 const okSakla=()=>{try{localStorage.setItem("gdt-jp-okuma",JSON.stringify(okAcik))}catch(e){}};
 function okTok(t,m){const [y,r]=t;const yeni=c=>NO[c]>=m.aralik[0]&&NO[c]<=m.aralik[1];
   const ic=[...y].map(c=>NO[c]?`<button type="button" class="okj${yeni(c)?" yeni":""}${ok(c)?" ok":""}" data-k="${esc(c)}" aria-label="${esc(c)} kartı">${esc(c)}</button>`:esc(c)).join("");
@@ -386,7 +395,7 @@ ${kart.dallar.length?`${kart.kokler?`<p class="m" style="margin:14px 0 0">Kökle
   if(gm.length)h+=`<p class="m" style="margin:14px 0 0">Geçtiği okuma metinleri</p><div>${gm.slice(0,12).map(x=>`<button type="button" class="okref" data-okn="${x.n}" data-okc="${x.c}">Okuma ${x.n}</button>`).join("")}</div>`;
   const dn=donus?`<button type="button" class="donus" data-okn="${donus.n}" data-okc="${donus.c}">← Metne dön · Okuma ${donus.n}</button>`:"";
   P.innerHTML=dn+navHTML()+h;
-  tplListe();
+  tplListe();ayarKaydet();
   linkle(P);
 }
 
@@ -438,19 +447,22 @@ document.addEventListener("click",e=>{
   const g=e.target.closest(".gz");if(g){const a=g.classList.toggle("acik");g.textContent=a?g.dataset.tam:g.dataset.mask;a?g.removeAttribute("aria-label"):g.setAttribute("aria-label","Türkçesini göster");return}
   const oj=e.target.closest(".okj");if(oj){const p=oj.closest(".cm");donus=p?{n:+p.dataset.n,c:+p.dataset.c}:(okAcik?{n:okAcik,c:null}:null);git(oj.dataset.k);document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
   const on=e.target.closest("[data-okn]");if(on){if(on.disabled)return;const n=+on.dataset.okn||null,c=on.dataset.okc!=null?+on.dataset.okc:null;if(on.classList.contains("donus"))donus=null;okumaAc(n,c);if(on.classList.contains("donus")||on.classList.contains("okref"))panel();return}
-  if(e.target.id==="ok-rt"){okRt=!okRt;okuma();return}
-  if(e.target.id==="ok-tr"){okTr=!okTr;okuma();return}
+  if(e.target.id==="ok-rt"){okRt=!okRt;okuma();ayarKaydet();return}
+  if(e.target.id==="ok-tr"){okTr=!okTr;okuma();ayarKaydet();return}
   const tb=e.target.closest(".trb");if(tb){const p=tb.closest(".cm"),a=p.classList.toggle("acik");tb.setAttribute("aria-expanded",a);tb.textContent=a?"Türkçesi ▴":"Türkçesi ▾";return}
   const kj=e.target.closest(".kj");if(kj){git(kj.dataset.k);return}
   const gb=e.target.closest(".gecb");if(gb){gecAdim(+gb.dataset.gec);return}
   const n=e.target.closest(".node,.dl button");if(n){git(n.dataset.k,{tikla:!!n.closest(".node")});if(innerWidth<=900&&n.closest(".node"))document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"start"});return}
   const nb=e.target.closest(".navb");if(nb){adim(+nb.dataset.adim);return}
   const t=e.target.closest(".toggle");if(t){degis(t.dataset.t);return}
-  const c=e.target.closest(".chip");if(c){filtre=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));hepsi()}
+  const c=e.target.closest(".chip[data-f]");if(c){filtre=c.dataset.f;ayarKaydet();document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));hepsi();if(filtre!=="hepsi"){const ilk=SIRA.find(gorunur);if(ilk&&ilk!==sec)git(ilk)}}
 });
 document.addEventListener("change",e=>{const t=e.target.closest("input[data-t]");if(t)degis(t.dataset.t)});
 document.addEventListener("keydown",e=>{if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||"")){e.preventDefault();const d=e.key==="ArrowRight"?1:-1;if(e.altKey)gecAdim(d);else adim(d);return}const n=e.target.closest&&e.target.closest(".node");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();git(n.dataset.k,{tikla:true})}});
+ayarCip();
 hepsi();
+if(AY.sec&&AY.sec!==sec)git(AY.sec,{kayit:false});
+aySon=ayDurum();
 bulutBaslat();
 tplBaslat();
 }
